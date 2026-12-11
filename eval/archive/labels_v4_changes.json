@@ -1,0 +1,1266 @@
+{
+ "test": [
+  {
+   "old_mention_id": 1158,
+   "mention_id": 1154,
+   "old_item": "box",
+   "item": "box",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 81,
+   "mention_id": 81,
+   "old_item": "pull-up bar",
+   "item": "pull-up bar",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 1666,
+   "mention_id": 1662,
+   "old_item": "e-z curl bar",
+   "item": "e-z curl bar",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 1488,
+   "mention_id": 1484,
+   "old_item": "rope",
+   "item": "rope",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 415,
+   "mention_id": 413,
+   "old_item": "bands",
+   "item": "bands",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 2515,
+   "mention_id": 2513,
+   "old_item": "bench",
+   "item": "bench",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 2675,
+   "mention_id": 2672,
+   "old_item": "barbell",
+   "item": "barbell",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 2767,
+   "mention_id": 2764,
+   "old_item": "barbell",
+   "item": "barbell",
+   "old_gold": "NOT_NEEDED",
+   "gold": "NOT_NEEDED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 1044,
+   "mention_id": 1040,
+   "old_item": "box",
+   "item": "platform",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "relabel 2026-12-04"
+  },
+  {
+   "old_mention_id": 1176,
+   "mention_id": 1171,
+   "old_item": "plates",
+   "item": "plates",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 3167,
+   "mention_id": 3171,
+   "old_item": "pull-up bar",
+   "item": "pull-up bar",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 2142,
+   "mention_id": 2141,
+   "old_item": "bench",
+   "item": "preacher bench",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "relabel 2026-12-04"
+  },
+  {
+   "old_mention_id": 71,
+   "mention_id": 71,
+   "old_item": "barbell",
+   "item": "barbell",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 1485,
+   "mention_id": 1481,
+   "old_item": "machine",
+   "item": "machine",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 2154,
+   "mention_id": 2153,
+   "old_item": "bench",
+   "item": "bench",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 512,
+   "mention_id": 508,
+   "old_item": "barbell",
+   "item": "barbell",
+   "old_gold": "NOT_NEEDED",
+   "gold": "NOT_NEEDED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 1370,
+   "mention_id": 1363,
+   "old_item": "box",
+   "item": "platform",
+   "old_gold": "ALTERNATIVE",
+   "gold": "ALTERNATIVE",
+   "source": "relabel 2026-12-04"
+  },
+  {
+   "old_mention_id": 2921,
+   "mention_id": 2916,
+   "old_item": "plates",
+   "item": "plates",
+   "old_gold": "NOT_NEEDED",
+   "gold": "NOT_NEEDED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 1889,
+   "mention_id": 1888,
+   "old_item": "bench",
+   "item": "bench",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 2042,
+   "mention_id": 2041,
+   "old_item": "box",
+   "item": "box",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 2585,
+   "mention_id": 2582,
+   "old_item": "barbell",
+   "item": "smith machine",
+   "old_gold": "NOT_NEEDED",
+   "gold": "NOT_NEEDED",
+   "source": "relabel 2026-12-04"
+  },
+  {
+   "old_mention_id": 126,
+   "mention_id": 126,
+   "old_item": "rack",
+   "item": "rack",
+   "old_gold": "OPTIONAL",
+   "gold": "OPTIONAL",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 2100,
+   "mention_id": 2099,
+   "old_item": "rack",
+   "item": "rack",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 147,
+   "mention_id": 147,
+   "old_item": "rack",
+   "item": "rack",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 298,
+   "mention_id": 298,
+   "old_item": "bench",
+   "item": "bench",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 2057,
+   "mention_id": 2056,
+   "old_item": "bands",
+   "item": "bands",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 2891,
+   "mention_id": 2886,
+   "old_item": "box",
+   "item": "box",
+   "old_gold": "ALTERNATIVE",
+   "gold": "ALTERNATIVE",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 2832,
+   "mention_id": 2828,
+   "old_item": "machine",
+   "item": "cable",
+   "old_gold": "NOT_NEEDED",
+   "gold": "REQUIRED",
+   "source": "relabel 2026-12-04"
+  },
+  {
+   "old_mention_id": 2526,
+   "mention_id": 2524,
+   "old_item": "barbell",
+   "item": "smith machine",
+   "old_gold": "NOT_NEEDED",
+   "gold": "NOT_NEEDED",
+   "source": "relabel 2026-12-04"
+  },
+  {
+   "old_mention_id": 1366,
+   "mention_id": 1360,
+   "old_item": "barbell",
+   "item": "smith machine",
+   "old_gold": "REQUIRED",
+   "gold": "NOT_NEEDED",
+   "source": "relabel 2026-12-04"
+  },
+  {
+   "old_mention_id": 2550,
+   "mention_id": 2547,
+   "old_item": "barbell",
+   "item": "smith machine",
+   "old_gold": "NOT_NEEDED",
+   "gold": "NOT_NEEDED",
+   "source": "relabel 2026-12-04"
+  },
+  {
+   "old_mention_id": 2439,
+   "mention_id": 2436,
+   "old_item": "rack",
+   "item": "smith machine",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "relabel 2026-12-04"
+  },
+  {
+   "old_mention_id": 2151,
+   "mention_id": 2150,
+   "old_item": "bench",
+   "item": "bench",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 1084,
+   "mention_id": 1080,
+   "old_item": "bench",
+   "item": "bench",
+   "old_gold": "ALTERNATIVE",
+   "gold": "ALTERNATIVE",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 219,
+   "mention_id": 219,
+   "old_item": "bench",
+   "item": "bench",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 1380,
+   "mention_id": 1372,
+   "old_item": "bands",
+   "item": "bands",
+   "old_gold": "ALTERNATIVE",
+   "gold": "ALTERNATIVE",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 409,
+   "mention_id": 407,
+   "old_item": "dumbbell",
+   "item": "dumbbell",
+   "old_gold": "ALTERNATIVE",
+   "gold": "ALTERNATIVE",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 825,
+   "mention_id": 819,
+   "old_item": "bench",
+   "item": "bench",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 849,
+   "mention_id": 844,
+   "old_item": "bench",
+   "item": "bench",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 1550,
+   "mention_id": 1546,
+   "old_item": "box",
+   "item": "platform",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "relabel 2026-12-04"
+  },
+  {
+   "old_mention_id": 2097,
+   "mention_id": 2096,
+   "old_item": "box",
+   "item": "box",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 2902,
+   "mention_id": 2897,
+   "old_item": "rack",
+   "item": "rack",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 2915,
+   "mention_id": 2910,
+   "old_item": "bench",
+   "item": "bench",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 2043,
+   "mention_id": 2042,
+   "old_item": "box",
+   "item": "box",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 2028,
+   "mention_id": 2027,
+   "old_item": "machine",
+   "item": "cable",
+   "old_gold": "NOT_NEEDED",
+   "gold": "NOT_NEEDED",
+   "source": "relabel 2026-12-04"
+  },
+  {
+   "old_mention_id": 1542,
+   "mention_id": 1539,
+   "old_item": "box",
+   "item": "platform",
+   "old_gold": "NOT_NEEDED",
+   "gold": "NOT_NEEDED",
+   "source": "override 2026-12-04"
+  },
+  {
+   "old_mention_id": 2094,
+   "mention_id": 2093,
+   "old_item": "rack",
+   "item": "rack",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 549,
+   "mention_id": 543,
+   "old_item": "rope",
+   "item": "rope",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 2522,
+   "mention_id": 2520,
+   "old_item": "rack",
+   "item": "smith machine",
+   "old_gold": "NOT_NEEDED",
+   "gold": "NOT_NEEDED",
+   "source": "relabel 2026-12-04"
+  },
+  {
+   "old_mention_id": 142,
+   "mention_id": 142,
+   "old_item": "rack",
+   "item": "rack",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 403,
+   "mention_id": 401,
+   "old_item": "box",
+   "item": "box",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 1374,
+   "mention_id": 1367,
+   "old_item": "barbell",
+   "item": "smith machine",
+   "old_gold": "ALTERNATIVE",
+   "gold": "ALTERNATIVE",
+   "source": "relabel 2026-12-04"
+  },
+  {
+   "old_mention_id": 1643,
+   "mention_id": 1639,
+   "old_item": "box",
+   "item": "platform",
+   "old_gold": "NOT_NEEDED",
+   "gold": "NOT_NEEDED",
+   "source": "override 2026-12-04"
+  },
+  {
+   "old_mention_id": 1215,
+   "mention_id": 1210,
+   "old_item": "rack",
+   "item": "rack",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 2195,
+   "mention_id": 2193,
+   "old_item": "pull-up bar",
+   "item": "pull-up bar",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 371,
+   "mention_id": 370,
+   "old_item": "machine",
+   "item": "cable",
+   "old_gold": "NOT_NEEDED",
+   "gold": "REQUIRED",
+   "source": "relabel 2026-12-04"
+  },
+  {
+   "old_mention_id": 177,
+   "mention_id": 177,
+   "old_item": "rack",
+   "item": "rack",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 1907,
+   "mention_id": 1906,
+   "old_item": "bands",
+   "item": "bands",
+   "old_gold": "ALTERNATIVE",
+   "gold": "ALTERNATIVE",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 1926,
+   "mention_id": 1925,
+   "old_item": "plates",
+   "item": "plates",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 2547,
+   "mention_id": 2544,
+   "old_item": "barbell",
+   "item": "smith machine",
+   "old_gold": "NOT_NEEDED",
+   "gold": "NOT_NEEDED",
+   "source": "relabel 2026-12-04"
+  }
+ ],
+ "dev": [
+  {
+   "old_mention_id": 231,
+   "mention_id": 231,
+   "old_item": "bench",
+   "item": "bench",
+   "old_gold": "ALTERNATIVE",
+   "gold": "ALTERNATIVE",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 610,
+   "mention_id": 604,
+   "old_item": "plates",
+   "item": "plates",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 843,
+   "mention_id": 837,
+   "old_item": "bench",
+   "item": "bench",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 434,
+   "mention_id": 432,
+   "old_item": "chains",
+   "item": "chains",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 2370,
+   "mention_id": 2367,
+   "old_item": "bench",
+   "item": "bench",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 1002,
+   "mention_id": 998,
+   "old_item": "bench",
+   "item": "bench",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 3024,
+   "mention_id": 3027,
+   "old_item": "bench",
+   "item": "preacher bench",
+   "old_gold": "REQUIRED",
+   "gold": "ALTERNATIVE",
+   "source": "relabel 2026-12-04"
+  },
+  {
+   "old_mention_id": 1830,
+   "mention_id": 1829,
+   "old_item": "bench",
+   "item": "preacher bench",
+   "old_gold": "REQUIRED",
+   "gold": "ALTERNATIVE",
+   "source": "relabel 2026-12-04"
+  },
+  {
+   "old_mention_id": 1088,
+   "mention_id": 1084,
+   "old_item": "bench",
+   "item": "bench",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 284,
+   "mention_id": 284,
+   "old_item": "bench",
+   "item": "bench",
+   "old_gold": "ALTERNATIVE",
+   "gold": "ALTERNATIVE",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 3148,
+   "mention_id": 3152,
+   "old_item": "barbell",
+   "item": "barbell",
+   "old_gold": "NOT_NEEDED",
+   "gold": "NOT_NEEDED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 946,
+   "mention_id": 942,
+   "old_item": "bench",
+   "item": "bench",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 2759,
+   "mention_id": 2756,
+   "old_item": "rack",
+   "item": "rack",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 1000,
+   "mention_id": 996,
+   "old_item": "box",
+   "item": "box",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 1557,
+   "mention_id": 1554,
+   "old_item": "rope",
+   "item": "rope",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 193,
+   "mention_id": 193,
+   "old_item": "rack",
+   "item": "rack",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 934,
+   "mention_id": 930,
+   "old_item": "bench",
+   "item": "bench",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 1838,
+   "mention_id": 1838,
+   "old_item": "bench",
+   "item": "bench",
+   "old_gold": "NOT_NEEDED",
+   "gold": "NOT_NEEDED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 3102,
+   "mention_id": 3106,
+   "old_item": "bench",
+   "item": "bench",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 2530,
+   "mention_id": 2527,
+   "old_item": "barbell",
+   "item": "smith machine",
+   "old_gold": "NOT_NEEDED",
+   "gold": "NOT_NEEDED",
+   "source": "relabel 2026-12-04"
+  },
+  {
+   "old_mention_id": 2023,
+   "mention_id": 2022,
+   "old_item": "sled",
+   "item": "sled",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 1033,
+   "mention_id": 1029,
+   "old_item": "bench",
+   "item": "bench",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 441,
+   "mention_id": 439,
+   "old_item": "rack",
+   "item": "rack",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 1648,
+   "mention_id": 1644,
+   "old_item": "bench",
+   "item": "bench",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 2470,
+   "mention_id": 2469,
+   "old_item": "barbell",
+   "item": "smith machine",
+   "old_gold": "NOT_NEEDED",
+   "gold": "NOT_NEEDED",
+   "source": "relabel 2026-12-04"
+  },
+  {
+   "old_mention_id": 1249,
+   "mention_id": 1244,
+   "old_item": "barbell",
+   "item": "barbell",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 1041,
+   "mention_id": 1037,
+   "old_item": "rack",
+   "item": "rack",
+   "old_gold": "NOT_NEEDED",
+   "gold": "NOT_NEEDED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 1132,
+   "mention_id": 1128,
+   "old_item": "rack",
+   "item": "rack",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 1529,
+   "mention_id": 1526,
+   "old_item": "box",
+   "item": "box",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 731,
+   "mention_id": 725,
+   "old_item": "bench",
+   "item": "bench",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 1179,
+   "mention_id": 1174,
+   "old_item": "plates",
+   "item": "plates",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 1369,
+   "mention_id": 1362,
+   "old_item": "rack",
+   "item": "smith machine",
+   "old_gold": "OPTIONAL",
+   "gold": "ALTERNATIVE",
+   "source": "relabel 2026-12-04"
+  },
+  {
+   "old_mention_id": 489,
+   "mention_id": 485,
+   "old_item": "machine",
+   "item": "cable",
+   "old_gold": "NOT_NEEDED",
+   "gold": "REQUIRED",
+   "source": "relabel 2026-12-04"
+  },
+  {
+   "old_mention_id": 3078,
+   "mention_id": 3082,
+   "old_item": "barbell",
+   "item": "barbell",
+   "old_gold": "NOT_NEEDED",
+   "gold": "NOT_NEEDED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 482,
+   "mention_id": 479,
+   "old_item": "machine",
+   "item": "cable",
+   "old_gold": "NOT_NEEDED",
+   "gold": "REQUIRED",
+   "source": "relabel 2026-12-04"
+  },
+  {
+   "old_mention_id": 1665,
+   "mention_id": 1661,
+   "old_item": "bench",
+   "item": "bench",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 325,
+   "mention_id": 325,
+   "old_item": "plates",
+   "item": "plates",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 1085,
+   "mention_id": 1081,
+   "old_item": "mat",
+   "item": "mat",
+   "old_gold": "ALTERNATIVE",
+   "gold": "ALTERNATIVE",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 2505,
+   "mention_id": 2503,
+   "old_item": "barbell",
+   "item": "smith machine",
+   "old_gold": "NOT_NEEDED",
+   "gold": "NOT_NEEDED",
+   "source": "relabel 2026-12-04"
+  },
+  {
+   "old_mention_id": 750,
+   "mention_id": 744,
+   "old_item": "dumbbell",
+   "item": "dumbbell",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 3095,
+   "mention_id": 3099,
+   "old_item": "plates",
+   "item": "plates",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 1706,
+   "mention_id": 1705,
+   "old_item": "bench",
+   "item": "preacher bench",
+   "old_gold": "ALTERNATIVE",
+   "gold": "ALTERNATIVE",
+   "source": "relabel 2026-12-04"
+  },
+  {
+   "old_mention_id": 3100,
+   "mention_id": 3104,
+   "old_item": "bench",
+   "item": "bench",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 2385,
+   "mention_id": 2382,
+   "old_item": "pull-up bar",
+   "item": "pull-up bar",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 2285,
+   "mention_id": 2283,
+   "old_item": "dumbbell",
+   "item": "dumbbell",
+   "old_gold": "NOT_NEEDED",
+   "gold": "NOT_NEEDED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 3185,
+   "mention_id": 3189,
+   "old_item": "barbell",
+   "item": "barbell",
+   "old_gold": "NOT_NEEDED",
+   "gold": "NOT_NEEDED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 1851,
+   "mention_id": 1851,
+   "old_item": "bench",
+   "item": "bench",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 2540,
+   "mention_id": 2537,
+   "old_item": "barbell",
+   "item": "smith machine",
+   "old_gold": "NOT_NEEDED",
+   "gold": "NOT_NEEDED",
+   "source": "relabel 2026-12-04"
+  },
+  {
+   "old_mention_id": 1506,
+   "mention_id": 1501,
+   "old_item": "rope",
+   "item": "rope",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 411,
+   "mention_id": 409,
+   "old_item": "bands",
+   "item": "bands",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 2567,
+   "mention_id": 2564,
+   "old_item": "barbell",
+   "item": "smith machine",
+   "old_gold": "NOT_NEEDED",
+   "gold": "NOT_NEEDED",
+   "source": "relabel 2026-12-04"
+  },
+  {
+   "old_mention_id": 2533,
+   "mention_id": 2530,
+   "old_item": "barbell",
+   "item": "smith machine",
+   "old_gold": "NOT_NEEDED",
+   "gold": "NOT_NEEDED",
+   "source": "relabel 2026-12-04"
+  },
+  {
+   "old_mention_id": 2215,
+   "mention_id": 2213,
+   "old_item": "rope",
+   "item": "rope",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 471,
+   "mention_id": 469,
+   "old_item": "rope",
+   "item": "rope",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 2486,
+   "mention_id": 2484,
+   "old_item": "bench",
+   "item": "bench",
+   "old_gold": "NOT_NEEDED",
+   "gold": "NOT_NEEDED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 208,
+   "mention_id": 208,
+   "old_item": "rack",
+   "item": "rack",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 3013,
+   "mention_id": 3017,
+   "old_item": "rope",
+   "item": "rope",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 216,
+   "mention_id": 216,
+   "old_item": "rack",
+   "item": "rack",
+   "old_gold": "OPTIONAL",
+   "gold": "OPTIONAL",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 67,
+   "mention_id": 67,
+   "old_item": "barbell",
+   "item": "barbell",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 2070,
+   "mention_id": 2069,
+   "old_item": "bands",
+   "item": "bands",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 850,
+   "mention_id": 843,
+   "old_item": "rack",
+   "item": "smith machine",
+   "old_gold": "NOT_NEEDED",
+   "gold": "REQUIRED",
+   "source": "relabel 2026-12-04"
+  },
+  {
+   "old_mention_id": 2745,
+   "mention_id": 2742,
+   "old_item": "rack",
+   "item": "rack",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 1820,
+   "mention_id": 1820,
+   "old_item": "pull-up bar",
+   "item": "pull-up bar",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 1576,
+   "mention_id": 1573,
+   "old_item": "barbell",
+   "item": "smith machine",
+   "old_gold": "NOT_NEEDED",
+   "gold": "NOT_NEEDED",
+   "source": "override 2026-12-04"
+  },
+  {
+   "old_mention_id": 2707,
+   "mention_id": 2704,
+   "old_item": "rack",
+   "item": "rack",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 2367,
+   "mention_id": 2365,
+   "old_item": "bench",
+   "item": "bench",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 793,
+   "mention_id": 787,
+   "old_item": "bench",
+   "item": "bench",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 614,
+   "mention_id": 608,
+   "old_item": "chains",
+   "item": "chains",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 2656,
+   "mention_id": 2653,
+   "old_item": "rack",
+   "item": "rack",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 2235,
+   "mention_id": 2233,
+   "old_item": "bands",
+   "item": "bands",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 870,
+   "mention_id": 864,
+   "old_item": "box",
+   "item": "box",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 3197,
+   "mention_id": 3201,
+   "old_item": "rack",
+   "item": "rack",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 1707,
+   "mention_id": 1706,
+   "old_item": "machine",
+   "item": "cable",
+   "old_gold": "ALTERNATIVE",
+   "gold": "ALTERNATIVE",
+   "source": "override 2026-12-04"
+  },
+  {
+   "old_mention_id": 2912,
+   "mention_id": 2907,
+   "old_item": "bench",
+   "item": "bench",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 2453,
+   "mention_id": 2452,
+   "old_item": "bench",
+   "item": "bench",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 378,
+   "mention_id": 376,
+   "old_item": "exercise ball",
+   "item": "exercise ball",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 78,
+   "mention_id": 78,
+   "old_item": "rope",
+   "item": "rope",
+   "old_gold": "ALTERNATIVE",
+   "gold": "ALTERNATIVE",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 1209,
+   "mention_id": 1204,
+   "old_item": "mat",
+   "item": "mat",
+   "old_gold": "OPTIONAL",
+   "gold": "OPTIONAL",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 2482,
+   "mention_id": 2480,
+   "old_item": "bench",
+   "item": "bench",
+   "old_gold": "REQUIRED",
+   "gold": "REQUIRED",
+   "source": "unchanged item"
+  },
+  {
+   "old_mention_id": 2473,
+   "mention_id": 2471,
+   "old_item": "barbell",
+   "item": "smith machine",
+   "old_gold": "NOT_NEEDED",
+   "gold": "NOT_NEEDED",
+   "source": "override 2026-12-04"
+  }
+ ]
+}
