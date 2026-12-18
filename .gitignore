@@ -11,3 +11,5 @@ wheels/
 
 # Data
 data/processed/
+data/graph/
+.env

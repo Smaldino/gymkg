@@ -1,0 +1,144 @@
+"""Step 2.2 - turn dataset-v1 into the knowledge graph, written as CSV files.
+
+Version 1 · 2026-12-18 · first version (decisions D32-D38)
+
+Why CSV files and not Neo4j directly
+    One plain format, read by every later step: load_neo4j.py (Neo4j, step 2.3),
+    check_graph.py (tests, step 2.4) and the optional RDF export. The files are rebuilt from
+    dataset-v1 in about a second, so they are not kept in git (data/graph/ is in .gitignore, D38).
+
+The graph (D32-D36)
+    Nodes      Exercise (622)   id, name, level, force, mechanic, category, bodyweight,
+                                equipment_unknown, instructions
+               Muscle (17)      name
+               Equipment (26)   name: the 24 gazetteer items found in the data + "handle" and
+                                "block", which only occur inside one-of groups (D35)
+               EquipmentGroup (14) id = its options joined by "|", e.g. "bench|box" (D33)
+    Edges      PRIMARY, SECONDARY     Exercise -> Muscle
+               USES                   Exercise -> Equipment   required item, with the evidence
+                                                              sentence when the item was added
+               MAY_USE                Exercise -> Equipment   optional item, never excludes (D6)
+               NEEDS_ONE_OF           Exercise -> EquipmentGroup, with the evidence sentence
+               OPTION                 EquipmentGroup -> Equipment
+               IS_A                   Equipment -> Equipment  preacher bench -> bench,
+                                                              smith machine -> machine (D36)
+    "body only" and "other" are NOT equipment nodes (D34). Instead:
+        bodyweight         True when the dataset field is "body only"
+        equipment_unknown  True when we cannot check the exercise's equipment: its only
+                           equipment is "other", or it has none at all and is not body only
+                           (9 exercises). Queries leave these out under any constraint (D37).
+
+Reads   data/processed/exercises_enriched.json   (must be dataset-v1: checked first)
+Writes  data/graph/nodes_*.csv (4 files), data/graph/edges_*.csv (7 files)
+Prints  the row count of every file and the graph fingerprint (frozen as graph-v1 in step 2.4)
+
+Run from the project folder:  uv run python src/graph/build_graph.py
+"""
+__version__ = "1"
+
+import csv
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+# Reuse the dataset-v1 check (one definition of the fingerprint, in src/dataset/freeze_check.py).
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "dataset"))
+from freeze_check import FROZEN, fingerprint  # noqa: E402
+
+ENRICHED = Path("data/processed/exercises_enriched.json")
+OUT = Path("data/graph")
+
+NOT_ITEMS = {"body only", "other"}                       # D34: not equipment nodes
+IS_A = [("preacher bench", "bench"), ("smith machine", "machine")]   # D36 (from D17, D18)
+
+
+def group_id(options) -> str:
+    """The id of a one-of group: its options, sorted, joined by "|" (D33)."""
+    return "|".join(sorted(options))
+
+
+def is_unknown(ex) -> bool:
+    """D34: True when the exercise's equipment cannot be checked."""
+    required = set(ex["equipment_required"]) - {"body only"}
+    if ex["equipment_one_of"]:
+        return False                                      # a group is real equipment information
+    if required == {"other"}:
+        return True                                       # only "something not named"
+    return not required and ex["equipment"] != "body only"   # nothing at all, and not bodyweight
+
+
+def write(name: str, header: list[str], rows: list[list]) -> int:
+    """Write one CSV file in data/graph/ and return its number of rows."""
+    with (OUT / name).open("w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(header)
+        w.writerows(rows)
+    return len(rows)
+
+
+def main() -> None:
+    data = json.loads(ENRICHED.read_text(encoding="utf-8"))
+    if fingerprint(data) != FROZEN["fingerprint"]:
+        sys.exit("exercises_enriched.json is not dataset-v1: run src/dataset/freeze_check.py (D31).")
+    OUT.mkdir(parents=True, exist_ok=True)
+
+    exercises, primary, secondary, uses, may_use, needs, = [], [], [], [], [], []
+    muscles, equipment, groups = set(), set(), {}
+    for ex in data:
+        eid = ex["id"]
+        exercises.append([eid, ex["name"], ex["level"], ex["force"] or "", ex["mechanic"] or "",
+                          ex["category"], ex["equipment"] == "body only", is_unknown(ex),
+                          " ".join(ex["instructions"])])
+        for m in ex["primaryMuscles"]:
+            primary.append([eid, m])
+            muscles.add(m)
+        for m in ex["secondaryMuscles"]:
+            secondary.append([eid, m])
+            muscles.add(m)
+        evidence = ex["equipment_evidence"]
+        for item in ex["equipment_required"]:
+            if item not in NOT_ITEMS:
+                uses.append([eid, item, evidence.get(item, "")])   # "" = the dataset field value
+                equipment.add(item)
+        for item in ex["equipment_optional"]:
+            if item not in NOT_ITEMS:
+                may_use.append([eid, item])
+                equipment.add(item)
+        for options in ex["equipment_one_of"]:
+            gid = group_id(options)
+            groups[gid] = sorted(options)
+            needs.append([eid, gid, evidence.get(" | ".join(sorted(options)), "")])
+            equipment.update(options)
+    for child, parent in IS_A:
+        equipment.update((child, parent))
+
+    option = [[gid, item] for gid, opts in sorted(groups.items()) for item in opts]
+    counts = {
+        "nodes_exercise.csv": write("nodes_exercise.csv",
+                                    ["id", "name", "level", "force", "mechanic", "category",
+                                     "bodyweight", "equipment_unknown", "instructions"], exercises),
+        "nodes_muscle.csv": write("nodes_muscle.csv", ["name"], [[m] for m in sorted(muscles)]),
+        "nodes_equipment.csv": write("nodes_equipment.csv", ["name"], [[e] for e in sorted(equipment)]),
+        "nodes_group.csv": write("nodes_group.csv", ["id"], [[g] for g in sorted(groups)]),
+        "edges_primary.csv": write("edges_primary.csv", ["exercise_id", "muscle"], primary),
+        "edges_secondary.csv": write("edges_secondary.csv", ["exercise_id", "muscle"], secondary),
+        "edges_uses.csv": write("edges_uses.csv", ["exercise_id", "equipment", "evidence"], uses),
+        "edges_may_use.csv": write("edges_may_use.csv", ["exercise_id", "equipment"], may_use),
+        "edges_needs_one_of.csv": write("edges_needs_one_of.csv",
+                                        ["exercise_id", "group_id", "evidence"], needs),
+        "edges_option.csv": write("edges_option.csv", ["group_id", "equipment"], option),
+        "edges_is_a.csv": write("edges_is_a.csv", ["child", "parent"], [list(p) for p in IS_A]),
+    }
+
+    for name, n in counts.items():
+        print(f"  {name:24s} {n:5d}")
+    print(f"  equipment_unknown exercises: {sum(1 for row in exercises if row[7])}")
+    # Graph fingerprint: SHA-256 of every file's rows in a fixed order (same idea as dataset-v1).
+    canonical = json.dumps({name: (OUT / name).read_text(encoding="utf-8").splitlines()
+                            for name in sorted(counts)}, ensure_ascii=False, separators=(",", ":"))
+    print(f"graph fingerprint: {hashlib.sha256(canonical.encode('utf-8')).hexdigest()[:16]} -> {OUT}/")
+
+
+if __name__ == "__main__":
+    main()
