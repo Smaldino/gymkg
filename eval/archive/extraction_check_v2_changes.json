@@ -1,0 +1,55 @@
+{
+ "version": 2,
+ "date": "2026-12-18",
+ "decided_by": "user (D28)",
+ "changes": [
+  {
+   "exercise_id": "Barbell_Bench_Press_-_Medium_Grip",
+   "before": [
+    "barbell",
+    "rack"
+   ],
+   "after": [
+    "barbell",
+    "bench",
+    "rack"
+   ],
+   "why": "bench added by the user in the chat (2026-12-17); lost in the phone save"
+  },
+  {
+   "exercise_id": "Chair_Squat",
+   "before": [
+    "barbell",
+    "rack"
+   ],
+   "after": [
+    "smith machine"
+   ],
+   "why": "picture shows a Smith machine; text says 'unlock it'; field is machine"
+  },
+  {
+   "exercise_id": "Smith_Machine_Reverse_Calf_Raises",
+   "before": [
+    "smith machine",
+    "barbell",
+    "platform"
+   ],
+   "after": [
+    "smith machine",
+    "platform"
+   ],
+   "why": "guideline rule 2: 'the barbell on the smith machine' is the machine's own bar"
+  },
+  {
+   "exercise_id": "Standing_Low-Pulley_Deltoid_Raise",
+   "before": [
+    "machine",
+    "other: pulley"
+   ],
+   "after": [
+    "cable"
+   ],
+   "why": "guideline rule 2: low pulley and its machine are the cable station"
+  }
+ ]
+}
