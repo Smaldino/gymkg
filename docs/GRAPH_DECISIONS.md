@@ -1,9 +1,10 @@
 # Graph decisions — gymkg
 
+Version 2 · 2026-12-18 · D39 (Neo4j); graph-v1 frozen and checked; next free number D40
 Version 1 · 2026-12-18 · D32–D38 (milestone 2, steps 2.1–2.2)
 
 Every decision about the knowledge graph, from D32 on. Dataset decisions (D2–D31) are in
-`DATASET_DECISIONS.md`; the Notion decision log is the full record. Next free number: **D39**.
+`DATASET_DECISIONS.md`; the Notion decision log is the full record. Next free number: **D40**.
 
 | # | Decision | Status |
 | --- | --- | --- |
@@ -14,6 +15,7 @@ Every decision about the knowledge graph, from D32 on. Dataset decisions (D2–D
 | D36 | A missing item excludes its subtypes (IS_A); the answer states the assumption | ✅ |
 | D37 | The rule that decides "allowed" or "excluded" | ✅ |
 | D38 | Graph files in `data/graph/`, rebuilt, not in git; decisions in this file | ✅ |
+| D39 | Neo4j Desktop, loaded by a Python script; password in `.env`; graph-v1 frozen | ✅ |
 
 ---
 
@@ -88,6 +90,15 @@ Checks (become automatic tests in step 2.4): chest 68 / no barbell 58 / no bench
 The CSV files go in `data/graph/` and are not in git: `build_graph.py` rebuilds them in a second, and refuses to run unless the dataset is dataset-v1. Graph decisions are written in this file.
 
 ---
+
+### D39 · Neo4j, and graph-v1 frozen (2026-12-18) ✅
+**In simple words.** The graph runs in Neo4j Desktop on your PC (free, local, works offline at the oral). `src/graph/load_neo4j.py` empties the database and loads the 11 CSV files, then reads every count back: all match. The password is in `.env`, which git ignores; `.env.example` shows the settings without the password.
+
+**graph-v1.** `src/graph/check_graph.py` freezes the graph (fingerprint `9fa0ab7c19420990`) and runs: the row count of each file, no broken edges, and 17 known answers of the D37 rule, computed in Python from the files and in Cypher in Neo4j. Both pass on every case. `src/graph/queries.cypher` holds the first six queries, with their expected results.
+
+**Rejected.** AuraDB Free (cloud: pauses when unused, needs internet at the demo); `LOAD CSV` in the browser (Desktop only, harder to repeat).
+
+**Theory.** Cypher pattern matching vs SPARQL triple patterns; `WHERE NOT EXISTS` vs `FILTER NOT EXISTS` (2D, 2E; S-KG4NLP 69–80, S-GraphRAG 71–75).
 
 ## Known limits carried into the graph
 - Preacher Curl, Reverse Barbell Preacher Curls and Spider Curl USE both a barbell and an e-z curl bar (the field says one, the text the other; probably "either bar"). dataset-v1 is frozen, so it stays as a limit.
