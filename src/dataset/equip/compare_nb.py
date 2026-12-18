@@ -1,5 +1,7 @@
 """Rules vs a trained classifier for the role of each mention (D29).
 
+Version 2 · 2026-12-18 · 95% confidence interval (Wilson) on accuracy; dev labels read from
+                         eval/dev_mentions.csv (D30)
 Version 1 · 2026-12-18 · first version
 
 Question
@@ -21,20 +23,20 @@ Setup, fixed before looking at any result (no tuning on the test set)
                                                                trains on 139 rows each time
     - Compared with: the rules (rules.py v4, read from equipment_mentions_labelled.csv) and
       the all-REQUIRED baseline.
-    - Metrics: accuracy and macro-F1 (the mean F1 of the four roles, so rare roles count as
+    - Metrics: accuracy (with its 95% Wilson interval) and macro-F1 (the mean F1 of the four roles, so rare roles count as
       much as REQUIRED).
 
 Honest note
     The rules were written and revised while reading part of these labels (D19, D22, D25),
     so the comparison favours them; the fair rules figure is the held-out one in score_rules.py.
 
-Reads   data/processed/equipment_mentions_labelled.csv, eval/gold_mentions.csv (dev),
+Reads   data/processed/equipment_mentions_labelled.csv, eval/dev_mentions.csv (dev),
         eval/test_mentions.csv (test)
 Prints  one table: system x evaluation -> accuracy, macro-F1; then NB's confusion matrix (A).
 
 Run from the project folder:  uv run python src/dataset/equip/compare_nb.py
 """
-__version__ = "1"
+__version__ = "2"
 
 import re
 import sys
@@ -45,10 +47,10 @@ from sklearn.feature_extraction.text import CountVectorizer
 from sklearn.naive_bayes import MultinomialNB
 
 sys.path.insert(0, str(Path(__file__).parent))
-from score_rules import ROLES, macro_f1, match  # noqa: E402  same matching and metric as the rules
+from score_rules import ROLES, ci, macro_f1, match  # noqa: E402  same matching and metric as the rules
 
 MENTIONS = Path("data/processed/equipment_mentions_labelled.csv")
-DEV = Path("eval/gold_mentions.csv")
+DEV = Path("eval/dev_mentions.csv")
 TEST = Path("eval/test_mentions.csv")
 WINDOW = 6   # words on each side of the target
 ALPHA = 1.0  # Laplace smoothing, as in the course (add-one)
@@ -80,8 +82,9 @@ def nb_predict(train_x, train_y, test_x) -> list[str]:
 
 
 def scores(gold, pred) -> str:
-    acc = sum(g == p for g, p in zip(gold, pred)) / len(gold)
-    return f"accuracy {acc:.3f} ({sum(g == p for g, p in zip(gold, pred)):3d}/{len(gold)})   macro-F1 {macro_f1(gold, pred):.3f}"
+    right = sum(g == p for g, p in zip(gold, pred))
+    return (f"accuracy {right / len(gold):.3f} ({right:3d}/{len(gold)}, {ci(right, len(gold))})"
+            f"   macro-F1 {macro_f1(gold, pred):.3f}")
 
 
 def main() -> None:

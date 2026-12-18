@@ -1,5 +1,6 @@
 """Score the extraction check (D28): precision and recall of extract.py on a blind sample.
 
+Version 2 · 2026-12-18 · 95% confidence interval (Wilson) on precision and recall
 Version 1 · 2026-12-17 · first version
 
 What is compared
@@ -20,12 +21,12 @@ Baseline
 
 Reads   eval/extraction_sample.csv, eval/extraction_check.json (downloaded from the check page),
         data/processed/equipment_mentions.csv, data/processed/exercises_filtered.json
-Prints  micro precision / recall / F1 for the extractor and the baseline, then every miss
+Prints  micro precision / recall (each with its 95% interval) / F1 for the extractor and the baseline, then every miss
         and wrong find with its exercise, so each one can be explained.
 
 Run from the project folder:  uv run python src/dataset/equip/score_extraction.py
 """
-__version__ = "1"
+__version__ = "2"
 
 import csv
 import json
@@ -35,6 +36,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from extract import GAZETTEER  # noqa: E402  the item labels, one source of truth
+from score_rules import ci      # noqa: E402  the same 95% interval as the role scores
 
 SAMPLE = Path("eval/extraction_sample.csv")
 ANSWERS = Path("eval/extraction_check.json")
@@ -64,8 +66,8 @@ def compare(gold: dict[str, set], pred: dict[str, set]) -> tuple[int, list, list
 def report(title: str, gold: dict, pred: dict, names: dict, show: bool) -> None:
     tp, misses, wrong = compare(gold, pred)
     p, r, f = prf(tp, len(wrong), len(misses))
-    print(f"{title:<28} precision {p:.3f} ({tp}/{tp + len(wrong)})   "
-          f"recall {r:.3f} ({tp}/{tp + len(misses)})   F1 {f:.3f}")
+    print(f"{title:<28} precision {p:.3f} ({tp}/{tp + len(wrong)}, {ci(tp, tp + len(wrong))})   "
+          f"recall {r:.3f} ({tp}/{tp + len(misses)}, {ci(tp, tp + len(misses))})   F1 {f:.3f}")
     if show:
         print(f"  misses ({len(misses)}): the user lists the item, the extractor does not")
         for ex_id, item in misses:

@@ -1,5 +1,6 @@
 # Dataset decisions — gymkg
 
+Version 6 · 2026-12-18 · D30 (dev label file renamed; 95% intervals on every score); file list updated; next free number D31
 Version 5 · 2026-12-18 · D29 (rules vs Naive Bayes); next free number D30
 Version 4 · 2026-12-18 · D27 (bare "bar") and D28 (extraction check with its scores); next free number D29
 Version 3 · 2026-12-17 · step 1.1 outcomes added (Olympic-style names after M4, grip variants in M3); D26 is the roadmap, not a dataset decision; next free number D27
@@ -7,7 +8,7 @@ Version 2 · 2026-12-07 · every decision now has "In simple words" and "Why", w
 Version 1 · 2026-12-07 · first version: every dataset decision D2–D25 from the Notion decision log
 
 The Notion decision log stays the source of truth; this file is a frozen summary for the
-repository and for Claude Code. Next free number: D30 (D26 is the project roadmap, logged in Notion).
+repository and for Claude Code. Next free number: D31 (D26 is the project roadmap, logged in Notion).
 
 Step 1.1 review (2026-12-17): the 24 Olympic-style names still in the strength category
 (e.g. Dumbbell Clean) are judged after M4, only if they show up as bad substitutes; grip and
@@ -52,6 +53,7 @@ fixing the cases where it reads the text wrongly.
 | D27 | Bare "bar" | a barbell, unless the context says Smith machine, pull-up bar or e-z curl bar | ✅ |
 | D28 | Extraction check | 30 blind exercises: extractor recall 0.975, dataset field alone 0.625 | ✅ |
 | D29 | Rules, not ML | Naive Bayes on the same labels: accuracy 0.70 vs 0.97 for the rules | ✅ |
+| D30 | Evaluation files | dev labels renamed `dev_mentions.csv`; every score printed with its 95% interval | ✅ |
 | D11 | Movement pattern | add push / pull / squat / hinge labels? | 🟡 open |
 | — | Empty fields, "other" | left as they are, listed as limits | ⏸ |
 
@@ -315,6 +317,25 @@ Before the three corrections: extractor 0.952 / 0.930 / 0.941; baseline recall 0
 
 **Honest notes for the report.** The rules were revised while reading part of these labels, so the comparison favours them; the fair rules figure is the held-out one (D25). Naive Bayes was not tuned, on purpose: any tuning would have used the same 140 labels.
 
+### D30 · Clearer evaluation: dev file renamed, 95% intervals (2026-12-18) ✅
+**In simple words.** Two small changes so the numbers are read correctly. The dev labels were in a file called `gold_mentions.csv`, which sounds like the test set; it is now `eval/dev_mentions.csv`. And every score is now printed with a range, because on 40–60 examples a single number looks more precise than it is.
+
+**Decided.** `git mv` keeps the file's history; `score_rules.py` v2, `score_extraction.py` v2, `compare_nb.py` v2 and `sample_extraction_check.py` v2 read the new name (same 30-exercise sample). Old files in `eval/archive/` keep their names: there, `gold_mentions_*` means dev. The interval is the 95% Wilson score interval, which stays inside 0–1 and works near 100%.
+
+**The main scores with their intervals:**
+
+| Score | Value | 95% interval |
+| --- | --- | --- |
+| rules, test accuracy | 0.967 (58/60) | 0.886–0.991 |
+| rules, dev accuracy | 0.938 (75/80) | 0.862–0.973 |
+| Naive Bayes (window), test accuracy | 0.700 (42/60) | 0.575–0.801 |
+| all REQUIRED, test accuracy | 0.667 (40/60) | 0.541–0.773 |
+| extractor recall | 0.975 (39/40) | 0.871–0.996 |
+| extractor precision | 0.929 (39/42) | 0.810–0.975 |
+| dataset field recall | 0.625 (25/40) | 0.470–0.758 |
+
+**Why it matters.** The intervals of the rules and of Naive Bayes do not overlap, nor do those of the extractor and of the dataset field: both differences hold even with these small samples.
+
 ## 7. Open and postponed
 
 ### D11 · Movement pattern 🟡 open
@@ -351,4 +372,4 @@ Before the three corrections: extractor 0.952 / 0.930 / 0.941; baseline recall 0
 | Items added from the name only | 7 |
 | Most added items | bench 162, rack 62, plates 23, smith machine 22, rope 19, bands 17, pull-up bar 17 |
 
-Files: `src/dataset/filter_exercises.py` v1 · `src/dataset/equip/extract.py` v3 · `rules.py` v4 · `enrich.py` v4 · `score_rules.py` v1 · `eval/test_mentions.csv`, `eval/gold_mentions.csv` label files v4.
+Files (2026-12-18): `src/dataset/filter_exercises.py` v1 · `src/dataset/equip/extract.py` v3 · `rules.py` v5 (docstring only since v4) · `enrich.py` v4 · `score_rules.py` v2 · `score_extraction.py` v2 · `sample_extraction_check.py` v2 · `compare_nb.py` v2 · `eval/test_mentions.csv`, `eval/dev_mentions.csv` (named `gold_mentions.csv` until D30) label files v4.

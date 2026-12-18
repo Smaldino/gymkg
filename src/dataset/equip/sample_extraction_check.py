@@ -1,5 +1,6 @@
 """Pick the exercises for the extraction check (D28): does extract.py find every item?
 
+Version 2 · 2026-12-18 · dev labels read from eval/dev_mentions.csv (renamed, D30); same sample
 Version 1 · 2026-12-17 · first version
 
 Why
@@ -15,12 +16,12 @@ How the sample is drawn
       on them, so they are not a fair test;
     - simple random sample with a fixed seed, so the same 30 come out on every run.
 
-Reads   data/processed/exercises_filtered.json, eval/test_mentions.csv, eval/gold_mentions.csv
+Reads   data/processed/exercises_filtered.json, eval/test_mentions.csv, eval/dev_mentions.csv
 Writes  eval/extraction_sample.csv   (exercise_id, name), sorted by name
 
 Run from the project folder:  uv run python src/dataset/equip/sample_extraction_check.py
 """
-__version__ = "1"
+__version__ = "2"
 
 import csv
 import json
@@ -28,7 +29,7 @@ import random
 from pathlib import Path
 
 FILTERED = Path("data/processed/exercises_filtered.json")
-LABEL_FILES = [Path("eval/test_mentions.csv"), Path("eval/gold_mentions.csv")]
+LABEL_FILES = [Path("eval/test_mentions.csv"), Path("eval/dev_mentions.csv")]
 OUT = Path("eval/extraction_sample.csv")
 SAMPLE_SIZE = 30
 SEED = 28  # the decision number (D28): fixed so the sample never changes
