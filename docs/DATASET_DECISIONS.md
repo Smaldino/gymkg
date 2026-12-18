@@ -1,5 +1,6 @@
 # Dataset decisions — gymkg
 
+Version 7 · 2026-12-18 · D11 decided (option B); D31 dataset frozen as dataset-v1; next free number D32
 Version 6 · 2026-12-18 · D30 (dev label file renamed; 95% intervals on every score); file list updated; next free number D31
 Version 5 · 2026-12-18 · D29 (rules vs Naive Bayes); next free number D30
 Version 4 · 2026-12-18 · D27 (bare "bar") and D28 (extraction check with its scores); next free number D29
@@ -8,7 +9,7 @@ Version 2 · 2026-12-07 · every decision now has "In simple words" and "Why", w
 Version 1 · 2026-12-07 · first version: every dataset decision D2–D25 from the Notion decision log
 
 The Notion decision log stays the source of truth; this file is a frozen summary for the
-repository and for Claude Code. Next free number: D31 (D26 is the project roadmap, logged in Notion).
+repository and for Claude Code. Next free number: D32 (D26 is the project roadmap, logged in Notion).
 
 Step 1.1 review (2026-12-17): the 24 Olympic-style names still in the strength category
 (e.g. Dumbbell Clean) are judged after M4, only if they show up as bad substitutes; grip and
@@ -54,7 +55,8 @@ fixing the cases where it reads the text wrongly.
 | D28 | Extraction check | 30 blind exercises: extractor recall 0.975, dataset field alone 0.625 | ✅ |
 | D29 | Rules, not ML | Naive Bayes on the same labels: accuracy 0.70 vs 0.97 for the rules | ✅ |
 | D30 | Evaluation files | dev labels renamed `dev_mentions.csv`; every score printed with its 95% interval | ✅ |
-| D11 | Movement pattern | add push / pull / squat / hinge labels? | 🟡 open |
+| D11 | Movement pattern | use the existing force + mechanic fields; finer patterns are future work | ✅ |
+| D31 | Freeze | dataset-v1: fingerprint 896b040559184be0, checked by freeze_check.py; git tag dataset-v1 | ✅ |
 | — | Empty fields, "other" | left as they are, listed as limits | ⏸ |
 
 Not about the dataset (for context only): D1 task, D7 systems, D8 / D14 / D15 questions and lexicon, D9 evaluation, D12 calendar.
@@ -338,12 +340,22 @@ Before the three corrections: extractor 0.952 / 0.930 / 0.941; baseline recall 0
 
 ## 7. Open and postponed
 
-### D11 · Movement pattern 🟡 open
-**In simple words.** A good substitute usually moves the same way: a push for a push, a pull for a pull. Labelling each exercise with its movement pattern could make suggestions better.
+### D11 · Movement pattern (proposed 2026-11; decided 2026-12-18) ✅
+**In simple words.** A good substitute usually moves the same way: a press for a press, a row for a row. The dataset already has two fields that describe this roughly: `force` (push 296, pull 310, static 8, empty 8) and `mechanic` (compound 366, isolation 252, empty 4). Together they separate a press (compound push) from a fly (isolation push).
 
-**Proposal.** About 12 classes (horizontal push, vertical pull, squat, hinge, …), built with rules, checked on ~100 hand-labelled exercises, used as an extra ranking signal in system 3.
+**Decided (option B).** Use `force` and `mechanic` as they are: properties in the graph (M2) and a ranking signal (M4). No new labels. Finer patterns (squat, hinge, horizontal vs vertical push…) are future work in the report.
 
-**To weigh.** A first try gave 34 classes, left 42 exercises unclassified, and matched "chin" inside "machine". Doing it well takes about a week; with a January exam it could be "future work" in the report.
+**Why.**
+- *Options considered:* A, new rules on the names for about 12 patterns (a first try gave 34 classes, left 42 exercises out and matched "chin" inside "machine"; it would need a new hand check, about a week of work done well); B, the existing fields; C, no movement signal at all.
+- *B costs nothing* and gives a real signal now; A would take time the knowledge graph (M2) needs, with the project already 3 days behind the roadmap.
+- *Known limit:* "pull" mixes a deadlift (hinge) with a row (pull); state it in the report.
+
+### D31 · Dataset frozen as dataset-v1 (2026-12-18) ✅
+**In simple words.** Everything from M2 on is built on `exercises_enriched.json`. It is not in git (the scripts rebuild it), so we fix its version and make any change visible.
+
+**Decided.** `src/dataset/freeze_check.py` v1 prints a fingerprint of the file's content (SHA-256 of the data in one fixed JSON form, so Windows and Linux agree) and the key counts, and stops with an error if they differ from dataset-v1: fingerprint `896b040559184be0`, 622 exercises, 298 with an added item, 32 with a one-of group. Every later milestone runs it first. After the merge of milestone 1, `main` gets the git tag `dataset-v1`. Changing the dataset after this needs a new decision and a new version (dataset-v2).
+
+**Why.** The results of M6 must come from the data described in the Data section (reproducibility; test-set integrity, 0A.8).
 
 ### Empty fields and "other" equipment ⏸ postponed
 **In simple words.** A few exercises have missing information. Fixing them is small but slow work, so we left them and will name them as a limit.
