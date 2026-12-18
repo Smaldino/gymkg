@@ -1,11 +1,13 @@
 # Dataset decisions — gymkg
 
+Version 5 · 2026-12-18 · D29 (rules vs Naive Bayes); next free number D30
+Version 4 · 2026-12-18 · D27 (bare "bar") and D28 (extraction check with its scores); next free number D29
 Version 3 · 2026-12-17 · step 1.1 outcomes added (Olympic-style names after M4, grip variants in M3); D26 is the roadmap, not a dataset decision; next free number D27
 Version 2 · 2026-12-07 · every decision now has "In simple words" and "Why", with the options considered
 Version 1 · 2026-12-07 · first version: every dataset decision D2–D25 from the Notion decision log
 
 The Notion decision log stays the source of truth; this file is a frozen summary for the
-repository and for Claude Code. Next free number: D27 (D26 is the project roadmap, logged in Notion).
+repository and for Claude Code. Next free number: D30 (D26 is the project roadmap, logged in Notion).
 
 Step 1.1 review (2026-12-17): the 24 Olympic-style names still in the strength category
 (e.g. Dumbbell Clean) are judged after M4, only if they show up as bad substitutes; grip and
@@ -47,6 +49,9 @@ fixing the cases where it reads the text wrongly.
 | D22 | Known errors | five wrong results fixed with rules | ✅ |
 | D19 | Hand labels | you checked the labels blind; rules clarified | ✅ |
 | D25 | Guideline v3 | naming the equipment = needed; pointing back at it = nothing new | ✅ |
+| D27 | Bare "bar" | a barbell, unless the context says Smith machine, pull-up bar or e-z curl bar | ✅ |
+| D28 | Extraction check | 30 blind exercises: extractor recall 0.975, dataset field alone 0.625 | ✅ |
+| D29 | Rules, not ML | Naive Bayes on the same labels: accuracy 0.70 vs 0.97 for the rules | ✅ |
 | D11 | Movement pattern | add push / pull / squat / hinge labels? | 🟡 open |
 | — | Empty fields, "other" | left as they are, listed as limits | ⏸ |
 
@@ -200,6 +205,16 @@ Not about the dataset (for context only): D1 task, D7 systems, D8 / D14 / D15 qu
 
 ---
 
+### D27 · A bare "bar" is a barbell (2026-12-17) ✅
+**In simple words.** When the text just says "the bar", we read it as a normal barbell, unless the exercise shows it is something else: the Smith machine's bar, a pull-up bar, or an e-z curl bar.
+
+**Decided.** This is how `extract.py` v3 already worked; the decision makes the default explicit.
+
+**Why.**
+- *It is where most of the evidence is:* 627 of the 774 barbell mentions in the 622 exercises are a bare "bar"; leaving it unlinked would lose them.
+- *The field alone is not enough:* Smith exercises often say "machine" or "barbell" in the field, so the context (the name, "smith" in the text) has to decide.
+- *Known exceptions:* Hanging Bar Good Morning (a pull-up bar); Chair Squat (a Smith machine without "Smith" in its name, found in D28).
+
 ## 5. Fixing the known errors
 
 ### D22 · The five known equipment errors (2026-12-01, 2026-12-02) ✅
@@ -258,6 +273,47 @@ Not about the dataset (for context only): D1 task, D7 systems, D8 / D14 / D15 qu
 **Honest notes for the report.** Claude wrote the first labels; the first 20 dev rows were not blind; rules v4 were written after seeing the 33 relabelled rows (17 of them test); several fixes (D16–D18, D22) came from reading test sentences; with so few rows, one mention moves the test score by 1.7 points.
 
 ---
+
+### D28 · Extraction check: does the extractor find every item? (2026-12-17, scored 2026-12-18) ✅
+**In simple words.** The hand labels only judged words the extractor had already found. This check asks the opposite question: of all the equipment the text talks about, how much does it find? You read 30 random exercises without seeing the extractor's answer and listed every item mentioned.
+
+**Decided.** 30 exercises drawn at random (seed 28) from the 622, leaving out the 115 in the hand-label files; unit = one (exercise, item) pair; any role counts; the real item is ticked (a Smith machine's bar is "smith machine"). Baseline: the dataset's equipment field alone. Three of your labels were corrected to the guideline after scoring (Smith bar, low pulley → cable, Chair Squat → smith machine from the picture); the original file is in `eval/archive/`. The two extractor errors were **not** fixed, because fixing after seeing the test would be tuning on it.
+
+**Scores:**
+
+| | Precision | Recall | F1 |
+| --- | --- | --- | --- |
+| extractor (`extract.py` v3) | 0.929 (39/42) | 0.975 (39/40) | 0.951 |
+| baseline: dataset field only | 0.893 (25/28) | 0.625 (25/40) | 0.735 |
+
+Before the three corrections: extractor 0.952 / 0.930 / 0.941; baseline recall 0.558.
+
+**What the errors are.** Every equipment word in the 30 texts was found; the errors are linking errors. Chair Squat: a Smith machine not named as such, read as barbell + rack (one miss, two wrong finds). Glute Ham Raise: "foot plate" read as weight plates (one wrong find).
+
+**Honest notes for the report.** One annotator (you); 30 exercises is small, so one pair moves recall by 2.5 points; the three corrections were made after seeing the scores, but each follows the guideline or the picture, and both versions are reported.
+
+### D29 · Hand-written rules, not a trained classifier, for the roles (2026-12-18) ✅
+**In simple words.** Deciding whether a mention is required, optional, an alternative or not needed is a classification task. We could have trained a model on the hand labels; we wrote rules instead. To check that choice, we trained the course's standard model, Naive Bayes, on the same labels and compared.
+
+**Decided.** Keep the rules. The comparison stays in the project as evidence (`compare_nb.py`).
+
+**Setup (fixed before running).** Multinomial Naive Bayes, Laplace smoothing (alpha 1), bag of words of the sentence with the mention replaced by "target"; two views: whole sentence, and 6 words on each side. A: trained on dev (80), tested on test (60). B: leave-one-out on all 140.
+
+**Scores:**
+
+| | A: accuracy | A: macro-F1 | B: accuracy | B: macro-F1 |
+| --- | --- | --- | --- | --- |
+| all REQUIRED (baseline) | 0.667 | 0.200 | 0.671 | 0.201 |
+| rules (`rules.py` v4) | 0.967 | 0.900 | 0.950 | 0.885 |
+| Naive Bayes, sentence | 0.667 | 0.547 | 0.693 | 0.522 |
+| Naive Bayes, window | 0.700 | 0.564 | 0.700 | 0.554 |
+
+**Why.**
+- *Too little data:* 140 labels, and the rare roles have 3 (OPTIONAL) and 16 (ALTERNATIVE) examples. Naive Bayes ends up close to "always REQUIRED".
+- *Order matters, and a bag of words throws it away:* on test, Naive Bayes labels **all 12** NOT_NEEDED mentions as REQUIRED. "Rack the bar" or "similar to a bench press" need the word order and the structure, which the rules read.
+- *Rules are explainable:* every role can be traced to one rule.
+
+**Honest notes for the report.** The rules were revised while reading part of these labels, so the comparison favours them; the fair rules figure is the held-out one (D25). Naive Bayes was not tuned, on purpose: any tuning would have used the same 140 labels.
 
 ## 7. Open and postponed
 
