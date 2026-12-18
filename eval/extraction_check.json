@@ -1,0 +1,249 @@
+[
+ {
+  "exercise_id": "Alternating_Kettlebell_Row",
+  "items": [
+   "kettlebells"
+  ],
+  "other": "",
+  "done": true
+ },
+ {
+  "exercise_id": "Barbell_Bench_Press_-_Medium_Grip",
+  "items": [
+   "barbell",
+   "bench",
+   "rack"
+  ],
+  "other": "",
+  "done": true
+ },
+ {
+  "exercise_id": "Butterfly",
+  "items": [
+   "machine"
+  ],
+  "other": "",
+  "done": true
+ },
+ {
+  "exercise_id": "Chair_Squat",
+  "items": [
+   "smith machine"
+  ],
+  "other": "",
+  "done": true
+ },
+ {
+  "exercise_id": "Cuban_Press",
+  "items": [
+   "dumbbell"
+  ],
+  "other": "",
+  "done": true
+ },
+ {
+  "exercise_id": "Double_Kettlebell_Jerk",
+  "items": [
+   "kettlebells"
+  ],
+  "other": "",
+  "done": true
+ },
+ {
+  "exercise_id": "Double_Kettlebell_Push_Press",
+  "items": [
+   "kettlebells"
+  ],
+  "other": "",
+  "done": true
+ },
+ {
+  "exercise_id": "Double_Kettlebell_Snatch",
+  "items": [
+   "kettlebells"
+  ],
+  "other": "",
+  "done": true
+ },
+ {
+  "exercise_id": "Double_Kettlebell_Windmill",
+  "items": [
+   "kettlebells"
+  ],
+  "other": "",
+  "done": true
+ },
+ {
+  "exercise_id": "Dumbbell_Lying_Pronation",
+  "items": [
+   "dumbbell",
+   "bench"
+  ],
+  "other": "",
+  "done": true
+ },
+ {
+  "exercise_id": "Exercise_Ball_Crunch",
+  "items": [
+   "exercise ball"
+  ],
+  "other": "",
+  "done": true
+ },
+ {
+  "exercise_id": "Freehand_Jump_Squat",
+  "items": [],
+  "other": "",
+  "done": true
+ },
+ {
+  "exercise_id": "Front_Barbell_Squat_To_A_Bench",
+  "items": [
+   "barbell",
+   "bench",
+   "rack"
+  ],
+  "other": "",
+  "done": true
+ },
+ {
+  "exercise_id": "Glute_Ham_Raise",
+  "items": [],
+  "other": "",
+  "done": true
+ },
+ {
+  "exercise_id": "Hip_Extension_with_Bands",
+  "items": [
+   "bands"
+  ],
+  "other": "",
+  "done": true
+ },
+ {
+  "exercise_id": "Hip_Lift_with_Band",
+  "items": [
+   "dumbbell",
+   "rack",
+   "bands"
+  ],
+  "other": "",
+  "done": true
+ },
+ {
+  "exercise_id": "Incline_Dumbbell_Flyes",
+  "items": [
+   "dumbbell",
+   "bench"
+  ],
+  "other": "",
+  "done": true
+ },
+ {
+  "exercise_id": "Incline_Hammer_Curls",
+  "items": [
+   "dumbbell",
+   "bench"
+  ],
+  "other": "",
+  "done": true
+ },
+ {
+  "exercise_id": "Janda_Sit-Up",
+  "items": [],
+  "other": "",
+  "done": true
+ },
+ {
+  "exercise_id": "Kettlebell_Hang_Clean",
+  "items": [
+   "kettlebells"
+  ],
+  "other": "",
+  "done": true
+ },
+ {
+  "exercise_id": "Kettlebell_Seesaw_Press",
+  "items": [
+   "kettlebells"
+  ],
+  "other": "",
+  "done": true
+ },
+ {
+  "exercise_id": "Lying_Close-Grip_Barbell_Triceps_Extension_Behind_The_Head",
+  "items": [
+   "e-z curl bar",
+   "barbell",
+   "bench"
+  ],
+  "other": "",
+  "done": true
+ },
+ {
+  "exercise_id": "One-Arm_Side_Deadlift",
+  "items": [
+   "barbell"
+  ],
+  "other": "",
+  "done": true
+ },
+ {
+  "exercise_id": "Seated_Palms-Down_Barbell_Wrist_Curl",
+  "items": [
+   "barbell"
+  ],
+  "other": "",
+  "done": true
+ },
+ {
+  "exercise_id": "Single_Dumbbell_Raise",
+  "items": [
+   "dumbbell"
+  ],
+  "other": "",
+  "done": true
+ },
+ {
+  "exercise_id": "Smith_Machine_Reverse_Calf_Raises",
+  "items": [
+   "smith machine",
+   "platform"
+  ],
+  "other": "",
+  "done": true
+ },
+ {
+  "exercise_id": "Snatch_Pull",
+  "items": [
+   "barbell"
+  ],
+  "other": "",
+  "done": true
+ },
+ {
+  "exercise_id": "Standing_Low-Pulley_Deltoid_Raise",
+  "items": [
+   "cable"
+  ],
+  "other": "",
+  "done": true
+ },
+ {
+  "exercise_id": "Straight_Raises_on_Incline_Bench",
+  "items": [
+   "barbell",
+   "bench"
+  ],
+  "other": "",
+  "done": true
+ },
+ {
+  "exercise_id": "Wrist_Rotations_with_Straight_Bar",
+  "items": [
+   "barbell"
+  ],
+  "other": "",
+  "done": true
+ }
+]

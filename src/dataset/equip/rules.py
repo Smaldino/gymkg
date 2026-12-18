@@ -1,5 +1,8 @@
 """Step 2 - rule labeller: decide the role of each equipment mention.
 
+Version 5 · 2026-12-18 · docstring only: the rules ARE the classifier; the old plan of training a
+                         model on their labels (model.py) was dropped; D29 compares them with
+                         Naive Bayes (compare_nb.py). No change to the code or the results
 Version 4 · 2026-12-04 · guideline v3 (D25): a word that only refers back to the equipment, or
                          names one of its parts, is NOT_NEEDED: "the bar" / "the rack" of a Smith
                          machine, "the machine" of a cable exercise. Only a phrase naming the
@@ -35,10 +38,12 @@ Labels
               of a leg press), ...
 
 The rules look only at the sentence around the mention and at the exercise
-name / listed equipment. They are used twice: as a baseline, and to create
-the (noisy) training labels for the classifier in model.py.
+name / listed equipment. They are the role classifier of the pipeline: hand-written
+rules instead of a trained model, because only 140 mentions are hand-labelled and the
+rare roles have very few examples. compare_nb.py measures this choice against a
+Multinomial Naive Bayes trained on the same labels (D29).
 """
-__version__ = "4"
+__version__ = "5"
 
 import re
 from extract import GAZETTEER
