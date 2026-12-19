@@ -1,12 +1,13 @@
 # Question decisions — gymkg
 
+Version 4 · 2026-12-19 · D46 (how the answers are scored); score_reader.py; Evaluation-setup draft; next free number D47
 Version 3 · 2026-12-19 · D45 (generated test set questions_v1); reader v3; lexicon v1.2; next free number D46
 Version 2 · 2026-12-19 · D43 (question reader), D44 (movement patterns, planned for M4); lexicon v1.1; next free number D45
 Version 1 · 2026-12-19 · D40–D42 (milestone 3, steps 3.1–3.2)
 
 Decisions about the test questions, the lexicon and the question reader, from D40 on.
 Dataset decisions (D2–D31) are in `DATASET_DECISIONS.md`, graph decisions (D32–D39) in
-`GRAPH_DECISIONS.md`; the Notion decision log is the full record. Next free number: **D46**.
+`GRAPH_DECISIONS.md`; the Notion decision log is the full record. Next free number: **D47**.
 
 | # | Decision | Status |
 | --- | --- | --- |
@@ -16,6 +17,7 @@ Dataset decisions (D2–D31) are in `DATASET_DECISIONS.md`, graph decisions (D32
 | D43 | The question reader: rules + lexicon; exact → fuzzy → embedding linking; "not found" below a threshold | ✅ |
 | D44 | Movement patterns as an exercise property (replaces part of D11), done at the start of M4 | ✅ planned |
 | D45 | The test set: 110 generated questions, `data/questions/questions_v1.jsonl` | ✅ |
+| D46 | Scoring the answers: 3 suggestions, checked by rule (exists, violates, same muscle); violation rate, valid@3; McNemar | ✅ |
 
 ---
 
@@ -103,3 +105,28 @@ Dataset decisions (D2–D31) are in `DATASET_DECISIONS.md`, graph decisions (D32
 **Lexicon v1.2.** 11 phrases meaning "no equipment at all" ("bodyweight only", "no equipment", "without weights"…) with the new target `none`: the reader reads them as "only", with nothing allowed. Added before generating the questions.
 
 **Theory.** Controlled generation of a test set: the number of constraints changes, the rest is balanced (1D evaluation design).
+
+### D46 · How the systems' answers are scored (2026-12-19) ✅
+**In simple words.** Fixed now, before the systems exist, so it cannot be bent later. Every system gives **3 substitutes** per question. Each suggestion is checked automatically:
+1. **exists**: it can be linked to an exercise of the dataset (free-text names from the LLM go through the same linker as the reader); otherwise "not in the dataset";
+2. **violates**: it breaks the D37 rule for the question's missing items (for "only X": it needs anything else);
+3. **same muscle**: it shares a primary muscle with the exercise to replace.
+
+A suggestion is **valid** if it exists, does not violate and shares a muscle.
+
+**Metrics (per group 1 / 2 / 3 / only, each with a 95% Wilson interval).**
+- **violation rate**: questions where at least one suggestion breaks a constraint (the core result);
+- **valid@3**: share of the 3 suggestions that are valid;
+- **not in the dataset**: share of suggestions that cannot be linked.
+
+**Human judgement (D41).** 20 questions × 5 systems: "good substitute?" yes / no; 30 GraphRAG answers checked for faithfulness (every claim about equipment and muscles supported by the facts given).
+
+**Comparing systems.** Same questions for all, so a paired test: McNemar's test on the violation outcome.
+
+**Known risk.** A free-text suggestion linked to the wrong exercise could be misjudged: a sample of these links is checked by hand.
+
+**Measuring the reader.** `src/questions/score_reader.py` v1 scores any labelled question file: exercise accuracy (incl. correct "not found"), constraint accuracy, both, with intervals and per link method. Results: dev 15/17 (0.882, CI 0.657–0.967; the 2 errors are descriptions), generated 110/110 (all by exact match: the fuzzy and embedding tiers are only tested by real questions). The friends' questions go in `eval/friends_questions.jsonl` (same fields; you label the expected reading) and are scored with the same command when they arrive.
+
+**Report.** `docs/report/04_evaluation_setup.md` v1.
+
+**Theory.** Automatic evaluation by rule; paired comparison (McNemar); precision-style metrics at k = 3 (1D).
