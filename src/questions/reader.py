@@ -1,5 +1,11 @@
 """Step 3.3 - the question reader: free text -> exercise to replace + missing items (D43).
 
+Version 3 · 2026-12-19 · two general bugs found while checking the generated questions: "good" was
+                         dropped as a determiner ("good morning" became "morning"); without a
+                         trigger word, a name inside a constrained item ("without an incline
+                         bench") could be taken as the exercise
+Version 2 · 2026-12-19 · "no equipment / bodyweight only" (lexicon target "none") = mode only with
+                         nothing allowed (D45)
 Version 1 · 2026-12-19 · first version
 
 What it returns for one question
@@ -35,7 +41,7 @@ Reads   data/lexicon/lexicon.csv, data/graph/nodes_exercise.csv, nodes_equipment
         the GAZETTEER of src/dataset/equip/extract.py
 Run     uv run python src/questions/reader.py "I have no bench, what can I do instead of bench press?"
 """
-__version__ = "1"
+__version__ = "3"
 
 import csv
 import re
@@ -67,7 +73,7 @@ LIST_WORDS = {"a", "an", "the", "any", "my", "or", "and", "nor", "also", "either
               "even", "own", "some", "of", "access", "to", "have", "got", "use", "using", "with"}
 AFTER_CUE = re.compile(r"^\s*(?:is|are|'s|s)?\s*(?:all\s+)?(?:taken|busy|broken|occupied|missing|"
                        r"unavailable|not available|in use|being used)\b")
-DETERMINERS = re.compile(r"^(?:the|a|an|my|some|doing|do|a good|good|an? alternative to)\s+")
+DETERMINERS = re.compile(r"^(?:the|a|an|my|some|doing|do|an? alternative to)\s+")   # not "good": "good morning"
 
 
 def normalise(text: str) -> str:
@@ -98,12 +104,14 @@ def resources():
                           key=len, reverse=True)
     only_cues = sorted((r["phrase"] for r in lex if r["part"] == "constraint" and r["target"] == "only"),
                        key=len, reverse=True)
+    none_cues = sorted((r["phrase"] for r in lex if r["part"] == "constraint" and r["target"] == "none"),
+                       key=len, reverse=True)
     muscles = {r["phrase"]: r["target"] for r in lex if r["part"] == "muscle"}
     with Path("data/graph/nodes_muscle.csv").open(encoding="utf-8", newline="") as f:
         muscles.update({r["name"]: r["name"] for r in csv.DictReader(f)})
     return {"names": names, "items": items, "ex_phrases": ex_phrases, "eq": eq_patterns,
             "muscles": muscles,
-            "missing_cues": missing_cues, "only_cues": only_cues}
+            "missing_cues": missing_cues, "only_cues": only_cues, "none_cues": none_cues}
 
 
 def find_equipment(text: str) -> list[tuple[int, int, str]]:
@@ -194,9 +202,15 @@ def read(question: str) -> dict:
     if span:
         exercise_id, method, score = link_exercise(text[span[0]:span[1]])
     if exercise_id is None and not span:               # no trigger: look for a known name anywhere
+        # ... but not inside an item that follows a constraint word ("without an incline bench")
+        cue_ends = [e for _, e in find_cues(text, res["missing_cues"] + res["only_cues"])]
+        constrained = [(s, e) for s, e, _ in find_equipment(text)
+                       if any(0 <= s - c <= 15 for c in cue_ends)]
         best = None
         for p, eid in res["ex_phrases"].items():
             for m in re.finditer(r"(?<![a-z])" + re.escape(p) + r"(?![a-z])", text):
+                if any(a < m.end() and m.start() < b for a, b in constrained):
+                    continue
                 if best is None or len(p) > len(best[2]):
                     best = (m.start(), m.end(), p, eid)
         if best:
@@ -240,7 +254,8 @@ def read(question: str) -> dict:
         else:
             unassigned.add(lab)
 
-    mode = "only" if allowed else "missing"
+    no_equipment = bool(find_cues(text, res["none_cues"]))   # "no equipment", "bodyweight only"
+    mode = "only" if allowed or no_equipment else "missing"
     if mode == "only":
         missing = set(res["items"]) - allowed
     return {"question": question, "exercise_id": exercise_id,

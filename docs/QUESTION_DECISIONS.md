@@ -1,11 +1,12 @@
 # Question decisions — gymkg
 
+Version 3 · 2026-12-19 · D45 (generated test set questions_v1); reader v3; lexicon v1.2; next free number D46
 Version 2 · 2026-12-19 · D43 (question reader), D44 (movement patterns, planned for M4); lexicon v1.1; next free number D45
 Version 1 · 2026-12-19 · D40–D42 (milestone 3, steps 3.1–3.2)
 
 Decisions about the test questions, the lexicon and the question reader, from D40 on.
 Dataset decisions (D2–D31) are in `DATASET_DECISIONS.md`, graph decisions (D32–D39) in
-`GRAPH_DECISIONS.md`; the Notion decision log is the full record. Next free number: **D45**.
+`GRAPH_DECISIONS.md`; the Notion decision log is the full record. Next free number: **D46**.
 
 | # | Decision | Status |
 | --- | --- | --- |
@@ -14,6 +15,7 @@ Dataset decisions (D2–D31) are in `DATASET_DECISIONS.md`, graph decisions (D32
 | D42 | The lexicon: four parts, public sources where they exist, written before the questions | ✅ |
 | D43 | The question reader: rules + lexicon; exact → fuzzy → embedding linking; "not found" below a threshold | ✅ |
 | D44 | Movement patterns as an exercise property (replaces part of D11), done at the start of M4 | ✅ planned |
+| D45 | The test set: 110 generated questions, `data/questions/questions_v1.jsonl` | ✅ |
 
 ---
 
@@ -83,3 +85,21 @@ Dataset decisions (D2–D31) are in `DATASET_DECISIONS.md`, graph decisions (D32
 
 **Future work (your note).** For biceps, triceps and shoulder exercises, also distinguish the **position of the shoulder / upper arm** (e.g. arm behind the body as in an incline curl, in front as in a preacher curl, overhead as in an overhead triceps extension), which changes which part of the muscle is trained most.
 
+
+### D45 · The test set questions_v1 (2026-12-19) ✅
+**In simple words.** `src/questions/generate_questions.py` v1 builds **110 questions** (seed 45): 30 with 1 missing item, 30 with 2, 30 with 3, and 20 "only X". Saved in `data/questions/questions_v1.jsonl` (in git: the frozen test set; SHA-256 starts `c557c22f81f19394`). Each line has the question and its expected reading (exercise, missing items, mode), the number of allowed substitutes and the template used.
+
+**How a question is made.**
+1. the exercise to replace: one of the 60 standard exercises of the lexicon, at most 3 times each (48 different exercises are used);
+2. the first missing item is one the exercise really uses or needs one of ("bench press, no bench"), so the constraint always matters; the others come from its other equipment, then from 13 common gym items (so some constraints are irrelevant to the exercise, which tests whether a system gets distracted);
+3. "only X": nine home setups, from "only dumbbells" to "no equipment at all";
+4. the sentence: 10 templates for missing items, 4 for "only", 2 for "no equipment", with the words drawn from the lexicon ("RDL", "DB", "squat stands", "bar to hang from");
+5. kept only if the D37 rule leaves at least 3 other exercises with a shared primary muscle (the smallest is exactly 3).
+
+**Spread.** By primary muscle of the exercise: quadriceps 23, chest 18, triceps 11, biceps 10, middle back 10, shoulders 9, hamstrings 9, glutes 6, lats 4, others 2–3.
+
+**Reader check, and two fixes (reader v3).** Reading the 110 generated questions showed two general bugs: "good" was dropped as a determiner ("good morning" became "morning"), and without a trigger word a name inside a constrained item ("without an incline bench") could be taken as the exercise. Both were fixed; the reader then reads **110 of 110** generated questions correctly and still 15 of 17 dev questions. This is expected and not a fair test (the templates use the lexicon's own words): the reader's real test is the friends' questions.
+
+**Lexicon v1.2.** 11 phrases meaning "no equipment at all" ("bodyweight only", "no equipment", "without weights"…) with the new target `none`: the reader reads them as "only", with nothing allowed. Added before generating the questions.
+
+**Theory.** Controlled generation of a test set: the number of constraints changes, the rest is balanced (1D evaluation design).

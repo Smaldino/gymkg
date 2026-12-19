@@ -349,3 +349,14 @@ exercise,db press,Dumbbell_Bench_Press,ours,added in v1 before any test question
 exercise,db fly,Dumbbell_Flyes,ours,added in v1 before any test question was read
 exercise,db flyes,Dumbbell_Flyes,ours,added in v1 before any test question was read
 exercise,db lunge,Dumbbell_Lunges,ours,added in v1 before any test question was read
+constraint,no equipment,none,ours,"v1.2: ""no equipment at all"" = only bodyweight (D45); added before generating the test questions"
+constraint,without equipment,none,ours,"v1.2: ""no equipment at all"" = only bodyweight (D45); added before generating the test questions"
+constraint,without any equipment,none,ours,"v1.2: ""no equipment at all"" = only bodyweight (D45); added before generating the test questions"
+constraint,no gear,none,ours,"v1.2: ""no equipment at all"" = only bodyweight (D45); added before generating the test questions"
+constraint,bodyweight only,none,ours,"v1.2: ""no equipment at all"" = only bodyweight (D45); added before generating the test questions"
+constraint,only bodyweight,none,ours,"v1.2: ""no equipment at all"" = only bodyweight (D45); added before generating the test questions"
+constraint,just bodyweight,none,ours,"v1.2: ""no equipment at all"" = only bodyweight (D45); added before generating the test questions"
+constraint,body weight only,none,ours,"v1.2: ""no equipment at all"" = only bodyweight (D45); added before generating the test questions"
+constraint,nothing at all,none,ours,"v1.2: ""no equipment at all"" = only bodyweight (D45); added before generating the test questions"
+constraint,no weights,none,ours,"v1.2: ""no equipment at all"" = only bodyweight (D45); added before generating the test questions"
+constraint,without weights,none,ours,"v1.2: ""no equipment at all"" = only bodyweight (D45); added before generating the test questions"
