@@ -63,3 +63,30 @@ RETURN q.name AS missing_item;
 MATCH (e:Exercise)
 RETURN e.pattern AS pattern, count(*) AS exercises
 ORDER BY exercises DESC;
+
+// ---------------------------------------------------------------------------------------
+// Q8 (D53, D54) · System 3 inside the graph: the substitutes for the bench press with NO BENCH,
+// with their D53 score (pattern 3, mechanic 1, force 1, secondary Jaccard 1, level 0.5).
+// Expected: 34 candidates; the best score is 6.5 (Cable Chest Press, Pushups, Machine Bench Press, ...).
+// The final order of equal scores is decided in Python by the cosine (s3_graph.py).
+MATCH (q:Equipment) WHERE q.name IN ["bench"]
+WITH collect(q.name) AS n
+MATCH (t:Exercise {name: "Barbell Bench Press - Medium Grip"})
+WITH n, t, [(t)-[:PRIMARY]->(m:Muscle) | m.name] AS tprim, [(t)-[:SECONDARY]->(m:Muscle) | m.name] AS tsec
+MATCH (x:Exercise)
+WHERE x <> t
+  AND EXISTS { MATCH (x)-[:PRIMARY]->(m:Muscle) WHERE m.name IN tprim }
+  AND NOT EXISTS { MATCH (x)-[:USES]->(u:Equipment) WHERE u.name IN n }
+  AND NOT EXISTS { MATCH (x)-[:NEEDS_ONE_OF]->(g:EquipmentGroup)
+                   WHERE all(o IN [(g)-[:OPTION]->(e:Equipment) | e.name] WHERE o IN n) }
+  AND NOT (x.equipment_unknown AND size(n) > 0)
+WITH x, t, tsec, [(x)-[:SECONDARY]->(m:Muscle) | m.name] AS xsec
+WITH x, t, size([s IN xsec WHERE s IN tsec]) AS common, size(xsec) + size([s IN tsec WHERE NOT s IN xsec]) AS union_
+RETURN x.name AS substitute, x.pattern AS pattern,
+       (CASE WHEN x.pattern = t.pattern THEN 3.0 ELSE 0.0 END)
+     + (CASE WHEN x.mechanic IS NOT NULL AND x.mechanic = t.mechanic THEN 1.0 ELSE 0.0 END)
+     + (CASE WHEN x.force IS NOT NULL AND x.force = t.force THEN 1.0 ELSE 0.0 END)
+     + (CASE WHEN union_ > 0 THEN toFloat(common) / union_ ELSE 0.0 END)
+     + (CASE WHEN x.level = t.level THEN 0.5 ELSE 0.0 END) AS score
+ORDER BY score DESC, substitute
+LIMIT 10;

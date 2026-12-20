@@ -1,5 +1,6 @@
 # System decisions — gymkg
 
+Version 8 · 2026-12-20 · D54 (system 3 in Cypher, compared with Python); next free number D55
 Version 7 · 2026-12-20 · D53 (system 3, graph filter + ranking); next free number D54
 Version 6 · 2026-12-20 · D52 (no IS_A: every item means only itself; graph-v3); the system-3 decisions become D53–D55; next free number D53
 Version 5 · 2026-12-20 · D51 (system 2, dense retrieval); embeddings.py; next free number D52
@@ -11,7 +12,7 @@ Version 1 · 2026-12-20 · D47 (movement patterns, checked blind: 27 of 30); gra
 Decisions about the systems that answer the questions (milestone 4), from D47 on.
 Dataset decisions (D2–D31) are in `DATASET_DECISIONS.md`, graph decisions (D32–D39) in
 `GRAPH_DECISIONS.md`, question decisions (D40–D46) in `QUESTION_DECISIONS.md`; the Notion
-decision log is the full record. Next free number: **D54**.
+decision log is the full record. Next free number: **D55**.
 
 | # | Decision | Status |
 | --- | --- | --- |
@@ -22,6 +23,7 @@ decision log is the full record. Next free number: **D54**.
 | D51 | System 2: dense retrieval, all-MiniLM-L6-v2 on name + all instructions, query = the exercise to replace, no filter | ✅ |
 | D52 | No IS_A: "no bench" ≠ no preacher bench, "no machine" ≠ no smith machine; graph-v3; replaces D36; machine kinds = future work | ✅ |
 | D53 | System 3: filter (same primary muscle + D37 allowed) then rank (pattern 3, mechanic 1, force 1, secondary Jaccard 1, level 0.5; cosine tie-break) | ✅ |
+| D54 | System 3 in Cypher (filter + score in Neo4j, cosine tie-break in Python), must equal Python on all 30 dev questions | ✅ (result pending) |
 
 ---
 
@@ -203,3 +205,21 @@ Same output on every run (checked).
 The level bonus (+0.5) can beat a much closer exercise: for "lying close-grip barbell triceps extension, no bench",
 "Body-Up" (same level, cosine 0.69) ranks above "Standing Overhead Barbell Triceps Extension" (other level, cosine
 0.91).
+
+### D54 · System 3 in Cypher, checked equal to Python (2026-12-20) ✅
+**In simple words.** The project claims the answers come from a knowledge graph, so the D53 query also runs
+inside Neo4j and must give exactly the same answers as the Python version, as the D37 rule does in check_graph
+part 4. GraphRAG (M5) will retrieve its facts the same way, so every number measured on system 3 also holds for
+the graph database.
+
+**How.** `src/systems/s3_cypher.py`: one Cypher query computes stage 1 (same primary muscle + D37) and stage 2
+(the D53 score, Jaccard of secondary muscles with list comprehensions); Python only breaks ties with the D51
+cosine (vectors are not in Neo4j; a vector index is an option for M5). The missing items are collected before
+anything else is matched, so an empty constraint still returns one row. `src/systems/check_systems.py` compares,
+for each dev question: the candidate set (exact), every score (within 1e-9), the final 3 in order. The comparison
+code was tested offline (a fake database returning Python's answers → 30/30; an injected score error → reported,
+exit 1). `queries.cypher` Q8 shows the query for "bench press, no bench" in Neo4j Browser.
+
+**Rule.** 30/30 equal is required; any difference is a bug to fix before the scoring (D55).
+
+**Result.** (to fill in after the run on Neo4j)
