@@ -1,15 +1,17 @@
 # System decisions — gymkg
 
+Version 2 · 2026-12-20 · D48 (what the systems receive and return); next free number D49
 Version 1 · 2026-12-20 · D47 (movement patterns, checked blind: 27 of 30); graph-v2; next free number D48
 
 Decisions about the systems that answer the questions (milestone 4), from D47 on.
 Dataset decisions (D2–D31) are in `DATASET_DECISIONS.md`, graph decisions (D32–D39) in
 `GRAPH_DECISIONS.md`, question decisions (D40–D46) in `QUESTION_DECISIONS.md`; the Notion
-decision log is the full record. Next free number: **D48**.
+decision log is the full record. Next free number: **D49**.
 
 | # | Decision | Status |
 | --- | --- | --- |
 | D47 | Movement patterns: 16 patterns given by rules (name → first instruction → main muscle), checked blind on 30 exercises; replaces D44 | ✅ 27/30 |
+| D48 | Systems' input and output: gold reading first, end-to-end as a second run; exactly 3 distinct exercise ids, each with a reason | ✅ |
 
 ---
 
@@ -51,3 +53,26 @@ My labels are kept as they are (no corrections after seeing the program), so 0.9
 **Honest limits.** One label per exercise (a thruster is squat + press); name rules can be fooled by a
 word with two meanings; the check has one labeller and 30 exercises, so the interval is wide.
 **Future work (from D44):** split shoulder, biceps and triceps exercises by arm position.
+
+### D48 · What every system receives and returns (2026-12-20) ✅
+**In simple words.** All five systems (1 random, 2 embedding search, 3 graph ranking, 4 LLM alone,
+5 GraphRAG) get the same input and give the same kind of answer, so one scoring program (D46) judges them all.
+
+**Input, two runs.**
+- **Gold (main results).** The system gets the correct reading stored with each question in
+  `questions_v1.jsonl` (`exercise_id`, `mode`, `missing` / `allowed`). The generator built each sentence from
+  these fields, so they are certain. Differences between systems then come only from the systems
+  (ablation: change one thing at a time).
+- **End-to-end (second run).** The system gets only the `question` text; the M3 reader rebuilds the reading,
+  so reader mistakes are included. On the 110 generated questions the reader is 110/110, so the two runs
+  should be close; the friends' questions show the reader's real effect.
+
+**Output.** One JSONL line per question, system and input:
+`{"question_id", "system": "s1".."s5", "input": "gold" | "end2end", "suggestions": [{"id", "reason"} × 3]}`.
+- Exactly **3 distinct** exercise ids from the dataset; fixed k = 3 keeps valid@3 and the violation rate comparable.
+- System 4 answers with names; they are linked to ids with the M3 linker, and a name that cannot be linked
+  counts as "not in dataset" (D46).
+- More than 3 answers: the first 3 distinct ones are kept; fewer than 3: missing slots count as invalid.
+- Suggesting the exercise to be replaced counts as invalid.
+- Every suggestion has a one-line reason (template reasons for systems 1–2); GraphRAG's reasons are used for
+  the faithfulness check.
