@@ -1,5 +1,7 @@
 """Step 2.4 - check the graph: counts, no broken edges, and known answers (D37), twice.
 
+Version 3 · 2026-12-20 · graph-v3: no IS_A edges (D52); new fingerprint 8004d1a34f5e631b; the IS_A cases
+                         now check the opposite ("no bench" keeps the Preacher Curl)
 Version 2 · 2026-12-20 · graph-v2: Exercise nodes have a movement pattern (D47); new fingerprint
                          fc8c8398585baf8c; new check: every exercise has a pattern from the list,
                          and the pattern counts of graph-v2
@@ -15,18 +17,18 @@ Why
     and the rule all say the same thing.
 
 Checks
-    1. graph-v2: the fingerprint of the CSV files and the row count of each file
+    1. graph-v3: the fingerprint of the CSV files and the row count of each file
     1b. every exercise has a movement pattern from the D47 list
     2. no broken edges: every edge points to nodes that exist
     3. the D37 cases below, in Python (A)
     4. the same cases in Neo4j (B), skipped with a note if Neo4j is not reachable
 
 Reads   data/graph/*.csv, .env (optional)
-Prints  one line per check, then "graph-v2: all checks passed" or the failures; exit code 1 on failure
+Prints  one line per check, then "graph-v3: all checks passed" or the failures; exit code 1 on failure
 
 Run from the project folder:  uv run python src/graph/check_graph.py
 """
-__version__ = "2"
+__version__ = "3"
 
 import csv
 import hashlib
@@ -38,12 +40,12 @@ from pathlib import Path
 GRAPH = Path("data/graph")
 ENV = Path(".env")
 
-FROZEN = {  # graph-v2, frozen 2026-12-20 (graph-v1 + patterns, D47). Change only with a new decision.
-    "fingerprint": "fc8c8398585baf8c",
+FROZEN = {  # graph-v3, frozen 2026-12-20 (graph-v2 without IS_A edges, D52). Change only with a new decision.
+    "fingerprint": "8004d1a34f5e631b",
     "rows": {"nodes_exercise.csv": 622, "nodes_muscle.csv": 17, "nodes_equipment.csv": 26,
              "nodes_group.csv": 14, "edges_primary.csv": 623, "edges_secondary.csv": 1059,
              "edges_uses.csv": 858, "edges_may_use.csv": 40, "edges_needs_one_of.csv": 32,
-             "edges_option.csv": 30, "edges_is_a.csv": 2},
+             "edges_option.csv": 30, "edges_is_a.csv": 0},
 }
 
 # (description, primary muscle or None for all exercises, missing items, expected count)
@@ -55,9 +57,9 @@ COUNT_CASES = [
     ("quadriceps, no constraint", "quadriceps", [], 67),
     ("quadriceps, no barbell", "quadriceps", ["barbell"], 33),
     ("quadriceps, no rack", "quadriceps", ["rack"], 44),
-    ("quadriceps, no barbell and no machine", "quadriceps", ["barbell", "machine"], 19),
-    ("all exercises, no machine (IS_A: no smith machine)", None, ["machine"], 550),
-    ("all exercises, no bench (IS_A: no preacher bench)", None, ["bench"], 443),
+    ("quadriceps, no barbell and no machine", "quadriceps", ["barbell", "machine"], 24),  # 19 before D52: + 5 smith machine exercises
+    ("all exercises, no machine (D52: smith machine still there)", None, ["machine"], 572),
+    ("all exercises, no bench (D52: preacher bench still there)", None, ["bench"], 451),
 ]
 # (exercise name, missing items, expected: allowed?, which D37 step decides)
 EXERCISE_CASES = [
@@ -65,7 +67,9 @@ EXERCISE_CASES = [
     ("Step-up with Knee Raise", ["bench"], True, "step 3: the box is still there"),
     ("Step-up with Knee Raise", ["bench", "box"], False, "step 3: whole group missing"),
     ("Landmine 180's", ["landmine"], True, "step 4: MAY_USE never excludes"),
-    ("Preacher Curl", ["bench"], False, "step 1: no bench => no preacher bench"),
+    ("Preacher Curl", ["bench"], True, "D52: no bench is not no preacher bench"),
+    ("Preacher Curl", ["preacher bench"], False, "step 2: USES preacher bench"),
+    ("Smith Machine Bench Press", ["machine"], True, "D52: no machine is not no smith machine"),
     ("Ab Roller", ["barbell"], False, "step 5: equipment unknown"),
     ("Ab Roller", [], True, "no constraint"),
 ]
@@ -184,7 +188,7 @@ def main() -> None:
         if not ok:
             failures.append(text)
 
-    print("1. graph-v2")
+    print("1. graph-v3")
     fp = graph_fingerprint()
     check(fp == FROZEN["fingerprint"], f"fingerprint {fp}")
     for name, n in FROZEN["rows"].items():
@@ -242,7 +246,7 @@ def main() -> None:
 
     if failures:
         sys.exit(f"{len(failures)} check(s) failed.")
-    print("graph-v2: all checks passed")
+    print("graph-v3: all checks passed")
 
 
 if __name__ == "__main__":

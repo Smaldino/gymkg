@@ -1,5 +1,6 @@
 # System decisions — gymkg
 
+Version 6 · 2026-12-20 · D52 (no IS_A: every item means only itself; graph-v3); the system-3 decisions become D53–D55; next free number D53
 Version 5 · 2026-12-20 · D51 (system 2, dense retrieval); embeddings.py; next free number D52
 Version 4 · 2026-12-20 · D50 (system 1, random baseline); common.py; next free number D51
 Version 3 · 2026-12-20 · D49 (dev set, questions_dev.jsonl); next free number D50
@@ -9,7 +10,7 @@ Version 1 · 2026-12-20 · D47 (movement patterns, checked blind: 27 of 30); gra
 Decisions about the systems that answer the questions (milestone 4), from D47 on.
 Dataset decisions (D2–D31) are in `DATASET_DECISIONS.md`, graph decisions (D32–D39) in
 `GRAPH_DECISIONS.md`, question decisions (D40–D46) in `QUESTION_DECISIONS.md`; the Notion
-decision log is the full record. Next free number: **D52**.
+decision log is the full record. Next free number: **D53**.
 
 | # | Decision | Status |
 | --- | --- | --- |
@@ -18,6 +19,7 @@ decision log is the full record. Next free number: **D52**.
 | D49 | Dev set: 30 questions (8/8/8 + 6 "only"), seed 49, exercises not in the test set; build and tune on dev, test run once in M6 | ✅ |
 | D50 | System 1: 3 random exercises sharing a primary muscle, equipment ignored; seed "50-<question id>" | ✅ |
 | D51 | System 2: dense retrieval, all-MiniLM-L6-v2 on name + all instructions, query = the exercise to replace, no filter | ✅ |
+| D52 | No IS_A: "no bench" ≠ no preacher bench, "no machine" ≠ no smith machine; graph-v3; replaces D36; machine kinds = future work | ✅ |
 
 ---
 
@@ -143,3 +145,28 @@ exercise to replace. It does not look at the constraints: it is the "R" of RAG a
 the same equipment (Overhead Cable Curl → Lying Cable Curl, Standing Biceps Cable Curl, Reverse Cable Curl).
 Only 57/90 suggestions share a primary muscle (random: 90/90 by construction): similar text is not always the
 same muscle. This is the clearest evidence that similarity needs the rules of the graph.
+
+### D52 · Every item means only itself: no IS_A (2026-12-20) ✅
+**In simple words.** Until now "no bench" also removed the **preacher bench**, and "no machine" also removed the
+**smith machine** (D36, IS_A, applied by step 1 of D37). Reviewing M2, I decided this is wrong: users see these as
+**different items** ("the bench is taken" means the flat or adjustable bench; a smith machine is a barbell on rails,
+closer to a rack than to a leg press). A constraint must mean what the user means; removing more throws away good
+substitutes (no Preacher Curl when only the flat bench is busy). The home case ("I have nothing") is covered by the
+"only X" mode, which excludes every other item anyway. **Replaces D36** and the IS_A step of D37.
+
+**How.** `build_graph.py` v3 writes no IS_A edges (the mechanism stays, as an empty list, for future kinds);
+graph-v3, fingerprint **8004d1a34f5e631b** (graph-v2: fc8c8398585baf8c). The D37 rule is unchanged: step 1 simply
+has nothing to expand. `check_graph.py` v3: IS_A rows 0; "no machine" 572 allowed (was 550), "no bench" 451 (was
+443), quadriceps without barbell and machine 24 (was 19: five smith machine exercises); new cases "Preacher Curl,
+no bench → allowed", "Smith Machine Bench Press, no machine → allowed". Q6 now returns only "machine".
+
+**Question sets.** Unchanged (their gold reading does not depend on IS_A). Allowed sets only grow, so every
+question still has ≥ 3 substitutes; the answer set changes for 31 test and 12 dev "missing" questions (those
+naming bench or machine). Their stored `n_substitutes` is informative only and is now stale; it is not regenerated,
+to keep the frozen test set byte for byte. Systems 1–2 ignore the equipment, so their outputs do not change; the
+scoring (D55) uses graph-v3.
+
+**Future work.** "machine" covers 41 exercises of many kinds (leg press, leg extension, leg curl, chest press,
+calf machine, adductor, hack squat, …). Splitting it into kinds, each `IS_A machine` so that "no machines" still
+covers them all, would let users say "the leg press is taken". Not done now: none of the 140 questions names a
+specific machine, so measuring it would need a new test set.

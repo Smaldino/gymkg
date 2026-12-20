@@ -1,5 +1,7 @@
 """Step 2.2 - turn dataset-v1 into the knowledge graph, written as CSV files.
 
+Version 3 · 2026-12-20 · no IS_A edges (D52): "bench" no longer covers "preacher bench", "machine" no
+                         longer covers "smith machine"; the IS_A mechanism stays, empty: graph-v3
 Version 2 · 2026-12-20 · Exercise nodes get the movement pattern (D47, patterns.py): graph-v2
 Version 1 · 2026-12-18 · first version (decisions D32-D38)
 
@@ -21,8 +23,8 @@ The graph (D32-D36)
                MAY_USE                Exercise -> Equipment   optional item, never excludes (D6)
                NEEDS_ONE_OF           Exercise -> EquipmentGroup, with the evidence sentence
                OPTION                 EquipmentGroup -> Equipment
-               IS_A                   Equipment -> Equipment  preacher bench -> bench,
-                                                              smith machine -> machine (D36)
+               IS_A                   Equipment -> Equipment  none since D52 (was preacher bench -> bench,
+                                                              smith machine -> machine, D36)
     "body only" and "other" are NOT equipment nodes (D34). Instead:
         bodyweight         True when the dataset field is "body only"
         equipment_unknown  True when we cannot check the exercise's equipment: its only
@@ -31,11 +33,11 @@ The graph (D32-D36)
 
 Reads   data/processed/exercises_enriched.json   (must be dataset-v1: checked first)
 Writes  data/graph/nodes_*.csv (4 files), data/graph/edges_*.csv (7 files)
-Prints  the row count of every file and the graph fingerprint (graph-v2: frozen in check_graph.py)
+Prints  the row count of every file and the graph fingerprint (graph-v3: frozen in check_graph.py)
 
 Run from the project folder:  uv run python src/graph/build_graph.py
 """
-__version__ = "2"
+__version__ = "3"
 
 import csv
 import hashlib
@@ -53,7 +55,10 @@ ENRICHED = Path("data/processed/exercises_enriched.json")
 OUT = Path("data/graph")
 
 NOT_ITEMS = {"body only", "other"}                       # D34: not equipment nodes
-IS_A = [("preacher bench", "bench"), ("smith machine", "machine")]   # D36 (from D17, D18)
+# D52 replaces D36: users see a preacher bench and a smith machine as their own items, so "no bench"
+# and "no machine" mean only those items. Kept as an empty list: future machine kinds (leg press IS_A
+# machine, ...) would go here.
+IS_A: list[tuple[str, str]] = []
 
 
 def group_id(options) -> str:

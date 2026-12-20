@@ -53,7 +53,7 @@ RETURN count(x) AS allowed;
 
 // ---------------------------------------------------------------------------------------
 // Q6 · IS_A at work: everything that counts as missing when the user says "no machine".
-// Expected: machine, smith machine.
+// Expected (graph-v3, D52): machine only — the smith machine is its own item. (graph-v1/v2: machine, smith machine)
 MATCH (q:Equipment)
 WHERE q.name = "machine" OR EXISTS { MATCH (q)-[:IS_A*1..]->(:Equipment {name: "machine"}) }
 RETURN q.name AS missing_item;

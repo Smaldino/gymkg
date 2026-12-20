@@ -12,7 +12,7 @@ Every decision about the knowledge graph, from D32 on. Dataset decisions (D2–D
 | D33 | One-of groups as shared EquipmentGroup nodes | ✅ |
 | D34 | "body only" and "other" are not nodes; bodyweight and equipment_unknown properties | ✅ |
 | D35 | "handle" and "block" kept as Equipment nodes | ✅ |
-| D36 | A missing item excludes its subtypes (IS_A); the answer states the assumption | ✅ |
+| D36 | A missing item excludes its subtypes (IS_A); the answer states the assumption | ⛔ replaced by D52 (SYSTEM_DECISIONS.md) |
 | D37 | The rule that decides "allowed" or "excluded" | ✅ |
 | D38 | Graph files in `data/graph/`, rebuilt, not in git; decisions in this file | ✅ |
 | D39 | Neo4j Desktop, loaded by a Python script; password in `.env`; graph-v1 frozen | ✅ |
@@ -62,7 +62,9 @@ Under any equipment constraint the 9 are left out (D37 step 5).
 ### D35 · "handle" and "block" (2026-12-18) ✅
 **In simple words.** These two words occur only inside groups: [handle, rope] (2 exercises), [block, plates] (1). They stay as Equipment nodes (24 + 2 = 26), so "no rope" still allows the exercise through the handles. Dropping them would turn [handle, rope] into [rope] and wrongly exclude the exercise.
 
-### D36 · "Is a kind of" (2026-12-18) ✅
+### D36 · "Is a kind of" (2026-12-18) ⛔ replaced by D52
+> **Replaced on 2026-12-20 by D52:** users see the preacher bench and the smith machine as their own items, so the two IS_A edges were removed (graph-v3). The text below is kept as the record of the original decision.
+
 **In simple words.** `preacher bench IS_A bench`, `smith machine IS_A machine` (from D17, D18). When an item is missing, its subtypes are missing too: no bench ⇒ no preacher bench; no machine ⇒ no Smith machine. Availability does not go down: having a bench does not mean having a preacher bench. When an answer relies on this, it says so ("I assumed you also have no preacher bench").
 
 **Effect.** No machine: 550 exercises allowed instead of 572 (22 Smith-machine exercises). No bench: 443 instead of 451 (8 preacher-bench exercises).
@@ -73,7 +75,7 @@ Under any equipment constraint the 9 are left out (D37 step 5).
 
 ### D37 · Allowed or excluded: the rule (2026-12-18) ✅
 The user names the items they do not have (N). For each exercise:
-1. extend N down the IS_A links (D36);
+1. extend N down the IS_A links (D36; since D52 there are none, so N stays as it is);
 2. **excluded** if it USES an item of N;
 3. **excluded** if, in one of its groups, every OPTION is in N;
 4. MAY_USE items never exclude (D6);
