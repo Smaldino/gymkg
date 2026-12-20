@@ -1,5 +1,8 @@
-"""Step 3.4 - generate the test questions (D45): questions_v1.jsonl.
+"""Steps 3.4 and 4.2 - generate the test questions (D45) and the dev questions (D49).
 
+Version 2 · 2026-12-20 · --dev writes the dev set (D49): 30 questions (8/8/8 + 6 "only"), seed 49,
+                         exercises NOT in the test set, each at most once, written with their
+                         dataset name; the default run still writes questions_v1.jsonl unchanged
 Version 1 · 2026-12-19 · first version
 
 What it builds
@@ -22,13 +25,20 @@ How one question is made
     5. a fixed seed, so the same questions come out on every run.
 
 Reads   data/lexicon/lexicon.csv, data/graph/*.csv (graph-v1)
+Dev set (--dev, D49)
+    Used to build and tune the systems in M4-M5, so the test set is run only once, in M6.
+    The exercises are drawn from the dataset exercises that the test set does not use (option A
+    of D49: no exercise in both sets); the lexicon has words for only 60 exercises, so the
+    sentence uses the dataset name in lower case ("dumbbell lunges"). Ids are d001..d030.
+
 Writes  data/questions/questions_v1.jsonl   (the frozen test set: kept in git)
+        data/questions/questions_dev.jsonl  (with --dev: the dev set, D49)
 Prints  the counts per group, per muscle and per template, and the smallest number of allowed
         substitutes of any question
 
-Run from the project folder:  uv run python src/questions/generate_questions.py
+Run from the project folder:  uv run python src/questions/generate_questions.py [--dev]
 """
-__version__ = "1"
+__version__ = "2"
 
 import csv
 import json
@@ -46,6 +56,9 @@ SEED = 45                     # the decision number (D45)
 PER_GROUP = {1: 30, 2: 30, 3: 30}
 N_ONLY = 20
 MAX_PER_EXERCISE = 3
+# the dev set (D49): its own seed, size, file and id prefix
+DEV = {"seed": 49, "per_group": {1: 8, 2: 8, 3: 8}, "n_only": 6, "max_per_exercise": 1,
+       "out": Path("data/questions/questions_dev.jsonl"), "prefix": "d"}
 MIN_SUBSTITUTES = 3
 COMMON = ["barbell", "dumbbell", "bench", "rack", "cable", "machine", "kettlebells", "bands",
           "pull-up bar", "smith machine", "e-z curl bar", "plates", "box"]
@@ -110,10 +123,19 @@ def items_text(words, joiner):
     return ", ".join(parts[:-1]) + f" {word} " + parts[-1]
 
 
-def main() -> None:
-    rnd = random.Random(SEED)
+def main(dev: bool = False) -> None:
+    seed, per_group, n_only, max_per_ex, out, prefix = (
+        (DEV["seed"], DEV["per_group"], DEV["n_only"], DEV["max_per_exercise"], DEV["out"], DEV["prefix"])
+        if dev else (SEED, PER_GROUP, N_ONLY, MAX_PER_EXERCISE, OUT, "q"))
+    rnd = random.Random(seed)
     g = PythonGraph()
     ex_words, eq_words = lexicon()
+    if dev:
+        # D49 option A: only exercises the test set does not use, named as in the dataset
+        with OUT.open(encoding="utf-8") as f:
+            test_ids = {json.loads(line)["exercise_id"] for line in f}
+        ex_words = defaultdict(list, {eid: [g.ex[eid]["name"].lower()] for eid in g.ex
+                                      if eid not in test_ids})
     targets = sorted(ex_words)
     used = Counter()
     questions = []
@@ -132,12 +154,12 @@ def main() -> None:
     def draw_target(require_items=True):
         for _ in range(1000):
             eid = rnd.choice(targets)
-            if used[eid] < MAX_PER_EXERCISE and (needs(eid) or not require_items):
+            if used[eid] < max_per_ex and (needs(eid) or not require_items):
                 return eid
         raise SystemExit("could not draw an exercise")
 
     # groups with 1, 2, 3 missing items
-    for n, count in PER_GROUP.items():
+    for n, count in per_group.items():
         made = 0
         while made < count:
             eid = draw_target()
@@ -159,7 +181,7 @@ def main() -> None:
                             bare=items_text(words, "bare"),
                             No_items=" and ".join("no " + w for w in words).capitalize(),
                             item=words[0], **{"is": "are" if words[0].endswith("s") else "is"})
-            questions.append({"id": f"q{len(questions) + 1:03d}", "group": str(n), "question": text,
+            questions.append({"id": f"{prefix}{len(questions) + 1:03d}", "group": str(n), "question": text,
                               "exercise_id": eid, "mode": "missing", "missing": sorted(missing),
                               "allowed": [], "n_constraints": n, "n_substitutes": len(subs),
                               "template": templates.index(t) + 1})
@@ -170,7 +192,7 @@ def main() -> None:
     made = 0
     with Path("data/graph/nodes_equipment.csv").open(encoding="utf-8", newline="") as f:
         items_all = sorted(r["name"] for r in csv.DictReader(f))   # all 26 equipment nodes
-    while made < N_ONLY:
+    while made < n_only:
         eid = draw_target()
         allowed = ONLY_SETUPS[made % len(ONLY_SETUPS)]
         missing = [i for i in items_all if i not in allowed]
@@ -184,26 +206,26 @@ def main() -> None:
         else:
             t = rnd.choice(NONE_TEMPLATES)
             text = t.format(ex=ex)
-        questions.append({"id": f"q{len(questions) + 1:03d}", "group": "only", "question": text,
+        questions.append({"id": f"{prefix}{len(questions) + 1:03d}", "group": "only", "question": text,
                           "exercise_id": eid, "mode": "only", "missing": missing,
                           "allowed": sorted(allowed), "n_constraints": len(missing),
                           "n_substitutes": len(subs), "template": t})
         used[eid] += 1
         made += 1
 
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    with OUT.open("w", encoding="utf-8") as f:
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with out.open("w", encoding="utf-8") as f:
         for q in questions:
             f.write(json.dumps(q, ensure_ascii=False) + "\n")
 
-    print(f"{len(questions)} questions -> {OUT}")
+    print(f"{len(questions)} questions -> {out}")
     print("  per group:", dict(Counter(q["group"] for q in questions)))
     print("  distinct exercises:", len({q["exercise_id"] for q in questions}),
-          "(at most", MAX_PER_EXERCISE, "each)")
+          "(at most", max_per_ex, "each)")
     print("  per primary muscle:", dict(Counter(sorted(g.primary[q["exercise_id"]])[0]
                                                 for q in questions).most_common()))
     print("  fewest allowed substitutes in a question:", min(q["n_substitutes"] for q in questions))
 
 
 if __name__ == "__main__":
-    main()
+    main(dev="--dev" in sys.argv[1:])

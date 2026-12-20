@@ -1,17 +1,19 @@
 # System decisions — gymkg
 
+Version 3 · 2026-12-20 · D49 (dev set, questions_dev.jsonl); next free number D50
 Version 2 · 2026-12-20 · D48 (what the systems receive and return); next free number D49
 Version 1 · 2026-12-20 · D47 (movement patterns, checked blind: 27 of 30); graph-v2; next free number D48
 
 Decisions about the systems that answer the questions (milestone 4), from D47 on.
 Dataset decisions (D2–D31) are in `DATASET_DECISIONS.md`, graph decisions (D32–D39) in
 `GRAPH_DECISIONS.md`, question decisions (D40–D46) in `QUESTION_DECISIONS.md`; the Notion
-decision log is the full record. Next free number: **D49**.
+decision log is the full record. Next free number: **D50**.
 
 | # | Decision | Status |
 | --- | --- | --- |
 | D47 | Movement patterns: 16 patterns given by rules (name → first instruction → main muscle), checked blind on 30 exercises; replaces D44 | ✅ 27/30 |
 | D48 | Systems' input and output: gold reading first, end-to-end as a second run; exactly 3 distinct exercise ids, each with a reason | ✅ |
+| D49 | Dev set: 30 questions (8/8/8 + 6 "only"), seed 49, exercises not in the test set; build and tune on dev, test run once in M6 | ✅ |
 
 ---
 
@@ -76,3 +78,23 @@ word with two meanings; the check has one labeller and 30 exercises, so the inte
 - Suggesting the exercise to be replaced counts as invalid.
 - Every suggestion has a one-line reason (template reasons for systems 1–2); GraphRAG's reasons are used for
   the faithfulness check.
+
+### D49 · The dev set (2026-12-20) ✅
+**In simple words.** The systems are built and tuned (for example the weights of system 3's ranking) on a
+separate set of **30 dev questions**; the 110 test questions are run **once**, in M6, and the systems are not
+changed after seeing test results. Tuning on the test would overfit to it (train / validation / test, 0A.8).
+
+**How.** `generate_questions.py` v2 with `--dev` → `data/questions/questions_dev.jsonl`: seed 49; groups as in
+the test set (8 × 1 missing item, 8 × 2, 8 × 3, 6 "only X"); each question has at least 3 allowed substitutes;
+ids d001–d030. The default run still writes `questions_v1.jsonl` byte for byte (SHA-256 c557c22f81f19394…).
+
+**No overlap (option A).** The test set uses 48 of the 60 exercises the lexicon has words for, so the dev set
+draws from the **other dataset exercises** (each at most once: 30 distinct, 0 shared with the test set) and
+writes them with their dataset name in lower case. Alternatives rejected: only the 12 lexicon exercises left
+(too narrow); the same 48 exercises with other missing items (leakage).
+
+**What it looks like.** Primary muscles: shoulders 8, triceps 7, abdominals 4, biceps 3, others 1–2 (the
+dataset has many isolation exercises; the test set has more chest and legs). Reader on dev: constraints 30/30,
+exercise 29/30 — "squat with chains" is read as `Barbell_Squat`, because the lexicon word "squat" matches
+exactly before the longer dataset name. This only affects the end-to-end run (D48); the reader stays frozen
+(questions-v1) and the case is noted as a known limit.
