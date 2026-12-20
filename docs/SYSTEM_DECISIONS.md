@@ -1,5 +1,6 @@
 # System decisions — gymkg
 
+Version 10 · 2026-12-20 · D52 amended: question files regenerated on graph-v3 (only n_substitutes changes)
 Version 9 · 2026-12-20 · D55 (official scoring of systems 1–3 on dev); D54 result 30/30; next free number D56
 Version 8 · 2026-12-20 · D54 (system 3 in Cypher, compared with Python); next free number D55
 Version 7 · 2026-12-20 · D53 (system 3, graph filter + ranking); next free number D54
@@ -98,7 +99,8 @@ changed after seeing test results. Tuning on the test would overfit to it (train
 
 **How.** `generate_questions.py` v2 with `--dev` → `data/questions/questions_dev.jsonl`: seed 49; groups as in
 the test set (8 × 1 missing item, 8 × 2, 8 × 3, 6 "only X"); each question has at least 3 allowed substitutes;
-ids d001–d030. The default run still writes `questions_v1.jsonl` byte for byte (SHA-256 c557c22f81f19394…).
+ids d001–d030. The default run still wrote `questions_v1.jsonl` byte for byte on graph-v2 (SHA-256 c557c22f81f19394…);
+since graph-v3 (D52) only its `n_substitutes` counts changed (test 941ac19f…, dev 8f3936fa…).
 
 **No overlap (option A).** The test set uses 48 of the 60 exercises the lexicon has words for, so the dev set
 draws from the **other dataset exercises** (each at most once: 30 distinct, 0 shared with the test set) and
@@ -168,8 +170,10 @@ no bench → allowed", "Smith Machine Bench Press, no machine → allowed". Q6 n
 
 **Question sets.** Unchanged (their gold reading does not depend on IS_A). Allowed sets only grow, so every
 question still has ≥ 3 substitutes; the answer set changes for 31 test and 12 dev "missing" questions (those
-naming bench or machine). Their stored `n_substitutes` is informative only and is now stale; it is not regenerated,
-to keep the frozen test set byte for byte. Systems 1–2 ignore the equipment, so their outputs do not change; the
+naming bench or machine). **Amended the same day:** the files are regenerated on graph-v3, so re-running the pipeline gives back the
+committed files (a rule kept since M1). Only `n_substitutes` changes (13 test, 5 dev questions); question text,
+exercise, mode and missing items, i.e. the test set's content and gold readings, are identical. New SHA-256:
+`questions_v1.jsonl` 941ac19f…, `questions_dev.jsonl` 8f3936fa… Systems 1–2 ignore the equipment, so their outputs do not change; the
 scoring (D55) uses graph-v3.
 
 **Future work.** "machine" covers 41 exercises of many kinds (leg press, leg extension, leg curl, chest press,
