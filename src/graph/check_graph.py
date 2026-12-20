@@ -1,5 +1,8 @@
 """Step 2.4 - check the graph: counts, no broken edges, and known answers (D37), twice.
 
+Version 2 · 2026-12-20 · graph-v2: Exercise nodes have a movement pattern (D47); new fingerprint
+                         fc8c8398585baf8c; new check: every exercise has a pattern from the list,
+                         and the pattern counts of graph-v2
 Version 1 · 2026-12-18 · first version; graph-v1 frozen (fingerprint 9fa0ab7c19420990)
 
 Why
@@ -12,17 +15,18 @@ Why
     and the rule all say the same thing.
 
 Checks
-    1. graph-v1: the fingerprint of the CSV files and the row count of each file
+    1. graph-v2: the fingerprint of the CSV files and the row count of each file
+    1b. every exercise has a movement pattern from the D47 list
     2. no broken edges: every edge points to nodes that exist
     3. the D37 cases below, in Python (A)
     4. the same cases in Neo4j (B), skipped with a note if Neo4j is not reachable
 
 Reads   data/graph/*.csv, .env (optional)
-Prints  one line per check, then "graph-v1: all checks passed" or the failures; exit code 1 on failure
+Prints  one line per check, then "graph-v2: all checks passed" or the failures; exit code 1 on failure
 
 Run from the project folder:  uv run python src/graph/check_graph.py
 """
-__version__ = "1"
+__version__ = "2"
 
 import csv
 import hashlib
@@ -34,8 +38,8 @@ from pathlib import Path
 GRAPH = Path("data/graph")
 ENV = Path(".env")
 
-FROZEN = {  # graph-v1, frozen 2026-12-18. Change only with a new decision.
-    "fingerprint": "9fa0ab7c19420990",
+FROZEN = {  # graph-v2, frozen 2026-12-20 (graph-v1 + patterns, D47). Change only with a new decision.
+    "fingerprint": "fc8c8398585baf8c",
     "rows": {"nodes_exercise.csv": 622, "nodes_muscle.csv": 17, "nodes_equipment.csv": 26,
              "nodes_group.csv": 14, "edges_primary.csv": 623, "edges_secondary.csv": 1059,
              "edges_uses.csv": 858, "edges_may_use.csv": 40, "edges_needs_one_of.csv": 32,
@@ -180,12 +184,20 @@ def main() -> None:
         if not ok:
             failures.append(text)
 
-    print("1. graph-v1")
+    print("1. graph-v2")
     fp = graph_fingerprint()
     check(fp == FROZEN["fingerprint"], f"fingerprint {fp}")
     for name, n in FROZEN["rows"].items():
         found = len(rows(name))
         check(found == n, f"{name:24s} {found:5d} rows (graph-v1: {n})")
+
+    print("1b. movement patterns (D47)")
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from patterns import PATTERNS
+    pats = [r["pattern"] for r in rows("nodes_exercise.csv")]
+    bad = [p for p in pats if p not in PATTERNS]
+    check(not bad, f"every exercise has a pattern from the list ({len(set(pats))} patterns used, {len(bad)} invalid)")
+    check(pats.count("other") == 36, f"exercises with pattern 'other': {pats.count('other')} (graph-v2: 36)")
 
     print("2. no broken edges")
     nodes = {"exercise": {r["id"] for r in rows("nodes_exercise.csv")},
@@ -230,7 +242,7 @@ def main() -> None:
 
     if failures:
         sys.exit(f"{len(failures)} check(s) failed.")
-    print("graph-v1: all checks passed")
+    print("graph-v2: all checks passed")
 
 
 if __name__ == "__main__":

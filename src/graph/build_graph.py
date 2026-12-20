@@ -1,5 +1,6 @@
 """Step 2.2 - turn dataset-v1 into the knowledge graph, written as CSV files.
 
+Version 2 · 2026-12-20 · Exercise nodes get the movement pattern (D47, patterns.py): graph-v2
 Version 1 · 2026-12-18 · first version (decisions D32-D38)
 
 Why CSV files and not Neo4j directly
@@ -9,7 +10,7 @@ Why CSV files and not Neo4j directly
 
 The graph (D32-D36)
     Nodes      Exercise (622)   id, name, level, force, mechanic, category, bodyweight,
-                                equipment_unknown, instructions
+                                equipment_unknown, instructions, pattern (D47)
                Muscle (17)      name
                Equipment (26)   name: the 24 gazetteer items found in the data + "handle" and
                                 "block", which only occur inside one-of groups (D35)
@@ -30,11 +31,11 @@ The graph (D32-D36)
 
 Reads   data/processed/exercises_enriched.json   (must be dataset-v1: checked first)
 Writes  data/graph/nodes_*.csv (4 files), data/graph/edges_*.csv (7 files)
-Prints  the row count of every file and the graph fingerprint (frozen as graph-v1 in step 2.4)
+Prints  the row count of every file and the graph fingerprint (graph-v2: frozen in check_graph.py)
 
 Run from the project folder:  uv run python src/graph/build_graph.py
 """
-__version__ = "1"
+__version__ = "2"
 
 import csv
 import hashlib
@@ -45,6 +46,8 @@ from pathlib import Path
 # Reuse the dataset-v1 check (one definition of the fingerprint, in src/dataset/freeze_check.py).
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "dataset"))
 from freeze_check import FROZEN, fingerprint  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from patterns import pattern  # noqa: E402  the movement pattern of an exercise (D47)
 
 ENRICHED = Path("data/processed/exercises_enriched.json")
 OUT = Path("data/graph")
@@ -89,7 +92,8 @@ def main() -> None:
         eid = ex["id"]
         exercises.append([eid, ex["name"], ex["level"], ex["force"] or "", ex["mechanic"] or "",
                           ex["category"], ex["equipment"] == "body only", is_unknown(ex),
-                          " ".join(ex["instructions"])])
+                          " ".join(ex["instructions"]),
+                          pattern(ex["name"], ex["instructions"], ex["primaryMuscles"])[0]])
         for m in ex["primaryMuscles"]:
             primary.append([eid, m])
             muscles.add(m)
@@ -117,7 +121,8 @@ def main() -> None:
     counts = {
         "nodes_exercise.csv": write("nodes_exercise.csv",
                                     ["id", "name", "level", "force", "mechanic", "category",
-                                     "bodyweight", "equipment_unknown", "instructions"], exercises),
+                                     "bodyweight", "equipment_unknown", "instructions", "pattern"],
+                                    exercises),
         "nodes_muscle.csv": write("nodes_muscle.csv", ["name"], [[m] for m in sorted(muscles)]),
         "nodes_equipment.csv": write("nodes_equipment.csv", ["name"], [[e] for e in sorted(equipment)]),
         "nodes_group.csv": write("nodes_group.csv", ["id"], [[g] for g in sorted(groups)]),

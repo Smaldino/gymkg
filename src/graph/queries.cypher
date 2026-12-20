@@ -57,3 +57,9 @@ RETURN count(x) AS allowed;
 MATCH (q:Equipment)
 WHERE q.name = "machine" OR EXISTS { MATCH (q)-[:IS_A*1..]->(:Equipment {name: "machine"}) }
 RETURN q.name AS missing_item;
+
+// Q7 (graph-v2, D47) — exercises per movement pattern.
+// Expected: arm_isolation 118, core 72, hinge 57, press_flat 50, press_overhead 49, squat 49, ... (16 rows)
+MATCH (e:Exercise)
+RETURN e.pattern AS pattern, count(*) AS exercises
+ORDER BY exercises DESC;
