@@ -1,5 +1,6 @@
 # System decisions — gymkg
 
+Version 9 · 2026-12-20 · D55 (official scoring of systems 1–3 on dev); D54 result 30/30; next free number D56
 Version 8 · 2026-12-20 · D54 (system 3 in Cypher, compared with Python); next free number D55
 Version 7 · 2026-12-20 · D53 (system 3, graph filter + ranking); next free number D54
 Version 6 · 2026-12-20 · D52 (no IS_A: every item means only itself; graph-v3); the system-3 decisions become D53–D55; next free number D53
@@ -12,7 +13,7 @@ Version 1 · 2026-12-20 · D47 (movement patterns, checked blind: 27 of 30); gra
 Decisions about the systems that answer the questions (milestone 4), from D47 on.
 Dataset decisions (D2–D31) are in `DATASET_DECISIONS.md`, graph decisions (D32–D39) in
 `GRAPH_DECISIONS.md`, question decisions (D40–D46) in `QUESTION_DECISIONS.md`; the Notion
-decision log is the full record. Next free number: **D55**.
+decision log is the full record. Next free number: **D56**.
 
 | # | Decision | Status |
 | --- | --- | --- |
@@ -23,7 +24,8 @@ decision log is the full record. Next free number: **D55**.
 | D51 | System 2: dense retrieval, all-MiniLM-L6-v2 on name + all instructions, query = the exercise to replace, no filter | ✅ |
 | D52 | No IS_A: "no bench" ≠ no preacher bench, "no machine" ≠ no smith machine; graph-v3; replaces D36; machine kinds = future work | ✅ |
 | D53 | System 3: filter (same primary muscle + D37 allowed) then rank (pattern 3, mechanic 1, force 1, secondary Jaccard 1, level 0.5; cosine tie-break) | ✅ |
-| D54 | System 3 in Cypher (filter + score in Neo4j, cosine tie-break in Python), must equal Python on all 30 dev questions | ✅ (result pending) |
+| D54 | System 3 in Cypher (filter + score in Neo4j, cosine tie-break in Python), must equal Python on all 30 dev questions | ✅ 30/30 |
+| D55 | Scoring on dev: D46 metrics, gold + end-to-end; same pattern descriptive only; D53 weights kept; McNemar as a dry run | ✅ |
 
 ---
 
@@ -222,4 +224,34 @@ exit 1). `queries.cypher` Q8 shows the query for "bench press, no bench" in Neo4
 
 **Rule.** 30/30 equal is required; any difference is a bug to fix before the scoring (D55).
 
-**Result.** (to fill in after the run on Neo4j)
+**Result (2026-12-20, Neo4j Desktop, graph-v3).** 30/30 dev questions equal: same candidates, same scores, same
+final 3. Every result of system 3 therefore holds for the query run inside the graph database.
+
+### D55 · Scoring systems 1–3 on the dev set (2026-12-20) ✅
+**In simple words.** `src/evaluation/score_systems.py` checks every suggestion by rule in graph-v3 (D46: exists,
+violates, same muscle; valid = all three and not the exercise itself) and writes `results/dev/scores.md`.
+
+**Choices.**
+1. D46 metrics per group with 95% Wilson intervals, for gold and end-to-end input.
+2. **Same pattern is descriptive only**: system 3 ranks by it, so as a quality metric it would be circular.
+   Quality ("good substitute?") is judged by people in M6 (D41).
+3. **D53 weights kept.** On dev there is no non-circular metric that could show a change is better; changing
+   them by eye would be tuning without evidence. The level case (Body-Up) goes to error analysis and future work.
+4. **McNemar on dev is a dry run** (30 questions); the real comparison is on the test set in M6.
+
+**Results (dev, gold).**
+
+| system | violation rate, all | 1 / 2 / 3 / only | valid@3 | same pattern (descr.) |
+| --- | --- | --- | --- | --- |
+| 1 random | 19/30 = 0.63 [0.46–0.78] | 3/8 · 5/8 · 5/8 · 6/6 | 53/90 = 0.59 | 45/90 |
+| 2 dense | 30/30 = 1.00 [0.89–1.00] | 8/8 · 8/8 · 8/8 · 6/6 | 6/90 = 0.07 | 55/90 |
+| 3 graph | **0/30 = 0.00 [0.00–0.11]** | 0 · 0 · 0 · 0 | **90/90 = 1.00** | 76/90 |
+
+McNemar (dry run): s3 vs s1 0 vs 19 discordant, p = 3.8e-06; s3 vs s2 0 vs 30, p = 1.9e-09.
+**End-to-end:** identical numbers. Only d017 differs ("squat with chains" read as Barbell Squat, D49): every system
+answers for the wrong squat, but the substitutes are still quadriceps exercises allowed by the same constraints, so
+no score changes. On generated questions the reader costs nothing; the friends' questions will test it for real.
+
+**Reading.** The constraint problem is real (random breaks it in 63% of questions, more as constraints grow);
+similarity alone is worse (100%: nearest neighbours share the equipment); the graph filter removes it completely,
+by construction. What remains open is quality, for the human judgement and for the LLM systems in M5.
