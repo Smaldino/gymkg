@@ -1,5 +1,6 @@
 # System decisions — gymkg
 
+Version 5 · 2026-12-20 · D51 (system 2, dense retrieval); embeddings.py; next free number D52
 Version 4 · 2026-12-20 · D50 (system 1, random baseline); common.py; next free number D51
 Version 3 · 2026-12-20 · D49 (dev set, questions_dev.jsonl); next free number D50
 Version 2 · 2026-12-20 · D48 (what the systems receive and return); next free number D49
@@ -8,7 +9,7 @@ Version 1 · 2026-12-20 · D47 (movement patterns, checked blind: 27 of 30); gra
 Decisions about the systems that answer the questions (milestone 4), from D47 on.
 Dataset decisions (D2–D31) are in `DATASET_DECISIONS.md`, graph decisions (D32–D39) in
 `GRAPH_DECISIONS.md`, question decisions (D40–D46) in `QUESTION_DECISIONS.md`; the Notion
-decision log is the full record. Next free number: **D51**.
+decision log is the full record. Next free number: **D52**.
 
 | # | Decision | Status |
 | --- | --- | --- |
@@ -16,6 +17,7 @@ decision log is the full record. Next free number: **D51**.
 | D48 | Systems' input and output: gold reading first, end-to-end as a second run; exactly 3 distinct exercise ids, each with a reason | ✅ |
 | D49 | Dev set: 30 questions (8/8/8 + 6 "only"), seed 49, exercises not in the test set; build and tune on dev, test run once in M6 | ✅ |
 | D50 | System 1: 3 random exercises sharing a primary muscle, equipment ignored; seed "50-<question id>" | ✅ |
+| D51 | System 2: dense retrieval, all-MiniLM-L6-v2 on name + all instructions, query = the exercise to replace, no filter | ✅ |
 
 ---
 
@@ -118,3 +120,26 @@ exercise itself, no repeats, at most 3), writes `results/<set>/<system>_<input>.
 **First look (dev, gold; the official scoring is D54).** Questions with at least one suggestion that breaks a
 constraint: 1 missing item 3/8, 2 items 5/8, 3 items 5/8, "only X" 6/6 — it grows with the constraints, as
 expected for a system that ignores them.
+
+### D51 · System 2: dense retrieval (2026-12-20) ✅
+**In simple words.** Every exercise becomes a vector; system 2 returns the 3 exercises closest (cosine) to the
+exercise to replace. It does not look at the constraints: it is the "R" of RAG alone, meaning without rules
+(2A, 2C; S-RAG 35–44).
+
+**Choices.**
+1. Exercise text = **name + all instructions** (rejected: name only, too little for names like "Good Morning";
+   name + first instruction, which suits the reader's quick match, not a full description of the movement).
+2. Query = **the exercise to replace**, not the user's sentence: "no bench" contains "bench" and would pull the
+   query towards bench exercises; embeddings handle negation badly. This goes in the report as a reason why
+   plain retrieval is not enough.
+3. Model **all-MiniLM-L6-v2** (same as the reader; small, CPU), no equipment filter; reason
+   "cosine 0.91 to the exercise".
+
+**How.** `src/systems/embeddings.py` builds the 622 normalised vectors and caches them in `data/embeddings/`
+(not in git, rebuilt when the exercise file changes); `src/systems/s2_dense.py`.
+
+**First look (dev, gold; official scoring in D54).** At least one violating suggestion in **every** question
+(8/8, 8/8, 8/8, 6/6): worse than random, because the closest exercises are variants of the same movement with
+the same equipment (Overhead Cable Curl → Lying Cable Curl, Standing Biceps Cable Curl, Reverse Cable Curl).
+Only 57/90 suggestions share a primary muscle (random: 90/90 by construction): similar text is not always the
+same muscle. This is the clearest evidence that similarity needs the rules of the graph.

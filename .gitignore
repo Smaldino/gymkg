@@ -13,3 +13,4 @@ wheels/
 data/processed/
 data/graph/
 .env
+data/embeddings/
