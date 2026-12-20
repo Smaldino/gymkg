@@ -1,5 +1,6 @@
 # System decisions — gymkg
 
+Version 4 · 2026-12-20 · D50 (system 1, random baseline); common.py; next free number D51
 Version 3 · 2026-12-20 · D49 (dev set, questions_dev.jsonl); next free number D50
 Version 2 · 2026-12-20 · D48 (what the systems receive and return); next free number D49
 Version 1 · 2026-12-20 · D47 (movement patterns, checked blind: 27 of 30); graph-v2; next free number D48
@@ -7,13 +8,14 @@ Version 1 · 2026-12-20 · D47 (movement patterns, checked blind: 27 of 30); gra
 Decisions about the systems that answer the questions (milestone 4), from D47 on.
 Dataset decisions (D2–D31) are in `DATASET_DECISIONS.md`, graph decisions (D32–D39) in
 `GRAPH_DECISIONS.md`, question decisions (D40–D46) in `QUESTION_DECISIONS.md`; the Notion
-decision log is the full record. Next free number: **D50**.
+decision log is the full record. Next free number: **D51**.
 
 | # | Decision | Status |
 | --- | --- | --- |
 | D47 | Movement patterns: 16 patterns given by rules (name → first instruction → main muscle), checked blind on 30 exercises; replaces D44 | ✅ 27/30 |
 | D48 | Systems' input and output: gold reading first, end-to-end as a second run; exactly 3 distinct exercise ids, each with a reason | ✅ |
 | D49 | Dev set: 30 questions (8/8/8 + 6 "only"), seed 49, exercises not in the test set; build and tune on dev, test run once in M6 | ✅ |
+| D50 | System 1: 3 random exercises sharing a primary muscle, equipment ignored; seed "50-<question id>" | ✅ |
 
 ---
 
@@ -98,3 +100,21 @@ dataset has many isolation exercises; the test set has more chest and legs). Rea
 exercise 29/30 — "squat with chains" is read as `Barbell_Squat`, because the lexicon word "squat" matches
 exactly before the longer dataset name. This only affects the end-to-end run (D48); the reader stays frozen
 (questions-v1) and the case is noted as a known limit.
+
+### D50 · System 1: the random baseline (2026-12-20) ✅
+**In simple words.** For each question, system 1 takes every other exercise that shares a primary muscle with
+the exercise to replace and picks 3 at random. It **ignores the equipment**. It is the floor every real system
+must beat, and its violation rate shows how hard the constraints are: how often "same muscle" alone breaks them.
+
+**Alternatives rejected.** Random over all 622 exercises (fails on the muscle too, so it says nothing about the
+constraints); random among the allowed exercises (already half of system 3; it would hide what the graph
+filter is worth).
+
+**How.** `src/systems/s1_random.py`; reason "random pick, same primary muscle (…)". The generator is seeded
+with "50-<question id>", so every run gives the same file. `src/systems/common.py` (shared by all systems):
+loads the dev or test set, gives the gold or end-to-end reading (D48), applies the output rules (not the
+exercise itself, no repeats, at most 3), writes `results/<set>/<system>_<input>.jsonl`.
+
+**First look (dev, gold; the official scoring is D54).** Questions with at least one suggestion that breaks a
+constraint: 1 missing item 3/8, 2 items 5/8, 3 items 5/8, "only X" 6/6 — it grows with the constraints, as
+expected for a system that ignores them.
