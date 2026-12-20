@@ -1,0 +1,152 @@
+[
+ {
+  "exercise_id": "3_4_Sit-Up",
+  "pattern": "core",
+  "done": true
+ },
+ {
+  "exercise_id": "Alternating_Deltoid_Raise",
+  "pattern": "raise",
+  "done": true
+ },
+ {
+  "exercise_id": "Band_Hip_Adductions",
+  "pattern": "leg_isolation",
+  "done": true
+ },
+ {
+  "exercise_id": "Barbell_Rear_Delt_Row",
+  "pattern": "pull_horizontal",
+  "done": true
+ },
+ {
+  "exercise_id": "Bent_Over_One-Arm_Long_Bar_Row",
+  "pattern": "pull_horizontal",
+  "done": true
+ },
+ {
+  "exercise_id": "Cable_Russian_Twists",
+  "pattern": "core",
+  "done": true
+ },
+ {
+  "exercise_id": "Hack_Squat",
+  "pattern": "squat",
+  "done": true
+ },
+ {
+  "exercise_id": "Hip_Extension_with_Bands",
+  "pattern": "leg_isolation",
+  "done": true
+ },
+ {
+  "exercise_id": "Hyperextensions_With_No_Hyperextension_Bench",
+  "pattern": "other",
+  "done": true
+ },
+ {
+  "exercise_id": "Incline_Push-Up_Wide",
+  "pattern": "press_incline",
+  "done": true
+ },
+ {
+  "exercise_id": "Isometric_Wipers",
+  "pattern": "other",
+  "done": true
+ },
+ {
+  "exercise_id": "Lying_Cambered_Barbell_Row",
+  "pattern": "pull_horizontal",
+  "done": true
+ },
+ {
+  "exercise_id": "Neck_Press",
+  "pattern": "press_flat",
+  "done": true
+ },
+ {
+  "exercise_id": "One-Arm_Kettlebell_Floor_Press",
+  "pattern": "press_flat",
+  "done": true
+ },
+ {
+  "exercise_id": "One-Arm_Kettlebell_Split_Jerk",
+  "pattern": "press_overhead",
+  "done": true
+ },
+ {
+  "exercise_id": "Physioball_Hip_Bridge",
+  "pattern": "hinge",
+  "done": true
+ },
+ {
+  "exercise_id": "Plie_Dumbbell_Squat",
+  "pattern": "squat",
+  "done": true
+ },
+ {
+  "exercise_id": "Reverse_Crunch",
+  "pattern": "core",
+  "done": true
+ },
+ {
+  "exercise_id": "Ring_Dips",
+  "pattern": "arm_isolation",
+  "done": true
+ },
+ {
+  "exercise_id": "Romanian_Deadlift",
+  "pattern": "hinge",
+  "done": true
+ },
+ {
+  "exercise_id": "Seated_Cable_Rows",
+  "pattern": "pull_horizontal",
+  "done": true
+ },
+ {
+  "exercise_id": "Seated_Leg_Curl",
+  "pattern": "leg_isolation",
+  "done": true
+ },
+ {
+  "exercise_id": "Sled_Row",
+  "pattern": "pull_horizontal",
+  "done": true
+ },
+ {
+  "exercise_id": "Squat_with_Plate_Movers",
+  "pattern": "squat",
+  "done": true
+ },
+ {
+  "exercise_id": "Standing_Alternating_Dumbbell_Press",
+  "pattern": "press_overhead",
+  "done": true
+ },
+ {
+  "exercise_id": "Standing_Cable_Wood_Chop",
+  "pattern": "core",
+  "done": true
+ },
+ {
+  "exercise_id": "Standing_Towel_Triceps_Extension",
+  "pattern": "arm_isolation",
+  "done": true
+ },
+ {
+  "exercise_id": "Straight_Bar_Bench_Mid_Rows",
+  "pattern": "pull_horizontal",
+  "done": true
+ },
+ {
+  "exercise_id": "Trap_Bar_Deadlift",
+  "pattern": "hinge",
+  "done": true
+ },
+ {
+  "exercise_id": "Triceps_Pushdown",
+  "pattern": "arm_isolation",
+  "done": true
+ }
+]
