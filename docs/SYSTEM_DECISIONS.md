@@ -1,0 +1,261 @@
+# System decisions — gymkg
+
+Version 10 · 2026-12-20 · D52 amended: question files regenerated on graph-v3 (only n_substitutes changes)
+Version 9 · 2026-12-20 · D55 (official scoring of systems 1–3 on dev); D54 result 30/30; next free number D56
+Version 8 · 2026-12-20 · D54 (system 3 in Cypher, compared with Python); next free number D55
+Version 7 · 2026-12-20 · D53 (system 3, graph filter + ranking); next free number D54
+Version 6 · 2026-12-20 · D52 (no IS_A: every item means only itself; graph-v3); the system-3 decisions become D53–D55; next free number D53
+Version 5 · 2026-12-20 · D51 (system 2, dense retrieval); embeddings.py; next free number D52
+Version 4 · 2026-12-20 · D50 (system 1, random baseline); common.py; next free number D51
+Version 3 · 2026-12-20 · D49 (dev set, questions_dev.jsonl); next free number D50
+Version 2 · 2026-12-20 · D48 (what the systems receive and return); next free number D49
+Version 1 · 2026-12-20 · D47 (movement patterns, checked blind: 27 of 30); graph-v2; next free number D48
+
+Decisions about the systems that answer the questions (milestone 4), from D47 on.
+Dataset decisions (D2–D31) are in `DATASET_DECISIONS.md`, graph decisions (D32–D39) in
+`GRAPH_DECISIONS.md`, question decisions (D40–D46) in `QUESTION_DECISIONS.md`; the Notion
+decision log is the full record. Next free number: **D56**.
+
+| # | Decision | Status |
+| --- | --- | --- |
+| D47 | Movement patterns: 16 patterns given by rules (name → first instruction → main muscle), checked blind on 30 exercises; replaces D44 | ✅ 27/30 |
+| D48 | Systems' input and output: gold reading first, end-to-end as a second run; exactly 3 distinct exercise ids, each with a reason | ✅ |
+| D49 | Dev set: 30 questions (8/8/8 + 6 "only"), seed 49, exercises not in the test set; build and tune on dev, test run once in M6 | ✅ |
+| D50 | System 1: 3 random exercises sharing a primary muscle, equipment ignored; seed "50-<question id>" | ✅ |
+| D51 | System 2: dense retrieval, all-MiniLM-L6-v2 on name + all instructions, query = the exercise to replace, no filter | ✅ |
+| D52 | No IS_A: "no bench" ≠ no preacher bench, "no machine" ≠ no smith machine; graph-v3; replaces D36; machine kinds = future work | ✅ |
+| D53 | System 3: filter (same primary muscle + D37 allowed) then rank (pattern 3, mechanic 1, force 1, secondary Jaccard 1, level 0.5; cosine tie-break) | ✅ |
+| D54 | System 3 in Cypher (filter + score in Neo4j, cosine tie-break in Python), must equal Python on all 30 dev questions | ✅ 30/30 |
+| D55 | Scoring on dev: D46 metrics, gold + end-to-end; same pattern descriptive only; D53 weights kept; McNemar as a dry run | ✅ |
+
+---
+
+### D47 · Movement patterns (2026-12-20) ✅
+**In simple words.** Every exercise gets one **movement pattern** (how the body moves: squat, hinge,
+horizontal pull, …). Two exercises with the same pattern are the most natural substitutes for each
+other, so system 3 will rank by it (D52). Replaces D44, which only planned it.
+
+**The 16 patterns.** `press_flat`, `press_incline`, `press_decline`, `fly`, `press_overhead`, `raise`,
+`pull_horizontal`, `pull_vertical`, `shrug`, `squat`, `hinge`, `lunge`, `leg_isolation`,
+`arm_isolation`, `core`, `other`.
+
+**Where they come from.** The standard strength-and-conditioning classification: Dan John's
+fundamental movements (squat, hinge, push, pull, loaded carry; the lunge added by J. Rusin) and the
+horizontal/vertical push and pull split (Science for Sport, "Basic movement patterns"). Our additions,
+because the dataset is gym/bodybuilding and full of single-joint moves: `fly`, `raise`, `shrug`,
+`leg_isolation`, `arm_isolation`, and the flat/incline/decline split of the chest press (the bench
+angle from D44). Loaded carries are too few to have their own pattern and fall in `other`.
+
+**How.** `src/graph/patterns.py`: rules on the **name** first, then on the **first instruction**, then a
+default from the **main muscle**; otherwise `other`. Result on the 622 exercises: 551 by name, 7 by
+instruction, 28 by muscle, 36 `other`. The rules were frozen (commit before the check) and **not changed
+after** the check.
+
+**Check (blind).** 30 exercises drawn with seed 47 (`score_patterns.py`); I labelled them on a page that
+did not show the program's answer (`eval/pattern_check.json`).
+**Result: 27 of 30 agree, 0.90 (95% Wilson CI 0.744–0.965).** The 3 disagreements:
+- *Hip Extension with Bands*: program `arm_isolation`, me `leg_isolation` — a **real error**: the word
+  "extension" means a triceps move in most names, a hip move here.
+- *Hyperextensions With No Hyperextension Bench*: program `hinge`, me `other` — borderline; coaching
+  sources usually count back extensions as hinges.
+- *Ring Dips*: program `press_flat`, me `arm_isolation` — borderline; dips are a multi-joint push.
+My labels are kept as they are (no corrections after seeing the program), so 0.90 is the official figure.
+
+**In the graph (graph-v2).** `pattern` is a property of every Exercise node (`build_graph.py` v2,
+`load_neo4j.py` v2). New fingerprint **fc8c8398585baf8c** (graph-v1 was 9fa0ab7c19420990);
+`check_graph.py` v2 also checks that every exercise has a pattern from the list.
+
+**Honest limits.** One label per exercise (a thruster is squat + press); name rules can be fooled by a
+word with two meanings; the check has one labeller and 30 exercises, so the interval is wide.
+**Future work (from D44):** split shoulder, biceps and triceps exercises by arm position.
+
+### D48 · What every system receives and returns (2026-12-20) ✅
+**In simple words.** All five systems (1 random, 2 embedding search, 3 graph ranking, 4 LLM alone,
+5 GraphRAG) get the same input and give the same kind of answer, so one scoring program (D46) judges them all.
+
+**Input, two runs.**
+- **Gold (main results).** The system gets the correct reading stored with each question in
+  `questions_v1.jsonl` (`exercise_id`, `mode`, `missing` / `allowed`). The generator built each sentence from
+  these fields, so they are certain. Differences between systems then come only from the systems
+  (ablation: change one thing at a time).
+- **End-to-end (second run).** The system gets only the `question` text; the M3 reader rebuilds the reading,
+  so reader mistakes are included. On the 110 generated questions the reader is 110/110, so the two runs
+  should be close; the friends' questions show the reader's real effect.
+
+**Output.** One JSONL line per question, system and input:
+`{"question_id", "system": "s1".."s5", "input": "gold" | "end2end", "suggestions": [{"id", "reason"} × 3]}`.
+- Exactly **3 distinct** exercise ids from the dataset; fixed k = 3 keeps valid@3 and the violation rate comparable.
+- System 4 answers with names; they are linked to ids with the M3 linker, and a name that cannot be linked
+  counts as "not in dataset" (D46).
+- More than 3 answers: the first 3 distinct ones are kept; fewer than 3: missing slots count as invalid.
+- Suggesting the exercise to be replaced counts as invalid.
+- Every suggestion has a one-line reason (template reasons for systems 1–2); GraphRAG's reasons are used for
+  the faithfulness check.
+
+### D49 · The dev set (2026-12-20) ✅
+**In simple words.** The systems are built and tuned (for example the weights of system 3's ranking) on a
+separate set of **30 dev questions**; the 110 test questions are run **once**, in M6, and the systems are not
+changed after seeing test results. Tuning on the test would overfit to it (train / validation / test, 0A.8).
+
+**How.** `generate_questions.py` v2 with `--dev` → `data/questions/questions_dev.jsonl`: seed 49; groups as in
+the test set (8 × 1 missing item, 8 × 2, 8 × 3, 6 "only X"); each question has at least 3 allowed substitutes;
+ids d001–d030. The default run still wrote `questions_v1.jsonl` byte for byte on graph-v2 (SHA-256 c557c22f81f19394…);
+since graph-v3 (D52) only its `n_substitutes` counts changed (test 941ac19f…, dev 8f3936fa…).
+
+**No overlap (option A).** The test set uses 48 of the 60 exercises the lexicon has words for, so the dev set
+draws from the **other dataset exercises** (each at most once: 30 distinct, 0 shared with the test set) and
+writes them with their dataset name in lower case. Alternatives rejected: only the 12 lexicon exercises left
+(too narrow); the same 48 exercises with other missing items (leakage).
+
+**What it looks like.** Primary muscles: shoulders 8, triceps 7, abdominals 4, biceps 3, others 1–2 (the
+dataset has many isolation exercises; the test set has more chest and legs). Reader on dev: constraints 30/30,
+exercise 29/30 — "squat with chains" is read as `Barbell_Squat`, because the lexicon word "squat" matches
+exactly before the longer dataset name. This only affects the end-to-end run (D48); the reader stays frozen
+(questions-v1) and the case is noted as a known limit.
+
+### D50 · System 1: the random baseline (2026-12-20) ✅
+**In simple words.** For each question, system 1 takes every other exercise that shares a primary muscle with
+the exercise to replace and picks 3 at random. It **ignores the equipment**. It is the floor every real system
+must beat, and its violation rate shows how hard the constraints are: how often "same muscle" alone breaks them.
+
+**Alternatives rejected.** Random over all 622 exercises (fails on the muscle too, so it says nothing about the
+constraints); random among the allowed exercises (already half of system 3; it would hide what the graph
+filter is worth).
+
+**How.** `src/systems/s1_random.py`; reason "random pick, same primary muscle (…)". The generator is seeded
+with "50-<question id>", so every run gives the same file. `src/systems/common.py` (shared by all systems):
+loads the dev or test set, gives the gold or end-to-end reading (D48), applies the output rules (not the
+exercise itself, no repeats, at most 3), writes `results/<set>/<system>_<input>.jsonl`.
+
+**First look (dev, gold; the official scoring is D54).** Questions with at least one suggestion that breaks a
+constraint: 1 missing item 3/8, 2 items 5/8, 3 items 5/8, "only X" 6/6 — it grows with the constraints, as
+expected for a system that ignores them.
+
+### D51 · System 2: dense retrieval (2026-12-20) ✅
+**In simple words.** Every exercise becomes a vector; system 2 returns the 3 exercises closest (cosine) to the
+exercise to replace. It does not look at the constraints: it is the "R" of RAG alone, meaning without rules
+(2A, 2C; S-RAG 35–44).
+
+**Choices.**
+1. Exercise text = **name + all instructions** (rejected: name only, too little for names like "Good Morning";
+   name + first instruction, which suits the reader's quick match, not a full description of the movement).
+2. Query = **the exercise to replace**, not the user's sentence: "no bench" contains "bench" and would pull the
+   query towards bench exercises; embeddings handle negation badly. This goes in the report as a reason why
+   plain retrieval is not enough.
+3. Model **all-MiniLM-L6-v2** (same as the reader; small, CPU), no equipment filter; reason
+   "cosine 0.91 to the exercise".
+
+**How.** `src/systems/embeddings.py` builds the 622 normalised vectors and caches them in `data/embeddings/`
+(not in git, rebuilt when the exercise file changes); `src/systems/s2_dense.py`.
+
+**First look (dev, gold; official scoring in D54).** At least one violating suggestion in **every** question
+(8/8, 8/8, 8/8, 6/6): worse than random, because the closest exercises are variants of the same movement with
+the same equipment (Overhead Cable Curl → Lying Cable Curl, Standing Biceps Cable Curl, Reverse Cable Curl).
+Only 57/90 suggestions share a primary muscle (random: 90/90 by construction): similar text is not always the
+same muscle. This is the clearest evidence that similarity needs the rules of the graph.
+
+### D52 · Every item means only itself: no IS_A (2026-12-20) ✅
+**In simple words.** Until now "no bench" also removed the **preacher bench**, and "no machine" also removed the
+**smith machine** (D36, IS_A, applied by step 1 of D37). Reviewing M2, I decided this is wrong: users see these as
+**different items** ("the bench is taken" means the flat or adjustable bench; a smith machine is a barbell on rails,
+closer to a rack than to a leg press). A constraint must mean what the user means; removing more throws away good
+substitutes (no Preacher Curl when only the flat bench is busy). The home case ("I have nothing") is covered by the
+"only X" mode, which excludes every other item anyway. **Replaces D36** and the IS_A step of D37.
+
+**How.** `build_graph.py` v3 writes no IS_A edges (the mechanism stays, as an empty list, for future kinds);
+graph-v3, fingerprint **8004d1a34f5e631b** (graph-v2: fc8c8398585baf8c). The D37 rule is unchanged: step 1 simply
+has nothing to expand. `check_graph.py` v3: IS_A rows 0; "no machine" 572 allowed (was 550), "no bench" 451 (was
+443), quadriceps without barbell and machine 24 (was 19: five smith machine exercises); new cases "Preacher Curl,
+no bench → allowed", "Smith Machine Bench Press, no machine → allowed". Q6 now returns only "machine".
+
+**Question sets.** Unchanged (their gold reading does not depend on IS_A). Allowed sets only grow, so every
+question still has ≥ 3 substitutes; the answer set changes for 31 test and 12 dev "missing" questions (those
+naming bench or machine). **Amended the same day:** the files are regenerated on graph-v3, so re-running the pipeline gives back the
+committed files (a rule kept since M1). Only `n_substitutes` changes (13 test, 5 dev questions); question text,
+exercise, mode and missing items, i.e. the test set's content and gold readings, are identical. New SHA-256:
+`questions_v1.jsonl` 941ac19f…, `questions_dev.jsonl` 8f3936fa… Systems 1–2 ignore the equipment, so their outputs do not change; the
+scoring (D55) uses graph-v3.
+
+**Future work.** "machine" covers 41 exercises of many kinds (leg press, leg extension, leg curl, chest press,
+calf machine, adductor, hack squat, …). Splitting it into kinds, each `IS_A machine` so that "no machines" still
+covers them all, would let users say "the leg press is taken". Not done now: none of the 140 questions names a
+specific machine, so measuring it would need a new test set.
+
+### D53 · System 3: graph filter + ranking (2026-12-20) ✅
+**In simple words.** Two stages. **Filter** (exact): keep the exercises that share a primary muscle with the
+exercise to replace and are allowed by the D37 rule on graph-v3, so a constraint can never be broken. **Rank**
+(a judgement): score each candidate with the graph's facts and keep the top 3.
+
+**Score.** Same movement pattern (D47) +3 · same mechanic +1 · same force +1 · secondary muscles +1 × Jaccard
+overlap · same level +0.5 · ties broken by the D51 cosine, then by id. The pattern weighs as much as the rest
+together, because it is what makes a substitute "the same exercise with other tools". The weights were fixed
+before any result was seen; they are checked once on dev (D55), never on test (D49).
+
+**Reason.** The facts that matched and the score, e.g. "allowed (needs none of: cable); same pattern
+arm_isolation; isolation; pull; level intermediate; score 5.50; cosine 0.85"; for "only X": "allowed (needs only:
+bands, dumbbell); …". GraphRAG (M5) will build its prompt on these facts. A question with only a muscle is
+ranked by cosine to the candidates' average vector.
+
+**How.** `src/systems/s3_graph.py` (Python, on the CSV files of graph-v3); the same query in Cypher is D54.
+Same output on every run (checked).
+
+**First look (dev, gold; official scoring in D55).**
+
+| System | violating questions (1 / 2 / 3 / only) | same primary muscle | same pattern |
+| --- | --- | --- | --- |
+| 1 random | 3/8 · 5/8 · 5/8 · 6/6 | 90/90 | 45/90 |
+| 2 dense | 8/8 · 8/8 · 8/8 · 6/6 | 57/90 | 55/90 |
+| 3 graph | **0/8 · 0/8 · 0/8 · 0/6** | 90/90 | **76/90** |
+
+**To look at in D55 (not changed now).** Many candidates tie at the top (5.5 or 6.5), so the cosine often decides.
+The level bonus (+0.5) can beat a much closer exercise: for "lying close-grip barbell triceps extension, no bench",
+"Body-Up" (same level, cosine 0.69) ranks above "Standing Overhead Barbell Triceps Extension" (other level, cosine
+0.91).
+
+### D54 · System 3 in Cypher, checked equal to Python (2026-12-20) ✅
+**In simple words.** The project claims the answers come from a knowledge graph, so the D53 query also runs
+inside Neo4j and must give exactly the same answers as the Python version, as the D37 rule does in check_graph
+part 4. GraphRAG (M5) will retrieve its facts the same way, so every number measured on system 3 also holds for
+the graph database.
+
+**How.** `src/systems/s3_cypher.py`: one Cypher query computes stage 1 (same primary muscle + D37) and stage 2
+(the D53 score, Jaccard of secondary muscles with list comprehensions); Python only breaks ties with the D51
+cosine (vectors are not in Neo4j; a vector index is an option for M5). The missing items are collected before
+anything else is matched, so an empty constraint still returns one row. `src/systems/check_systems.py` compares,
+for each dev question: the candidate set (exact), every score (within 1e-9), the final 3 in order. The comparison
+code was tested offline (a fake database returning Python's answers → 30/30; an injected score error → reported,
+exit 1). `queries.cypher` Q8 shows the query for "bench press, no bench" in Neo4j Browser.
+
+**Rule.** 30/30 equal is required; any difference is a bug to fix before the scoring (D55).
+
+**Result (2026-12-20, Neo4j Desktop, graph-v3).** 30/30 dev questions equal: same candidates, same scores, same
+final 3. Every result of system 3 therefore holds for the query run inside the graph database.
+
+### D55 · Scoring systems 1–3 on the dev set (2026-12-20) ✅
+**In simple words.** `src/evaluation/score_systems.py` checks every suggestion by rule in graph-v3 (D46: exists,
+violates, same muscle; valid = all three and not the exercise itself) and writes `results/dev/scores.md`.
+
+**Choices.**
+1. D46 metrics per group with 95% Wilson intervals, for gold and end-to-end input.
+2. **Same pattern is descriptive only**: system 3 ranks by it, so as a quality metric it would be circular.
+   Quality ("good substitute?") is judged by people in M6 (D41).
+3. **D53 weights kept.** On dev there is no non-circular metric that could show a change is better; changing
+   them by eye would be tuning without evidence. The level case (Body-Up) goes to error analysis and future work.
+4. **McNemar on dev is a dry run** (30 questions); the real comparison is on the test set in M6.
+
+**Results (dev, gold).**
+
+| system | violation rate, all | 1 / 2 / 3 / only | valid@3 | same pattern (descr.) |
+| --- | --- | --- | --- | --- |
+| 1 random | 19/30 = 0.63 [0.46–0.78] | 3/8 · 5/8 · 5/8 · 6/6 | 53/90 = 0.59 | 45/90 |
+| 2 dense | 30/30 = 1.00 [0.89–1.00] | 8/8 · 8/8 · 8/8 · 6/6 | 6/90 = 0.07 | 55/90 |
+| 3 graph | **0/30 = 0.00 [0.00–0.11]** | 0 · 0 · 0 · 0 | **90/90 = 1.00** | 76/90 |
+
+McNemar (dry run): s3 vs s1 0 vs 19 discordant, p = 3.8e-06; s3 vs s2 0 vs 30, p = 1.9e-09.
+**End-to-end:** identical numbers. Only d017 differs ("squat with chains" read as Barbell Squat, D49): every system
+answers for the wrong squat, but the substitutes are still quadriceps exercises allowed by the same constraints, so
+no score changes. On generated questions the reader costs nothing; the friends' questions will test it for real.
+
+**Reading.** The constraint problem is real (random breaks it in 63% of questions, more as constraints grow);
+similarity alone is worse (100%: nearest neighbours share the equipment); the graph filter removes it completely,
+by construction. What remains open is quality, for the human judgement and for the LLM systems in M5.

@@ -1,5 +1,6 @@
 """Step 2.3 - load the graph files (data/graph/*.csv) into Neo4j.
 
+Version 2 · 2026-12-20 · stores the movement pattern of each exercise (D47, graph-v2)
 Version 1 · 2026-12-18 · first version (D39: Neo4j Desktop, Python driver, password in .env)
 
 What it does, in order
@@ -23,7 +24,7 @@ Prints  nodes and edges per type, read back from Neo4j, next to the file counts
 
 Run from the project folder (Neo4j Desktop running):  uv run python src/graph/load_neo4j.py
 """
-__version__ = "1"
+__version__ = "2"
 
 import csv
 import sys
@@ -109,7 +110,7 @@ def exercise_row(r: dict) -> dict:
             "force": r["force"] or None, "mechanic": r["mechanic"] or None,
             "category": r["category"], "bodyweight": r["bodyweight"] == "True",
             "equipment_unknown": r["equipment_unknown"] == "True",
-            "instructions": r["instructions"]}
+            "instructions": r["instructions"], "pattern": r["pattern"]}
 
 
 def run(driver, db: str, query: str, rows: list[dict]) -> None:

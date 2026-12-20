@@ -89,7 +89,7 @@ Dataset decisions (D2–D31) are in `DATASET_DECISIONS.md`, graph decisions (D32
 
 
 ### D45 · The test set questions_v1 (2026-12-19) ✅
-**In simple words.** `src/questions/generate_questions.py` v1 builds **110 questions** (seed 45): 30 with 1 missing item, 30 with 2, 30 with 3, and 20 "only X". Saved in `data/questions/questions_v1.jsonl` (in git: the frozen test set; SHA-256 starts `c557c22f81f19394`). Each line has the question and its expected reading (exercise, missing items, mode), the number of allowed substitutes and the template used.
+**In simple words.** `src/questions/generate_questions.py` v1 builds **110 questions** (seed 45): 30 with 1 missing item, 30 with 2, 30 with 3, and 20 "only X". Saved in `data/questions/questions_v1.jsonl` (in git: the frozen test set; SHA-256 starts `c557c22f81f19394` on graph-v1/v2, `941ac19f845d7db8` since graph-v3 (D52), where only the `n_substitutes` counts changed). Each line has the question and its expected reading (exercise, missing items, mode), the number of allowed substitutes and the template used.
 
 **How a question is made.**
 1. the exercise to replace: one of the 60 standard exercises of the lexicon, at most 3 times each (48 different exercises are used);
