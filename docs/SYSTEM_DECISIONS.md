@@ -1,5 +1,6 @@
 # System decisions — gymkg
 
+Version 7 · 2026-12-20 · D53 (system 3, graph filter + ranking); next free number D54
 Version 6 · 2026-12-20 · D52 (no IS_A: every item means only itself; graph-v3); the system-3 decisions become D53–D55; next free number D53
 Version 5 · 2026-12-20 · D51 (system 2, dense retrieval); embeddings.py; next free number D52
 Version 4 · 2026-12-20 · D50 (system 1, random baseline); common.py; next free number D51
@@ -10,7 +11,7 @@ Version 1 · 2026-12-20 · D47 (movement patterns, checked blind: 27 of 30); gra
 Decisions about the systems that answer the questions (milestone 4), from D47 on.
 Dataset decisions (D2–D31) are in `DATASET_DECISIONS.md`, graph decisions (D32–D39) in
 `GRAPH_DECISIONS.md`, question decisions (D40–D46) in `QUESTION_DECISIONS.md`; the Notion
-decision log is the full record. Next free number: **D53**.
+decision log is the full record. Next free number: **D54**.
 
 | # | Decision | Status |
 | --- | --- | --- |
@@ -20,6 +21,7 @@ decision log is the full record. Next free number: **D53**.
 | D50 | System 1: 3 random exercises sharing a primary muscle, equipment ignored; seed "50-<question id>" | ✅ |
 | D51 | System 2: dense retrieval, all-MiniLM-L6-v2 on name + all instructions, query = the exercise to replace, no filter | ✅ |
 | D52 | No IS_A: "no bench" ≠ no preacher bench, "no machine" ≠ no smith machine; graph-v3; replaces D36; machine kinds = future work | ✅ |
+| D53 | System 3: filter (same primary muscle + D37 allowed) then rank (pattern 3, mechanic 1, force 1, secondary Jaccard 1, level 0.5; cosine tie-break) | ✅ |
 
 ---
 
@@ -170,3 +172,34 @@ scoring (D55) uses graph-v3.
 calf machine, adductor, hack squat, …). Splitting it into kinds, each `IS_A machine` so that "no machines" still
 covers them all, would let users say "the leg press is taken". Not done now: none of the 140 questions names a
 specific machine, so measuring it would need a new test set.
+
+### D53 · System 3: graph filter + ranking (2026-12-20) ✅
+**In simple words.** Two stages. **Filter** (exact): keep the exercises that share a primary muscle with the
+exercise to replace and are allowed by the D37 rule on graph-v3, so a constraint can never be broken. **Rank**
+(a judgement): score each candidate with the graph's facts and keep the top 3.
+
+**Score.** Same movement pattern (D47) +3 · same mechanic +1 · same force +1 · secondary muscles +1 × Jaccard
+overlap · same level +0.5 · ties broken by the D51 cosine, then by id. The pattern weighs as much as the rest
+together, because it is what makes a substitute "the same exercise with other tools". The weights were fixed
+before any result was seen; they are checked once on dev (D55), never on test (D49).
+
+**Reason.** The facts that matched and the score, e.g. "allowed (needs none of: cable); same pattern
+arm_isolation; isolation; pull; level intermediate; score 5.50; cosine 0.85"; for "only X": "allowed (needs only:
+bands, dumbbell); …". GraphRAG (M5) will build its prompt on these facts. A question with only a muscle is
+ranked by cosine to the candidates' average vector.
+
+**How.** `src/systems/s3_graph.py` (Python, on the CSV files of graph-v3); the same query in Cypher is D54.
+Same output on every run (checked).
+
+**First look (dev, gold; official scoring in D55).**
+
+| System | violating questions (1 / 2 / 3 / only) | same primary muscle | same pattern |
+| --- | --- | --- | --- |
+| 1 random | 3/8 · 5/8 · 5/8 · 6/6 | 90/90 | 45/90 |
+| 2 dense | 8/8 · 8/8 · 8/8 · 6/6 | 57/90 | 55/90 |
+| 3 graph | **0/8 · 0/8 · 0/8 · 0/6** | 90/90 | **76/90** |
+
+**To look at in D55 (not changed now).** Many candidates tie at the top (5.5 or 6.5), so the cosine often decides.
+The level bonus (+0.5) can beat a much closer exercise: for "lying close-grip barbell triceps extension, no bench",
+"Body-Up" (same level, cosine 0.69) ranks above "Standing Overhead Barbell Triceps Extension" (other level, cosine
+0.91).
