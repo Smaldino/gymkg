@@ -1,5 +1,6 @@
 # System decisions — gymkg
 
+Version 11 · 2026-12-22 · M5: D56 (the LLM), D57 (system 4), D58 (system 5); next free number D59
 Version 10 · 2026-12-20 · D52 amended: question files regenerated on graph-v3 (only n_substitutes changes)
 Version 9 · 2026-12-20 · D55 (official scoring of systems 1–3 on dev); D54 result 30/30; next free number D56
 Version 8 · 2026-12-20 · D54 (system 3 in Cypher, compared with Python); next free number D55
@@ -14,7 +15,7 @@ Version 1 · 2026-12-20 · D47 (movement patterns, checked blind: 27 of 30); gra
 Decisions about the systems that answer the questions (milestone 4), from D47 on.
 Dataset decisions (D2–D31) are in `DATASET_DECISIONS.md`, graph decisions (D32–D39) in
 `GRAPH_DECISIONS.md`, question decisions (D40–D46) in `QUESTION_DECISIONS.md`; the Notion
-decision log is the full record. Next free number: **D56**.
+decision log is the full record. Next free number: **D59**.
 
 | # | Decision | Status |
 | --- | --- | --- |
@@ -27,6 +28,9 @@ decision log is the full record. Next free number: **D56**.
 | D53 | System 3: filter (same primary muscle + D37 allowed) then rank (pattern 3, mechanic 1, force 1, secondary Jaccard 1, level 0.5; cosine tie-break) | ✅ |
 | D54 | System 3 in Cypher (filter + score in Neo4j, cosine tie-break in Python), must equal Python on all 30 dev questions | ✅ 30/30 |
 | D55 | Scoring on dev: D46 metrics, gold + end-to-end; same pattern descriptive only; D53 weights kept; McNemar as a dry run | ✅ |
+| D56 | The LLM: Qwen/Qwen3-8B (open weights), pinned revision, thinking off, on Kaggle T4 ×2; same model for systems 4 and 5 | ✅ |
+| D57 | System 4: gold reading as text + raw question; zero-shot JSON prompt; greedy; names linked with the M3 linker | ✅ |
+| D58 | System 5: top 10 of system 3 with graph facts, LLM picks 3 by code with fact-based reasons; no filling | ✅ |
 
 ---
 
@@ -259,3 +263,45 @@ no score changes. On generated questions the reader costs nothing; the friends' 
 **Reading.** The constraint problem is real (random breaks it in 63% of questions, more as constraints grow);
 similarity alone is worse (100%: nearest neighbours share the equipment); the graph filter removes it completely,
 by construction. What remains open is quality, for the human judgement and for the LLM systems in M5.
+
+### D56 · The LLM for systems 4 and 5 (2026-12-22) ✅
+**In simple words.** One open-weight model for both LLM systems, so the only difference between them is the
+graph (ablation, as in D48): **Qwen/Qwen3-8B** (Apache-2.0, 8.2B parameters), pinned to Hugging Face revision
+`b968826d9c46dd6066d109eabc6255188de91218`, thinking mode off (`enable_thinking=False`), float16 on Kaggle's two
+T4 GPUs. Rejected: a free API (5–15 requests per minute; models are retired over time, so results may not be
+reproducible by the oral; free-tier data is used by the provider) and a paid API (cost, same versioning problem).
+**Honest risk:** an 8B model knows less and may hallucinate more; the claim is "same model, with and without the
+graph", and a bigger model is future work.
+
+**What runs where.** Prompts are built in the repo (`src/systems/build_prompts.py` → `data/llm/prompts_<set>.jsonl`),
+Kaggle only generates (`kaggle/generate.py` → `answers_<set>.jsonl`), and the answers are read, linked and scored
+in the repo (`src/systems/read_answers.py`, `score_systems.py`). The graph and `.env` never leave the PC, and every
+prompt is saved. Size: about 300 answers per LLM system, about 600 in total.
+
+### D57 · System 4: LLM alone (2026-12-22) ✅
+- **Inputs.** Gold: the reading written as text ("Exercise to replace: … Missing equipment: …"). End-to-end: the raw
+  question, read by the LLM itself (no M3 reader in between).
+- **Prompt.** Zero-shot (no example answers, which would hint at substitutes); system role "You are an expert
+  strength coach."; task: exactly 3 substitutes, same main muscle, nothing needing the missing equipment; answer
+  only as JSON `[{"name", "reason"}]`.
+- **Decoding.** Greedy (`do_sample=False`), at most 300 new tokens: the same prompt always gives the same answer.
+- **Reading.** The JSON list is parsed (code fences ignored); a fallback reads numbered or bulleted lines; parse
+  failures are counted. Each name goes through the M3 linker (exact → fuzzy → embedding); below the thresholds it is
+  "not in dataset" (D46). Every name and its link is written to `data/llm/links_<set>.csv` for the hand check of a
+  sample (D46).
+
+### D58 · System 5: GraphRAG (2026-12-22) ✅
+- **Retrieve.** System 3's ranked candidates (`s3_graph.ranked`, v2: same answers as v1, checked): same primary
+  muscle, allowed by D37, in the D53 order.
+- **Augment.** The **top 10** go into the prompt with their graph facts — name, primary (and secondary) muscles,
+  movement pattern, mechanic, force, equipment needed — in system 3's order but **without the score**; the same
+  facts for the exercise to replace. Rejected: the top 3 (no real choice) and all candidates (often 30–100: a long
+  prompt whose middle gets ignored, "lost in the middle", S-RAG 50–53).
+- **Generate.** The LLM picks 3 **by code** (C1–C10), each with a reason based only on the facts listed. Still
+  zero-shot: the candidates are retrieved context, not example answers. A code not on the list is invalid and
+  counted; an unreadable answer is **not** filled in from system 3 (missing slots invalid, D48). Same model and
+  decoding as system 4. End-to-end: the M3 reader's reading, then the same pipeline.
+
+**Pipeline check (offline, before any real answer).** With made-up answers, `read_answers.py` and `score_systems.py`
+ran end to end (JSON, fallback lines, failed answers, codes off the list, unlinked names); the made-up files were
+deleted before the commit.
