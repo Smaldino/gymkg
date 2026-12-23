@@ -1,5 +1,6 @@
 """Step 4.6 - score the systems' answers by rule in the graph (D46, D55).
 
+Version 2 · 2026-12-23 · adds the McNemar pair s5 vs s4 (D59)
 Version 1 · 2026-12-20 · first version (systems 1-3 on the dev set; D55)
 
 What it checks, for every suggestion (D46), on graph-v3
@@ -18,7 +19,7 @@ Metrics, per group (1, 2, 3 missing items, only X) and overall, with 95% Wilson 
     same pattern       descriptive only (D55): system 3 ranks by the pattern, so this is NOT a
                        quality measure; quality is judged by people in M6 (D41)
 Paired comparison: exact McNemar test on "question has a violation", system 3 against each other
-system. On the 30 dev questions this is a dry run (D55); the real test is in M6, on the test set.
+system, and system 5 against system 4 (same LLM with and without the graph). On the 30 dev questions this is a dry run (D55); the real test is in M6, on the test set.
 
 Run from the project folder:
     uv run python src/evaluation/score_systems.py               # dev set, every results file
@@ -26,7 +27,7 @@ Run from the project folder:
 Reads   results/<set>/<system>_<input>.jsonl, the question set, graph-v3 (data/graph/)
 Writes  results/<set>/scores.md
 """
-__version__ = "1"
+__version__ = "2"
 
 import argparse
 import json
@@ -127,6 +128,14 @@ def main() -> None:
                 b, c, p = mcnemar([judged[ref][i]["violates"] for i in order],
                                   [judged[k][i]["violates"] for i in order])
                 lines.append(f"| s3 vs {k[0]} | {b} | {c} | {p:.2g} |")
+        # the comparison the project is about: the same LLM with the graph (s5) vs alone (s4)
+        if ("s4", how) in judged and ("s5", how) in judged:
+            order = sorted(qs)
+            b, c, p = mcnemar([judged[("s5", how)][i]["violates"] for i in order],
+                              [judged[("s4", how)][i]["violates"] for i in order])
+            lines += ["", "### McNemar, system 5 (GraphRAG) vs system 4 (LLM alone) (dry run on dev)", "",
+                      "| pair | only s5 violates | only s4 violates | exact p |", "| --- | --- | --- | --- |",
+                      f"| s5 vs s4 | {b} | {c} | {p:.2g} |"]
         lines.append("")
     out = folder / "scores.md"
     out.write_text("\n".join(lines), encoding="utf-8")

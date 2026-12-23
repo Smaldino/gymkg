@@ -1,0 +1,72 @@
+[
+ {
+  "part": "violation",
+  "name": "Doorway External Rotation",
+  "name_norm": "doorway external rotation",
+  "auto_id": "External_Rotation",
+  "verdict": "wrong",
+  "reason_wrong": "not in dataset",
+  "correct_id": "",
+  "done": true
+ },
+ {
+  "part": "violation",
+  "name": "Dumbbell Row",
+  "name_norm": "dumbbell row",
+  "auto_id": "One-Arm_Dumbbell_Row",
+  "verdict": "right",
+  "reason_wrong": "",
+  "correct_id": "",
+  "done": true
+ },
+ {
+  "part": "violation",
+  "name": "Kettlebell Deadlift",
+  "name_norm": "kettlebell deadlift",
+  "auto_id": "Kettlebell_One-Legged_Deadlift",
+  "verdict": "wrong",
+  "reason_wrong": "not in dataset",
+  "correct_id": "",
+  "done": true
+ },
+ {
+  "part": "violation",
+  "name": "Wall External Rotation",
+  "name_norm": "wall external rotation",
+  "auto_id": "External_Rotation",
+  "verdict": "right",
+  "reason_wrong": "",
+  "correct_id": "",
+  "done": true
+ },
+ {
+  "part": "sample",
+  "name": "Kettlebell Upright Row",
+  "name_norm": "kettlebell upright row",
+  "auto_id": "Alternating_Renegade_Row",
+  "verdict": "wrong",
+  "reason_wrong": "not in dataset",
+  "correct_id": "",
+  "done": true
+ },
+ {
+  "part": "sample",
+  "name": "Side Plank Hold",
+  "name_norm": "side plank hold",
+  "auto_id": "Plank",
+  "verdict": "wrong",
+  "reason_wrong": "other exercise",
+  "correct_id": "Side_Bridge",
+  "done": true
+ },
+ {
+  "part": "sample",
+  "name": "Single-leg squat",
+  "name_norm": "single-leg squat",
+  "auto_id": "Barbell_Squat",
+  "verdict": "wrong",
+  "reason_wrong": "not in dataset",
+  "correct_id": "",
+  "done": true
+ }
+]

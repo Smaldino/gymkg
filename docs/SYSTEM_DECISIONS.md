@@ -1,5 +1,9 @@
 # System decisions — gymkg
 
+Version 15 · 2026-12-23 · D59 final numbers (hand check complete; s5 vs s4 McNemar); next free number D60
+Version 14 · 2026-12-23 · D59 (trustworthy linking of the LLM's answers); next free number D60
+Version 13 · 2026-12-22 · D56: back to Kaggle (the account was recovered); Colab 4-bit kept as a backup
+Version 12 · 2026-12-22 · D56 amended: Colab (one T4) in 4-bit instead of Kaggle
 Version 11 · 2026-12-22 · M5: D56 (the LLM), D57 (system 4), D58 (system 5); next free number D59
 Version 10 · 2026-12-20 · D52 amended: question files regenerated on graph-v3 (only n_substitutes changes)
 Version 9 · 2026-12-20 · D55 (official scoring of systems 1–3 on dev); D54 result 30/30; next free number D56
@@ -15,7 +19,7 @@ Version 1 · 2026-12-20 · D47 (movement patterns, checked blind: 27 of 30); gra
 Decisions about the systems that answer the questions (milestone 4), from D47 on.
 Dataset decisions (D2–D31) are in `DATASET_DECISIONS.md`, graph decisions (D32–D39) in
 `GRAPH_DECISIONS.md`, question decisions (D40–D46) in `QUESTION_DECISIONS.md`; the Notion
-decision log is the full record. Next free number: **D59**.
+decision log is the full record. Next free number: **D60**.
 
 | # | Decision | Status |
 | --- | --- | --- |
@@ -28,9 +32,10 @@ decision log is the full record. Next free number: **D59**.
 | D53 | System 3: filter (same primary muscle + D37 allowed) then rank (pattern 3, mechanic 1, force 1, secondary Jaccard 1, level 0.5; cosine tie-break) | ✅ |
 | D54 | System 3 in Cypher (filter + score in Neo4j, cosine tie-break in Python), must equal Python on all 30 dev questions | ✅ 30/30 |
 | D55 | Scoring on dev: D46 metrics, gold + end-to-end; same pattern descriptive only; D53 weights kept; McNemar as a dry run | ✅ |
-| D56 | The LLM: Qwen/Qwen3-8B (open weights), pinned revision, thinking off, on Kaggle T4 ×2; same model for systems 4 and 5 | ✅ |
+| D56 | The LLM: Qwen/Qwen3-8B (open weights), pinned revision, thinking off, on Kaggle T4 ×2 in float16 (Colab 4-bit only as a backup); same model for systems 4 and 5 | ✅ |
 | D57 | System 4: gold reading as text + raw question; zero-shot JSON prompt; greedy; names linked with the M3 linker | ✅ |
 | D58 | System 5: top 10 of system 3 with graph facts, LLM picks 3 by code with fact-based reasons; no filling | ✅ |
+| D59 | System 4 links: equipment-aware linker for LLM names; every counted violation and 30 random other links checked by hand | ✅ |
 
 ---
 
@@ -273,6 +278,15 @@ reproducible by the oral; free-tier data is used by the provider) and a paid API
 **Honest risk:** an 8B model knows less and may hallucinate more; the claim is "same model, with and without the
 graph", and a bigger model is future work.
 
+**Backup only (the Kaggle account was recovered the same day, so Kaggle in float16 is used).** When no Kaggle account could be phone-verified, the generation
+runs on Google Colab (free tier, one T4 with 15 GB). The model needs about 16.4 GB in float16, so it is loaded in
+**4-bit NF4** (bitsandbytes, compute in float16, about 6 GB): the same pinned weights, quantised. Every answer line
+records the precision. Honest note: 4-bit can change a few answers compared with float16; the comparison stays fair
+because systems 4 and 5 use exactly the same quantised model. `colab/generate.py` is kept as a backup
+(prompts and answers in Google Drive, `MyDrive/gymkg_llm/`); it is used only if Kaggle becomes unavailable, and
+then the change is recorded here. The cause on Kaggle: an older account under a Gmail alias of the same address
+already held the phone number; signing in to that account solved it.
+
 **What runs where.** Prompts are built in the repo (`src/systems/build_prompts.py` → `data/llm/prompts_<set>.jsonl`),
 Kaggle only generates (`kaggle/generate.py` → `answers_<set>.jsonl`), and the answers are read, linked and scored
 in the repo (`src/systems/read_answers.py`, `score_systems.py`). The graph and `.env` never leave the PC, and every
@@ -305,3 +319,55 @@ prompt is saved. Size: about 300 answers per LLM system, about 600 in total.
 **Pipeline check (offline, before any real answer).** With made-up answers, `read_answers.py` and `score_systems.py`
 ran end to end (JSON, fallback lines, failed answers, codes off the list, unlinked names); the made-up files were
 deleted before the commit.
+
+### D59 · Making system 4's score trustworthy (2026-12-23) ✅
+**The problem (first dev run).** System 4 answers with names, linked to dataset ids by the M3 linker. That linker
+was built for questions, where extra words should be ignored ("smith machine squats" is the squat the user means);
+in LLM answers the extra words are the **equipment**, which is what is being tested. Reading all 180 links showed:
+- **false violations** — the LLM named allowed equipment and the link swapped it: "Kettlebell Single Arm Row" →
+  One-Arm *Dumbbell* Row and "Kettlebell Upright Row" → *Dumbbell* Upright Row ("only a kettlebell", d027);
+  "Band Tricep Pushdown" → the *cable* pushdown and "Band Tricep Kickback" → *Dumbbell* Kickback ("only a band",
+  d026); "Banded Face Pull" and "Bodyweight Rear Delt Fly" → *cable* exercises (d030); "Leg Raises" → Standing
+  *Calf* Raises (d029);
+- **wrong links either way** — "Side Plank with Arm Raise" → Plank, "Jump Squats" → Barbell Squat, "Leg Raises on
+  Pull-Up Bar" → Pullups; variants linked to the exercise being replaced ("Wall External Rotation"), so a good
+  suggestion was dropped as "the exercise itself";
+- **real violations stay real** — e.g. "Dumbbell Row" with no dumbbell (d014), Pull-Up / Barbell Row / Kettlebell
+  Deadlift with none of the three (d019), Bench Press with no bench (d015), dumbbell bench exercises with no bench
+  (d011, d025), "bb" misread as available (d021).
+A wrong-muscle suggestion (e.g. a row for a lateral raise) is already caught by the same-muscle check; it must not
+also be counted as an equipment violation.
+
+**Decision (option B).**
+1. **Equipment-aware linker** (`src/systems/llm_link.py`): the equipment a name mentions (M1/M3 gazetteer, plus
+   band/banded and bodyweight) must be used by the linked exercise (USES, a group option, MAY_USE; bodyweight = no
+   equipment). If the M3 link does not, the search is repeated only among compatible exercises: fuzzy ≥ 88, then
+   embedding ≥ **0.80** (stricter than D43, because in a small pool the nearest exercise is often a different
+   movement with the same tool). Otherwise **"not in dataset (equipment)"**: invalid, but not a violation.
+2. **Every counted violation is checked by hand**: "is this the exercise the LLM meant?" (equipment only).
+3. **30 random other links** (seed 59) are checked too, to report the linker's accuracy and catch hidden violations.
+4. Hand verdicts (`eval/llm_link_check_<set>.json`, from the page built by `src/evaluation/make_link_check.py`) replace
+   the automatic links for those (name, id) pairs in `read_answers.py` v2.
+Rejected: checking all links by hand (about 180 on dev, 660 on test); keeping the numbers with a note (the examiner
+could pick one false violation and the result would look unreliable).
+
+**Effect so far (dev, gold, before the hand check).** System 4 violation rate 0.43 → **0.37** [0.22–0.54]; by group
+0.12 · 0.50 · 0.50 · **0.33** ("only X" was 0.67: the false violations were concentrated there); valid@3 0.34 → 0.29,
+not in dataset 0.10 → 0.19 (equipment variants our dataset does not have). System 5 unchanged (it answers with
+candidate codes, never through the linker). Page: 27 violation pairs + 30 sampled pairs.
+
+**Final result (dev, after the hand check of all 57 links, 2026-12-23).**
+- **Linker accuracy.** Violation links: **24/27 right** (89%); the 3 wrong ones: "Leg Raises" → Flat Bench Lying
+  Leg Raise (still a violation: it needs a bench), "Doorway External Rotation" and "Kettlebell Deadlift" → not in
+  dataset. Sampled other links: **17/30 right** (57%); 9 meant another exercise (e.g. "Jump Squats" → Freehand Jump
+  Squat, "Tricep dips using a chair" → Bench Dips, "Side Plank Hold" → Side Bridge), 4 not in dataset (e.g.
+  "Kettlebell Upright Row", "Single-leg squat"). So the violations are real, while the automatic links outside
+  them are weak: this is why every counted violation is checked by hand, and on test the same check is repeated.
+- **System 4 violation rate.** Gold **11/30 = 0.37** [0.22–0.54] (by group 1/8 · 4/8 · 4/8 · 2/6); end-to-end
+  **9/30 = 0.30** [0.17–0.48] (0/8 · 2/8 · 4/8 · 3/6), up from 0.20 because the corrected links revealed hidden
+  violations (e.g. "Tricep dips using a chair" = Bench Dips, which needs the missing bench). valid@3 0.29 (gold) and
+  0.28 (end-to-end); not in dataset 0.20 and 0.17.
+- **System 5 vs system 4** (exact McNemar on "question has a violation", dry run): gold 0 vs 11, p = 0.001;
+  end-to-end 0 vs 9, p = 0.004. Added to `score_systems.py` v2. The real test is in M6, on the test set.
+- Hand verdicts: `eval/llm_link_check_dev.json` (50 cards) and `eval/llm_link_check_dev_open.json` (the last 7,
+  from `make_link_check.py --open` v4); `read_answers.py` v3 reads both.

@@ -1,5 +1,8 @@
 """Step 5.4 - read the LLM answers back into the D48 format (D57, D58).
 
+Version 3 · 2026-12-23 · also reads eval/llm_link_check_<set>_open.json (cards finished later)
+Version 2 · 2026-12-23 · D59: system-4 names linked by llm_link (respects the equipment named);
+                         hand-checked links in eval/llm_link_check_<set>.json override the automatic ones
 Version 1 · 2026-12-22 · first version
 
 Input   data/llm/prompts_<set>.jsonl (from build_prompts.py) and data/llm/answers_<set>.jsonl
@@ -7,7 +10,8 @@ Input   data/llm/prompts_<set>.jsonl (from build_prompts.py) and data/llm/answer
 Output  results/<set>/s4_gold.jsonl, s4_end2end.jsonl, s5_gold.jsonl, s5_end2end.jsonl
         (the same format as systems 1-3, so score_systems.py scores all five alike)
         data/llm/read_<set>.json   counts: parse failures, links by method, codes off the list
-        data/llm/links_<set>.csv   every system-4 name and the id it was linked to, for the
+        data/llm/links_<set>.csv   every system-4 name, its automatic link (auto_id) and the final id
+                                   after any hand verdict (id), for the
                                    hand check of a sample of links (D46, D57)
 
 How an answer is read
@@ -15,8 +19,10 @@ How an answer is read
        none, a fallback reads numbered or bulleted lines ("1. Name - reason"). An answer with no
        readable item counts as a parse failure and gets no suggestions (all 3 slots invalid, D48).
     2. Turn each item into an exercise id:
-         system 4  the name goes through the M3 linker (exact -> fuzzy -> embedding, D43);
-                   below the thresholds it is "not in dataset" (id null, D46)
+         system 4  the name goes through llm_link (D59): the M3 linker, but the linked exercise must
+                   use the equipment the name mentions; otherwise "not in dataset" (id null, D46).
+                   If eval/llm_link_check_<set>.json exists, every (name, id) pair checked by hand
+                   there replaces the automatic link (D59, parts 2-3)
          system 5  the code (C1-C10) is looked up in that prompt's candidate list (D58);
                    a code that is not on the list is kept as an id that does not exist, so it
                    counts as invalid, and it is counted in read_<set>.json
@@ -26,7 +32,7 @@ How an answer is read
 Run from the project folder:
     uv run python src/systems/read_answers.py               # dev set
 """
-__version__ = "1"
+__version__ = "3"
 
 import argparse
 import csv
@@ -75,7 +81,8 @@ def parse(text: str | None) -> tuple[list[dict], str]:
 
 
 def main() -> None:
-    from reader import link_exercise, normalise       # the M3 linker (loads the embedding model once)
+    from llm_link import link                          # D59: equipment-aware linker for LLM names
+    from reader import normalise
 
     ap = argparse.ArgumentParser()
     ap.add_argument("--set", choices=["dev", "test"], default="dev")
@@ -96,6 +103,12 @@ def main() -> None:
     if missing:
         sys.exit(f"{len(missing)} prompts have no answer yet (e.g. {missing[0]}): re-run kaggle/generate.py")
 
+    checked = {}                                        # (normalised name, automatic id) -> hand verdict
+    # the main check file, then any later page of unfinished cards (llm_link_check_<set>_open.json)
+    for check_file in sorted(Path("eval").glob(f"llm_link_check_{a.set}*.json")):
+        for row in json.loads(check_file.read_text(encoding="utf-8")):
+            if row.get("done"):
+                checked[(row["name_norm"], row["auto_id"] or "")] = row
     qs = {q["id"]: q for q in questions(a.set)}
     stats = Counter()
     links = []
@@ -112,9 +125,14 @@ def main() -> None:
             reason = str(item.get("reason") or "").strip()
             if system == "s4":
                 name = str(item.get("name") or "").strip()
-                eid, method, score = link_exercise(normalise(name)) if name else (None, "not found", 0.0)
+                eid, method, score = link(name) if name else (None, "not found", 0.0)
+                auto_id = eid or ""
+                hand = checked.get((normalise(name), auto_id))
+                if hand and hand["verdict"] != "right":
+                    eid = hand.get("correct_id") or None   # "wrong": the right exercise, or not in dataset
+                    method = "hand"
                 stats[f"s4.link.{method}"] += 1
-                links.append({"key": key, "name": name, "id": eid or "", "method": method,
+                links.append({"key": key, "name": name, "auto_id": auto_id, "id": eid or "", "method": method,
                               "score": score, "exercise_to_replace": target})
                 picks.append((eid, reason))
             else:
@@ -136,7 +154,7 @@ def main() -> None:
         print(f"{system} · {how}: {len(rows)} questions -> {path} ({short} with fewer than 3 suggestions)")
     (LLM / f"read_{a.set}.json").write_text(json.dumps(dict(sorted(stats.items())), indent=1), encoding="utf-8")
     with (LLM / f"links_{a.set}.csv").open("w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=["key", "exercise_to_replace", "name", "id", "method", "score"])
+        w = csv.DictWriter(f, fieldnames=["key", "exercise_to_replace", "name", "auto_id", "id", "method", "score"])
         w.writeheader()
         w.writerows(links)
     print(dict(sorted(stats.items())))
