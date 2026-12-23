@@ -1,5 +1,7 @@
 # System decisions — gymkg
 
+Version 17 · 2026-12-23 · D61 (deltoid heads); next free number D62
+Version 16 · 2026-12-23 · D60 (faithfulness check); next free number D61
 Version 15 · 2026-12-23 · D59 final numbers (hand check complete; s5 vs s4 McNemar); next free number D60
 Version 14 · 2026-12-23 · D59 (trustworthy linking of the LLM's answers); next free number D60
 Version 13 · 2026-12-22 · D56: back to Kaggle (the account was recovered); Colab 4-bit kept as a backup
@@ -36,6 +38,8 @@ decision log is the full record. Next free number: **D60**.
 | D57 | System 4: gold reading as text + raw question; zero-shot JSON prompt; greedy; names linked with the M3 linker | ✅ |
 | D58 | System 5: top 10 of system 3 with graph facts, LLM picks 3 by code with fact-based reasons; no filling | ✅ |
 | D59 | System 4 links: equipment-aware linker for LLM names; every counted violation and 30 random other links checked by hand | ✅ |
+| D60 | Faithfulness check of GraphRAG reasons: 90 reasons (30 answers × 3, gold input), faithful / not faithful (invents · contradicts · equipment); dev = trial run, test = official (M6) | ✅ |
+| D61 | Deltoid heads (front · side · rear · rotator · other) for the 106 shoulder exercises: rules (name → instructions → pattern) agree with the blind hand labels on 69/75; hand labels used; same head +2 in ranking ("other" no bonus), never a filter; graph-v4; finer muscles elsewhere = future work | ✅ |
 
 ---
 
@@ -371,3 +375,86 @@ candidate codes, never through the linker). Page: 27 violation pairs + 30 sample
   end-to-end 0 vs 9, p = 0.004. Added to `score_systems.py` v2. The real test is in M6, on the test set.
 - Hand verdicts: `eval/llm_link_check_dev.json` (50 cards) and `eval/llm_link_check_dev_open.json` (the last 7,
   from `make_link_check.py --open` v4); `read_answers.py` v3 reads both.
+
+### D60 · The faithfulness check of GraphRAG reasons (2026-12-23) ✅
+**What D41/D46 left open.** "About 30 GraphRAG answers checked for faithfulness (every claim about equipment and
+muscles supported by the facts given)" — but not what is judged, on which input, or how it is reported.
+**Decision.**
+1. **Unit = one reason.** 30 answers × 3 reasons = **90 cards**, from the **gold** input (the facts the LLM saw are
+   the same on both inputs; gold keeps the question reading out of the judgement).
+2. **Faithful** = every factual claim about **equipment, muscles or movement** is supported by the facts in the
+   prompt: the exercise-to-replace line, the missing/available equipment line and the chosen candidate's facts
+   line. Opinions ("a close substitute", "effective") are not judged.
+3. **Not faithful**, with the main reason: **invents** (a fact the prompt does not give), **contradicts** (the opposite
+   of a given fact), **equipment** (wrong about the missing or available equipment, e.g. d016 "uses a rope, which
+   is the missing equipment").
+4. **Reported** as reasons faithful and answers with all 3 reasons faithful, overall and by group, with 95% Wilson
+   intervals, plus the counts per reason and the list of unfaithful reasons (`score_faith.py` →
+   `results/<set>/faithfulness.md`).
+5. **Dev = trial run** of the page and the categories (and a first number); the **official** check is on the test set
+   in M6, run once, like every other test result.
+Tools: `src/evaluation/make_faith_check.py` → `eval/faith_check_<set>.html`; answers in `eval/faith_check_<set>.json`.
+Rejected: judging whole answers only (hides which sentence is wrong); judging both inputs (twice the work, same
+
+### D61 · Deltoid heads for shoulder exercises (2026-12-23) ✅
+**The problem (found in the review).** free-exercise-db has one muscle "shoulders" (106 exercises in the graph,
+the second biggest group), and lateral, front and rear raises share the pattern "raise" (D47). So the ranking can
+suggest a rear-delt or front-delt exercise for a lateral raise. On dev: d020 Front Incline Dumbbell Raise → Side
+Lateral Raise (s3 and s5); d030 Seated Bent-Over Rear Delt Raise → Lying One-Arm Lateral Raise (s3); d027 Side Lateral
+Raise with only kettlebells → presses and halos, but there the dataset has **no** kettlebell side-delt exercise
+(a dataset gap for error analysis, not fixed by this decision).
+**Decision (option B; the user's idea: use the name, the instructions and the movement).**
+1. **Five labels**, only for exercises whose primary muscle is shoulders: **front** (presses, front raises, jerks),
+   **side** (lateral raises, upright rows, scaption), **rear** (reverse flyes, rear-delt raises, face pulls,
+   pull-aparts), **rotator** (rotations, Cuban press), **other** (whole-body or unclear: snatches, get-ups, ropes).
+2. **Rules** (`src/graph/delt_heads.py`, frozen before the hand check), first match wins: the **name** (most specific
+   first: "bent over … lateral" is rear), then the **instructions** ("to the sides", "in front of you", "bent over",
+   "rotate"), then the **pattern** (press_overhead → front). First result: front 52 · rear 17 · side 16 · other 15 ·
+   rotator 6; decided by the name 100, instructions 5, none 1. Frozen output: `eval/delt_heads_rules.csv`.
+3. **All 106 labelled blind by hand** (`src/evaluation/make_head_check.py` → `eval/head_check.html`; the rules' label is
+   not shown). The **hand labels go into the graph**; the rules' agreement with them is reported as a result.
+4. **Ranking only, never a filter**: same head **+2** (below same pattern +3), so same head and pattern 5 > pattern
+   only 3 > head only 2. A rear-delt exercise still trains the shoulders and stays a valid substitute. GraphRAG's
+   facts line shows the head (e.g. `shoulders [side delt]`).
+5. **Redone**: graph-v4, system 3 and the Cypher = Python check (D54), system 5 prompts and one Kaggle run, scores,
+   faithfulness page (D60), explorer. System 4 is unchanged (it never sees the graph).
+**Hand labelling, done 2026-12-23.**
+- **Blind pass:** 75 of 106 labelled (31 skipped: whole-body moves the user did not know). **The rules agree on 69/75
+  (92%)**; the 6 differences, all won by the hand label: Standing Low-Pulley Deltoid Raise (side, rules front),
+  Single-Arm and Landmine Linear Jammer (front, rules other), Single Dumbbell Raise (front, rules none), Alternating
+  Deltoid Raise (front and side alternate; rules side), **Cable Seated Lateral Raise (rear, rules side)**: its
+  instructions bend the torso over the thighs, so it is a rear-delt raise despite the name (the user kept it after a
+  second look).
+- **Second pass, with help** (`make_head_check.py --open`, a plain "how it moves" line from the instructions,
+  `eval/head_help.json`; NOT blind): 5 more labelled by the user; the other 26 labelled by the assistant from the
+  instructions and **accepted by the user** (7 front, 3 side, 1 rear, 1 rotator, 14 other).
+- **Final labels** (`data/lexicon/delt_heads.csv`, with the source of each): front 53 · rear 18 · side 15 ·
+  other 14 · rotator 6. The accuracy reported is the blind one (69/75); the rules agree with 96/106 final labels.
+**Implementation (graph-v4, fingerprint 322072add9423fa1).** `build_graph.py` v4 (property `delt_head`),
+`check_graph.py` v4 (new check 1c: the 106 shoulder exercises and only they have a head; the head counts),
+`load_neo4j.py` v3, `s3_graph.py` v3 and `s3_cypher.py` v2 (+2 for the same head), `build_prompts.py` v2
+(facts line `shoulders [side delt]`; also writes `prompts_<set>_s5.jsonl`), `merge_answers.py` v1 (puts the
+re-run system-5 answers into `answers_<set>.jsonl`, keeping the old file as `answers_<set>_graph-v3.jsonl`),
+`demo/explorer.html` v2. **"other" gets no bonus**: it means "no clear head", so two "other" exercises are not more
+alike (without this rule, Battling Ropes was replaced by a sled walk and a kettlebell halo).
+**Effect on system 3 (dev, both inputs): 2 questions change, as intended.** d020 Front Incline Dumbbell Raise: Side
+Lateral Raise → Front Cable Raise (3 front raises). d030 Seated Bent-Over Rear Delt Raise: the two rear-delt exercises
+move to the top; the third stays Lying One-Arm Lateral Raise because with only dumbbells and bands **only two**
+rear-delt exercises exist in the dataset (checked; a dataset gap, like d027). Violations unchanged (0). A weight of 4
+instead of 2 was tried on the 8 shoulder questions and gives the same top 3, so the weight fixed before the results
+stays. System 5: the 16 prompts of the 8 shoulder questions change; system 5 is re-run on Kaggle (60 prompts).
+**Effect on system 5 (Kaggle re-run, 2026-12-23).** 18 of 60 answers changed text: the 16 changed prompts and d029
+(gold and end2end), whose prompt is identical. d029 is GPU noise: Kaggle batches 8 prompts with left padding in
+float16, and this run held only system-5 prompts, so d029 had different neighbours and tiny rounding differences
+flipped one greedy choice. Each answer is generated once and kept (also on test), so this does not affect validity;
+it is noted as a limit of "greedy = deterministic". Violations stay 0, valid@3 1.00. **Same deltoid head** (new
+descriptive measure in `score_systems.py` v3, the 7 shoulder questions with a clear head, 21 suggestions):
+s3 16 → **17/21**, s5 15 → **17/21**; s1 8, s2 9, s4 5 (gold) / 2 (end2end). d020 now gets three front raises from
+s5 too; d030 the two rear-delt exercises plus a side raise (the gap above). The faithfulness page (D60) is rebuilt
+on these answers (`make_faith_check.py` v3, with a new saved-answers key so no graph-v3 answer is reused).
+
+**Future work.** The same finer level for the other muscles: chest upper / middle / lower; biceps and triceps heads
+(with the arm-position note of D44); abdominals vs obliques; and in general sub-muscles for every group.
+**Rejected.** Documenting it only as a limitation (the error is easy to see and the examiner could pick it);
+filtering by head (a rear-delt exercise is still a correct muscle match); doing all muscles now (time).
+facts); letting the LLM judge itself (an examiner would not trust it).
