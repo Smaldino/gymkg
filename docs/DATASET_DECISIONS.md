@@ -1,5 +1,6 @@
 # Dataset decisions — gymkg
 
+Version 8 · 2026-12-26 · D62 (corpus statistics for the Data section; numbered after the system decisions)
 Version 7 · 2026-12-18 · D11 decided (option B); D31 dataset frozen as dataset-v1; next free number D32
 Version 6 · 2026-12-18 · D30 (dev label file renamed; 95% intervals on every score); file list updated; next free number D31
 Version 5 · 2026-12-18 · D29 (rules vs Naive Bayes); next free number D30
@@ -385,3 +386,27 @@ Before the three corrections: extractor 0.952 / 0.930 / 0.941; baseline recall 0
 | Most added items | bench 162, rack 62, plates 23, smith machine 22, rope 19, bands 17, pull-up bar 17 |
 
 Files (2026-12-18): `src/dataset/filter_exercises.py` v1 · `src/dataset/equip/extract.py` v3 · `rules.py` v5 (docstring only since v4) · `enrich.py` v4 · `score_rules.py` v2 · `score_extraction.py` v2 · `sample_extraction_check.py` v2 · `compare_nb.py` v2 · `eval/test_mentions.csv`, `eval/dev_mentions.csv` (named `gold_mentions.csv` until D30) label files v4.
+
+---
+
+### D62 · Descriptive statistics of the instruction corpus (2026-12-26) ✅
+**In simple words.** Before saying "rules work here", show what the text looks like: how big, how repetitive, which
+phrases recur. The course lab tools (NLTK) measure it, and the numbers go into the Data section (2.2) with one figure.
+**Why now.** The user remembered the lab's corpus tools (LAB1 concordance, FreqDist, collocations; LAB4 regex
+tokenizer) and asked whether the project should have used them. The extraction itself is not a frequency task, so
+the pipeline stays as it is; but describing the corpus links the project to 1B (types and tokens, Zipf, Heaps) and
+explains why a gazetteer and rules suffice.
+**Decision.** `src/dataset/corpus_stats.py` (NLTK added as a dependency, with matplotlib for the figure), on the
+622 exercises of dataset-v1 (fingerprint checked): sentences by the M1 rule, tokens by `nltk.regexp_tokenize`,
+stop words from scikit-learn (no NLTK data download). Measures: size, type/token ratio, hapax, top words with and
+without stop words, Zipf slope on the top 100 / 500 / all ranks, Heaps fit, bigram collocations by PMI and by
+log-likelihood ratio (frequency ≥ 5, no stop words), equipment mentions per item.
+**Result.** 5,645 sentences, 81,708 tokens, 1,558 types (TTR 0.019; 391 hapax, 25% of the types); top 10 words =
+32% of the tokens, top 100 = 72%. Zipf slope −0.82 (top 100) · −1.18 (top 500) · −1.73 (all): the tail of a small,
+closed vocabulary falls faster than the law. Heaps V ≈ 17.3·N^0.40. Collocations (LLR): starting position 935,
+shoulder width 199, palms facing 120, flat bench 102; by PMI the top pairs are rare fixed phrases (frequency 5–18),
+the known PMI bias towards rare events. Equipment: barbell, dumbbell, bench = 53% of 2,846 mentions; landmine 5,
+foam roll 3, medicine ball 2. Output `results/corpus/corpus_stats.md`, `results/corpus/zipf_heaps.png`.
+**Rejected.** Plain Python counters (same numbers, but the link to the lab tools would only be verbal); the NLTK
+stop-word list (needs a data download on every machine).
+

@@ -1,5 +1,6 @@
 """Step 5.3 - generate the LLM answers on Kaggle (D56, D57, D58). Paste this file into ONE notebook cell.
 
+Version 2 · 2026-12-26 · SET_NAME at the top: with several prompts files attached it uses the one named, never the first found (D64)
 Version 1 · 2026-12-22 · first version
 
 What it does
@@ -22,7 +23,7 @@ Safe to re-run: answers already in the output file are kept and skipped, so a se
 stops halfway can simply be started again.
 Output: /kaggle/working/answers_<set>.jsonl  -> download it and put it in data/llm/ in the repo.
 """
-__version__ = "1"
+__version__ = "2"
 
 import glob
 import json
@@ -40,10 +41,10 @@ MAX_NEW_TOKENS = 300                                          # D57
 BATCH = 8                                                     # prompts per forward pass
 
 # ---- 1. find the prompts file in the attached Kaggle dataset ---------------------------------
-found = sorted(glob.glob("/kaggle/input/**/prompts_*.jsonl", recursive=True))
-assert found, "No prompts_*.jsonl found: add your dataset with Add Input (right-hand panel)."
+SET_NAME = "test"                                             # D64: "test" for M6 ("dev", "dev_s5" before)
+found = sorted(glob.glob(f"/kaggle/input/**/prompts_{SET_NAME}.jsonl", recursive=True))
+assert len(found) == 1, f"Expected one prompts_{SET_NAME}.jsonl in the attached dataset, found {found}."
 PROMPTS = found[0]
-SET_NAME = os.path.basename(PROMPTS)[len("prompts_"):-len(".jsonl")]
 OUT = f"/kaggle/working/answers_{SET_NAME}.jsonl"
 print("prompts:", PROMPTS, "->", OUT)
 

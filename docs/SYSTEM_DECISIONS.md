@@ -1,5 +1,7 @@
 # System decisions — gymkg
 
+Version 20 · 2026-12-26 · M6 decisions D63–D66 (real questions, the test run, hand checks, human judgement); a stray D60 line moved back; next free number D67
+Version 19 · 2026-12-26 · D62 is in DATASET_DECISIONS.md (corpus statistics); next free number D63
 Version 18 · 2026-12-26 · D60 result on dev (second round, consistency review); D60 'Rejected' line completed;
                          future work: unilateral vs bilateral; next free number D62
 Version 17 · 2026-12-23 · D61 (deltoid heads); next free number D62
@@ -23,7 +25,7 @@ Version 1 · 2026-12-20 · D47 (movement patterns, checked blind: 27 of 30); gra
 Decisions about the systems that answer the questions (milestone 4), from D47 on.
 Dataset decisions (D2–D31) are in `DATASET_DECISIONS.md`, graph decisions (D32–D39) in
 `GRAPH_DECISIONS.md`, question decisions (D40–D46) in `QUESTION_DECISIONS.md`; the Notion
-decision log is the full record. Next free number: **D62**.
+decision log is the full record. Next free number: **D67** (D62, corpus statistics, is in `DATASET_DECISIONS.md`).
 
 | # | Decision | Status |
 | --- | --- | --- |
@@ -42,6 +44,10 @@ decision log is the full record. Next free number: **D62**.
 | D59 | System 4 links: equipment-aware linker for LLM names; every counted violation and 30 random other links checked by hand | ✅ |
 | D60 | Faithfulness check of GraphRAG reasons: 90 reasons (30 answers × 3, gold input), faithful / not faithful (invents · contradicts · equipment); dev = trial run, test = official (M6) | ✅ |
 | D61 | Deltoid heads (front · side · rear · rotator · other) for the 106 shoulder exercises: rules (name → instructions → pattern) agree with the blind hand labels on 69/75; hand labels used; same head +2 in ranking ("other" no bonus), never a filter; graph-v4; finer muscles elsewhere = future work | ✅ |
+| D63 | Real questions from friends: labelled in scope / partly / out + expected reading; reader scored on them; 5 systems on the in-scope ones as an extra descriptive group; lexicon not changed after reading them | decided |
+| D64 | The test set is run once: pre-flight (dataset-v1, graph-v4, questions SHA 941ac19f, no results yet), s1–s3 locally, s4–s5 on Kaggle, nothing changed after | decided |
+| D65 | Hand checks on test: system-4 links (every violation link + 30 random, as D59); faithfulness on 30 random GraphRAG answers × 3 = 90 cards (as D60, comparison rule stated in advance) | decided |
+| D66 | Human judgement of quality: 20 test questions (5 per group) × 5 systems, each unique (question, suggestion) judged once, blind and shuffled: good substitute yes / no | decided |
 
 ---
 
@@ -397,7 +403,7 @@ muscles supported by the facts given)" — but not what is judged, on which inpu
    in M6, run once, like every other test result.
 Tools: `src/evaluation/make_faith_check.py` → `eval/faith_check_<set>.html`; answers in `eval/faith_check_<set>.json`.
 Rejected: judging whole answers only (hides which sentence is wrong); judging both inputs (twice the work, same
-facts in the prompt).
+facts in the prompt); letting the LLM judge itself (an examiner would not trust it).
 **Result on dev (2026-12-26).**
 - **First round discarded.** The cards were not judged one by one (after the first ones looked right, the rest were
   marked faithful without checking). Kept, unused, as `eval/archive/faith_check_dev_round1.json`.
@@ -488,4 +494,42 @@ same pattern). A property `unilateral` (true / false), found like the deltoid he
 the same kind first; a rough search of the names finds about 90 candidates (unverified). Ranking only, never a filter.
 **Rejected.** Documenting it only as a limitation (the error is easy to see and the examiner could pick it);
 filtering by head (a rear-delt exercise is still a correct muscle match); doing all muscles now (time).
-facts); letting the LLM judge itself (an examiner would not trust it).
+
+---
+
+## Milestone 6 · the final evaluation (D63–D66, decided 2026-12-26)
+
+### D63 · The friends' questions (real language) — decided
+**What arrived.** 19 questions from friends (one cut off), written in their own words. A first reading shows that
+only about a third ask exactly the project's task (replace an exercise because an item is missing or busy); others
+mix in "only X", a goal (upper chest, quads), a variant choice, equipment swaps ("dumbbell instead of kettlebell"),
+technique (band thickness) or pain. That spread is itself a result about the scope of the task.
+**Decision.** (1) The user labels each question: **in scope** / **partly** / **out of scope**, and for in-scope and
+partly questions the expected reading (exercise, missing or allowed items), in `eval/friends_questions.jsonl`.
+(2) The question reader is scored on them (`score_reader.py`), the first test of the fuzzy and embedding tiers on real
+language. (3) The 5 systems run end-to-end on the in-scope questions as a small extra group, reported descriptively.
+(4) The lexicon and the reader are **not changed** after reading these questions (D42 rule); the cut-off question is
+kept only if the friend sends it whole.
+
+### D64 · The one run on the test set — decided
+**Decision.** `src/evaluation/test_preflight.py` first checks dataset-v1, graph-v4, the SHA-256 of
+`questions_v1.jsonl` (941ac19f…, line endings normalised), 110 questions in groups 30/30/30/20, and that
+`results/test/` holds no output; it writes `results/test/RUN.md` with the date and commit. Then: s1–s3 with gold and
+end-to-end input; `build_prompts.py --set test` (440 prompts); Kaggle (`generate.py` v2 now names the prompts file:
+`SET_NAME = "test"`); `read_answers.py --set test`; the hand checks of D65; `score_systems.py --set test`. Nothing in
+the systems is changed after the results are seen (D49).
+
+### D65 · Hand checks on the test set — decided
+**Links (as D59).** Every system-4 link behind a counted violation plus 30 random other links (seed 59), judged on the
+link page; hand verdicts override the automatic links before scoring.
+**Faithfulness (as D60, the official check).** 30 random GraphRAG answers (gold input) × 3 reasons = 90 cards, on the
+online page; the comparison rule found on dev ("a comparison that implies a fact absent from the prompt counts as
+invents") is written in the instructions from the start.
+
+### D66 · Human judgement of quality — decided
+**Decision.** 20 test questions (5 per group, random) × 5 systems. Every distinct (question, suggested exercise) pair is
+judged **once**, even when several systems give it, **blind** (no system names) and in **shuffled** order: "is this a
+good substitute for the exercise, with the equipment the user has?" yes / no. Each system's quality = its share of good
+suggestions, with Wilson intervals. One judge (the author): a stated limit.
+**Rejected.** Judging whole answers (one verdict for 3 exercises hides which one is bad).
+
