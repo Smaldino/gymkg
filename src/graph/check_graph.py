@@ -1,5 +1,7 @@
 """Step 2.4 - check the graph: counts, no broken edges, and known answers (D37), twice.
 
+Version 4 · 2026-12-23 · graph-v4: shoulder exercises have a deltoid head (D61); new fingerprint
+                         322072add9423fa1; new check 1c: every shoulder exercise and only those has a head
 Version 3 · 2026-12-20 · graph-v3: no IS_A edges (D52); new fingerprint 8004d1a34f5e631b; the IS_A cases
                          now check the opposite ("no bench" keeps the Preacher Curl)
 Version 2 · 2026-12-20 · graph-v2: Exercise nodes have a movement pattern (D47); new fingerprint
@@ -17,18 +19,19 @@ Why
     and the rule all say the same thing.
 
 Checks
-    1. graph-v3: the fingerprint of the CSV files and the row count of each file
+    1. graph-v4: the fingerprint of the CSV files and the row count of each file
     1b. every exercise has a movement pattern from the D47 list
+    1c. the 106 shoulder exercises, and only they, have a deltoid head (D61)
     2. no broken edges: every edge points to nodes that exist
     3. the D37 cases below, in Python (A)
     4. the same cases in Neo4j (B), skipped with a note if Neo4j is not reachable
 
 Reads   data/graph/*.csv, .env (optional)
-Prints  one line per check, then "graph-v3: all checks passed" or the failures; exit code 1 on failure
+Prints  one line per check, then "graph-v4: all checks passed" or the failures; exit code 1 on failure
 
 Run from the project folder:  uv run python src/graph/check_graph.py
 """
-__version__ = "3"
+__version__ = "4"
 
 import csv
 import hashlib
@@ -40,8 +43,8 @@ from pathlib import Path
 GRAPH = Path("data/graph")
 ENV = Path(".env")
 
-FROZEN = {  # graph-v3, frozen 2026-12-20 (graph-v2 without IS_A edges, D52). Change only with a new decision.
-    "fingerprint": "8004d1a34f5e631b",
+FROZEN = {  # graph-v4, frozen 2026-12-23 (graph-v3 + deltoid heads, D61). Change only with a new decision.
+    "fingerprint": "322072add9423fa1",
     "rows": {"nodes_exercise.csv": 622, "nodes_muscle.csv": 17, "nodes_equipment.csv": 26,
              "nodes_group.csv": 14, "edges_primary.csv": 623, "edges_secondary.csv": 1059,
              "edges_uses.csv": 858, "edges_may_use.csv": 40, "edges_needs_one_of.csv": 32,
@@ -188,7 +191,7 @@ def main() -> None:
         if not ok:
             failures.append(text)
 
-    print("1. graph-v3")
+    print("1. graph-v4")
     fp = graph_fingerprint()
     check(fp == FROZEN["fingerprint"], f"fingerprint {fp}")
     for name, n in FROZEN["rows"].items():
@@ -202,6 +205,15 @@ def main() -> None:
     bad = [p for p in pats if p not in PATTERNS]
     check(not bad, f"every exercise has a pattern from the list ({len(set(pats))} patterns used, {len(bad)} invalid)")
     check(pats.count("other") == 36, f"exercises with pattern 'other': {pats.count('other')} (graph-v2: 36)")
+
+    print("1c. deltoid heads (D61)")
+    shoulders = {r["exercise_id"] for r in rows("edges_primary.csv") if r["muscle"] == "shoulders"}
+    heads = {r["id"]: r["delt_head"] for r in rows("nodes_exercise.csv")}
+    with_head = {i for i, h in heads.items() if h}
+    check(with_head == shoulders, f"{len(with_head)} exercises with a head = the {len(shoulders)} shoulder exercises")
+    from collections import Counter
+    c = Counter(h for h in heads.values() if h)
+    check(c == Counter(front=53, rear=18, side=15, other=14, rotator=6), f"head counts {dict(c)}")
 
     print("2. no broken edges")
     nodes = {"exercise": {r["id"] for r in rows("nodes_exercise.csv")},
@@ -246,7 +258,7 @@ def main() -> None:
 
     if failures:
         sys.exit(f"{len(failures)} check(s) failed.")
-    print("graph-v3: all checks passed")
+    print("graph-v4: all checks passed")
 
 
 if __name__ == "__main__":

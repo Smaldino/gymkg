@@ -1,0 +1,194 @@
+[
+ {
+  "id": "Kettlebell_Halo",
+  "name": "Kettlebell Halo",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "Battling_Ropes",
+  "name": "Battling Ropes",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "Kettlebell_Pirate_Ships",
+  "name": "Kettlebell Pirate Ships",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "One-Arm_Kettlebell_Snatch",
+  "name": "One-Arm Kettlebell Snatch",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "Smith_Machine_One-Arm_Upright_Row",
+  "name": "Smith Machine One-Arm Upright Row",
+  "head": "side",
+  "done": true
+ },
+ {
+  "id": "Iron_Cross",
+  "name": "Iron Cross",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "Cable_Seated_Lateral_Raise",
+  "name": "Cable Seated Lateral Raise",
+  "head": "rear",
+  "done": true
+ },
+ {
+  "id": "Clean_and_Press",
+  "name": "Clean and Press",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "Barbell_Incline_Shoulder_Raise",
+  "name": "Barbell Incline Shoulder Raise",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "Dumbbell_Incline_Shoulder_Raise",
+  "name": "Dumbbell Incline Shoulder Raise",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "One-Arm_Kettlebell_Split_Snatch",
+  "name": "One-Arm Kettlebell Split Snatch",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "Two-Arm_Kettlebell_Clean",
+  "name": "Two-Arm Kettlebell Clean",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "Lying_One-Arm_Lateral_Raise",
+  "name": "Lying One-Arm Lateral Raise",
+  "head": "side",
+  "done": true
+ },
+ {
+  "id": "Car_Drivers",
+  "name": "Car Drivers",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "Double_Kettlebell_Snatch",
+  "name": "Double Kettlebell Snatch",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "Sled_Overhead_Backward_Walk",
+  "name": "Sled Overhead Backward Walk",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "Dumbbell_Raise",
+  "name": "Dumbbell Raise",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "Upright_Barbell_Row",
+  "name": "Upright Barbell Row",
+  "head": "side",
+  "done": true
+ },
+ {
+  "id": "Sled_Reverse_Flye",
+  "name": "Sled Reverse Flye",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "Dumbbell_One-Arm_Upright_Row",
+  "name": "Dumbbell One-Arm Upright Row",
+  "head": "side",
+  "done": true
+ },
+ {
+  "id": "Kettlebell_Turkish_Get-Up_Lunge_style",
+  "name": "Kettlebell Turkish Get-Up (Lunge style)",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "Kettlebell_Turkish_Get-Up_Squat_style",
+  "name": "Kettlebell Turkish Get-Up (Squat style)",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "Kettlebell_Halo_With_Overhead_Extension",
+  "name": "Kettlebell Halo with Overhead Extension",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "Side_Laterals_to_Front_Raise",
+  "name": "Side Laterals to Front Raise",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "Double_Kettlebell_Jerk",
+  "name": "Double Kettlebell Jerk",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "Cuban_Press",
+  "name": "Cuban Press",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "Kettlebell_Thruster",
+  "name": "Kettlebell Thruster",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "One-Arm_Kettlebell_Clean_and_Jerk",
+  "name": "One-Arm Kettlebell Clean and Jerk",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "Anti-Gravity_Press",
+  "name": "Anti-Gravity Press",
+  "head": "front",
+  "done": true
+ },
+ {
+  "id": "Smith_Incline_Shoulder_Raise",
+  "name": "Smith Incline Shoulder Raise",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "Double_Kettlebell_Push_Press",
+  "name": "Double Kettlebell Push Press",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "One-Arm_Kettlebell_Jerk",
+  "name": "One-Arm Kettlebell Jerk",
+  "head": "",
+  "done": false
+ }
+]

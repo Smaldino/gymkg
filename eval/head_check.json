@@ -1,0 +1,638 @@
+[
+ {
+  "id": "Machine_Shoulder_Military_Press",
+  "name": "Machine Shoulder (Military) Press",
+  "head": "front",
+  "done": true
+ },
+ {
+  "id": "One-Arm_Kettlebell_Split_Jerk",
+  "name": "One-Arm Kettlebell Split Jerk",
+  "head": "front",
+  "done": true
+ },
+ {
+  "id": "Seated_Dumbbell_Press",
+  "name": "Seated Dumbbell Press",
+  "head": "front",
+  "done": true
+ },
+ {
+  "id": "Kettlebell_Halo",
+  "name": "Kettlebell Halo",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "Face_Pull",
+  "name": "Face Pull",
+  "head": "rear",
+  "done": true
+ },
+ {
+  "id": "Battling_Ropes",
+  "name": "Battling Ropes",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "Single_Dumbbell_Raise",
+  "name": "Single Dumbbell Raise",
+  "head": "front",
+  "done": true
+ },
+ {
+  "id": "Two-Arm_Kettlebell_Jerk",
+  "name": "Two-Arm Kettlebell Jerk",
+  "head": "front",
+  "done": true
+ },
+ {
+  "id": "Kettlebell_Pirate_Ships",
+  "name": "Kettlebell Pirate Ships",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "Standing_Alternating_Dumbbell_Press",
+  "name": "Standing Alternating Dumbbell Press",
+  "head": "front",
+  "done": true
+ },
+ {
+  "id": "Low_Pulley_Row_To_Neck",
+  "name": "Low Pulley Row To Neck",
+  "head": "rear",
+  "done": true
+ },
+ {
+  "id": "External_Rotation_with_Cable",
+  "name": "External Rotation with Cable",
+  "head": "rotator",
+  "done": true
+ },
+ {
+  "id": "Dumbbell_Lying_One-Arm_Rear_Lateral_Raise",
+  "name": "Dumbbell Lying One-Arm Rear Lateral Raise",
+  "head": "rear",
+  "done": true
+ },
+ {
+  "id": "Alternating_Deltoid_Raise",
+  "name": "Alternating Deltoid Raise",
+  "head": "front",
+  "done": true
+ },
+ {
+  "id": "Standing_Military_Press",
+  "name": "Standing Military Press",
+  "head": "front",
+  "done": true
+ },
+ {
+  "id": "Cable_Internal_Rotation",
+  "name": "Cable Internal Rotation",
+  "head": "rotator",
+  "done": true
+ },
+ {
+  "id": "Seated_Side_Lateral_Raise",
+  "name": "Seated Side Lateral Raise",
+  "head": "side",
+  "done": true
+ },
+ {
+  "id": "One-Arm_Kettlebell_Snatch",
+  "name": "One-Arm Kettlebell Snatch",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "Kettlebell_Seated_Press",
+  "name": "Kettlebell Seated Press",
+  "head": "front",
+  "done": true
+ },
+ {
+  "id": "Kettlebell_Seesaw_Press",
+  "name": "Kettlebell Seesaw Press",
+  "head": "front",
+  "done": true
+ },
+ {
+  "id": "One-Arm_Kettlebell_Push_Press",
+  "name": "One-Arm Kettlebell Push Press",
+  "head": "front",
+  "done": true
+ },
+ {
+  "id": "Reverse_Flyes_With_External_Rotation",
+  "name": "Reverse Flyes With External Rotation",
+  "head": "rear",
+  "done": true
+ },
+ {
+  "id": "Reverse_Flyes",
+  "name": "Reverse Flyes",
+  "head": "rear",
+  "done": true
+ },
+ {
+  "id": "Dumbbell_One-Arm_Shoulder_Press",
+  "name": "Dumbbell One-Arm Shoulder Press",
+  "head": "front",
+  "done": true
+ },
+ {
+  "id": "Front_Dumbbell_Raise",
+  "name": "Front Dumbbell Raise",
+  "head": "front",
+  "done": true
+ },
+ {
+  "id": "Barbell_Shoulder_Press",
+  "name": "Barbell Shoulder Press",
+  "head": "front",
+  "done": true
+ },
+ {
+  "id": "Smith_Machine_One-Arm_Upright_Row",
+  "name": "Smith Machine One-Arm Upright Row",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "Standing_Front_Barbell_Raise_Over_Head",
+  "name": "Standing Front Barbell Raise Over Head",
+  "head": "front",
+  "done": true
+ },
+ {
+  "id": "Cable_Rear_Delt_Fly",
+  "name": "Cable Rear Delt Fly",
+  "head": "rear",
+  "done": true
+ },
+ {
+  "id": "Dumbbell_Shoulder_Press",
+  "name": "Dumbbell Shoulder Press",
+  "head": "front",
+  "done": true
+ },
+ {
+  "id": "Reverse_Machine_Flyes",
+  "name": "Reverse Machine Flyes",
+  "head": "rear",
+  "done": true
+ },
+ {
+  "id": "Standing_Bradford_Press",
+  "name": "Standing Bradford Press",
+  "head": "front",
+  "done": true
+ },
+ {
+  "id": "Bent_Over_Low-Pulley_Side_Lateral",
+  "name": "Bent Over Low-Pulley Side Lateral",
+  "head": "rear",
+  "done": true
+ },
+ {
+  "id": "Iron_Cross",
+  "name": "Iron Cross",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "Seated_Bent-Over_Rear_Delt_Raise",
+  "name": "Seated Bent-Over Rear Delt Raise",
+  "head": "rear",
+  "done": true
+ },
+ {
+  "id": "Cable_Seated_Lateral_Raise",
+  "name": "Cable Seated Lateral Raise",
+  "head": "rear",
+  "done": true
+ },
+ {
+  "id": "Dumbbell_Scaption",
+  "name": "Dumbbell Scaption",
+  "head": "side",
+  "done": true
+ },
+ {
+  "id": "Alternating_Kettlebell_Press",
+  "name": "Alternating Kettlebell Press",
+  "head": "front",
+  "done": true
+ },
+ {
+  "id": "Clean_and_Press",
+  "name": "Clean and Press",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "Standing_Palm-In_One-Arm_Dumbbell_Press",
+  "name": "Standing Palm-In One-Arm Dumbbell Press",
+  "head": "front",
+  "done": true
+ },
+ {
+  "id": "One-Arm_Side_Laterals",
+  "name": "One-Arm Side Laterals",
+  "head": "side",
+  "done": true
+ },
+ {
+  "id": "Front_Incline_Dumbbell_Raise",
+  "name": "Front Incline Dumbbell Raise",
+  "head": "front",
+  "done": true
+ },
+ {
+  "id": "Barbell_Incline_Shoulder_Raise",
+  "name": "Barbell Incline Shoulder Raise",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "Bradford_Rocky_Presses",
+  "name": "Bradford/Rocky Presses",
+  "head": "front",
+  "done": true
+ },
+ {
+  "id": "Dumbbell_Incline_Shoulder_Raise",
+  "name": "Dumbbell Incline Shoulder Raise",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "Arnold_Dumbbell_Press",
+  "name": "Arnold Dumbbell Press",
+  "head": "front",
+  "done": true
+ },
+ {
+  "id": "Standing_Dumbbell_Press",
+  "name": "Standing Dumbbell Press",
+  "head": "front",
+  "done": true
+ },
+ {
+  "id": "One-Arm_Kettlebell_Split_Snatch",
+  "name": "One-Arm Kettlebell Split Snatch",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "One-Arm_Kettlebell_Para_Press",
+  "name": "One-Arm Kettlebell Para Press",
+  "head": "front",
+  "done": true
+ },
+ {
+  "id": "Band_Pull_Apart",
+  "name": "Band Pull Apart",
+  "head": "rear",
+  "done": true
+ },
+ {
+  "id": "Single-Arm_Linear_Jammer",
+  "name": "Single-Arm Linear Jammer",
+  "head": "front",
+  "done": true
+ },
+ {
+  "id": "Two-Arm_Kettlebell_Clean",
+  "name": "Two-Arm Kettlebell Clean",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "Lying_One-Arm_Lateral_Raise",
+  "name": "Lying One-Arm Lateral Raise",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "Car_Drivers",
+  "name": "Car Drivers",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "Landmine_Linear_Jammer",
+  "name": "Landmine Linear Jammer",
+  "head": "front",
+  "done": true
+ },
+ {
+  "id": "Back_Flyes_-_With_Bands",
+  "name": "Back Flyes - With Bands",
+  "head": "rear",
+  "done": true
+ },
+ {
+  "id": "Double_Kettlebell_Snatch",
+  "name": "Double Kettlebell Snatch",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "One-Arm_Incline_Lateral_Raise",
+  "name": "One-Arm Incline Lateral Raise",
+  "head": "side",
+  "done": true
+ },
+ {
+  "id": "Sled_Overhead_Backward_Walk",
+  "name": "Sled Overhead Backward Walk",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "Dumbbell_Raise",
+  "name": "Dumbbell Raise",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "Upright_Barbell_Row",
+  "name": "Upright Barbell Row",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "External_Rotation_with_Band",
+  "name": "External Rotation with Band",
+  "head": "rotator",
+  "done": true
+ },
+ {
+  "id": "Sled_Reverse_Flye",
+  "name": "Sled Reverse Flye",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "Two-Arm_Kettlebell_Military_Press",
+  "name": "Two-Arm Kettlebell Military Press",
+  "head": "front",
+  "done": true
+ },
+ {
+  "id": "Seated_Cable_Shoulder_Press",
+  "name": "Seated Cable Shoulder Press",
+  "head": "front",
+  "done": true
+ },
+ {
+  "id": "Dumbbell_One-Arm_Upright_Row",
+  "name": "Dumbbell One-Arm Upright Row",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "Kettlebell_Turkish_Get-Up_Lunge_style",
+  "name": "Kettlebell Turkish Get-Up (Lunge style)",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "Kettlebell_Turkish_Get-Up_Squat_style",
+  "name": "Kettlebell Turkish Get-Up (Squat style)",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "External_Rotation",
+  "name": "External Rotation",
+  "head": "rotator",
+  "done": true
+ },
+ {
+  "id": "Side_Lateral_Raise",
+  "name": "Side Lateral Raise",
+  "head": "side",
+  "done": true
+ },
+ {
+  "id": "Kettlebell_Halo_With_Overhead_Extension",
+  "name": "Kettlebell Halo with Overhead Extension",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "Front_Plate_Raise",
+  "name": "Front Plate Raise",
+  "head": "front",
+  "done": true
+ },
+ {
+  "id": "Leverage_Shoulder_Press",
+  "name": "Leverage Shoulder Press",
+  "head": "front",
+  "done": true
+ },
+ {
+  "id": "Side_Laterals_to_Front_Raise",
+  "name": "Side Laterals to Front Raise",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "Seated_Barbell_Military_Press",
+  "name": "Seated Barbell Military Press",
+  "head": "front",
+  "done": true
+ },
+ {
+  "id": "Standing_Palms-In_Dumbbell_Press",
+  "name": "Standing Palms-In Dumbbell Press",
+  "head": "front",
+  "done": true
+ },
+ {
+  "id": "Standing_Barbell_Press_Behind_Neck",
+  "name": "Standing Barbell Press Behind Neck",
+  "head": "front",
+  "done": true
+ },
+ {
+  "id": "Cable_Rope_Rear-Delt_Rows",
+  "name": "Cable Rope Rear-Delt Rows",
+  "head": "rear",
+  "done": true
+ },
+ {
+  "id": "Cable_Shoulder_Press",
+  "name": "Cable Shoulder Press",
+  "head": "front",
+  "done": true
+ },
+ {
+  "id": "Lateral_Raise_-_With_Bands",
+  "name": "Lateral Raise - With Bands",
+  "head": "side",
+  "done": true
+ },
+ {
+  "id": "Standing_Low-Pulley_Deltoid_Raise",
+  "name": "Standing Low-Pulley Deltoid Raise",
+  "head": "side",
+  "done": true
+ },
+ {
+  "id": "Internal_Rotation_with_Band",
+  "name": "Internal Rotation with Band",
+  "head": "rotator",
+  "done": true
+ },
+ {
+  "id": "Double_Kettlebell_Jerk",
+  "name": "Double Kettlebell Jerk",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "Shoulder_Press_-_With_Bands",
+  "name": "Shoulder Press - With Bands",
+  "head": "front",
+  "done": true
+ },
+ {
+  "id": "Bent_Over_Dumbbell_Rear_Delt_Raise_With_Head_On_Bench",
+  "name": "Bent Over Dumbbell Rear Delt Raise With Head On Bench",
+  "head": "rear",
+  "done": true
+ },
+ {
+  "id": "One-Arm_Kettlebell_Military_Press_To_The_Side",
+  "name": "One-Arm Kettlebell Military Press To The Side",
+  "head": "front",
+  "done": true
+ },
+ {
+  "id": "Alternating_Cable_Shoulder_Press",
+  "name": "Alternating Cable Shoulder Press",
+  "head": "front",
+  "done": true
+ },
+ {
+  "id": "See-Saw_Press_Alternating_Side_Press",
+  "name": "See-Saw Press (Alternating Side Press)",
+  "head": "front",
+  "done": true
+ },
+ {
+  "id": "Smith_Machine_Overhead_Shoulder_Press",
+  "name": "Smith Machine Overhead Shoulder Press",
+  "head": "front",
+  "done": true
+ },
+ {
+  "id": "Cuban_Press",
+  "name": "Cuban Press",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "Handstand_Push-Ups",
+  "name": "Handstand Push-Ups",
+  "head": "front",
+  "done": true
+ },
+ {
+  "id": "Lying_Rear_Delt_Raise",
+  "name": "Lying Rear Delt Raise",
+  "head": "rear",
+  "done": true
+ },
+ {
+  "id": "Kettlebell_Thruster",
+  "name": "Kettlebell Thruster",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "Barbell_Rear_Delt_Row",
+  "name": "Barbell Rear Delt Row",
+  "head": "rear",
+  "done": true
+ },
+ {
+  "id": "Standing_Dumbbell_Straight-Arm_Front_Delt_Raise_Above_Head",
+  "name": "Standing Dumbbell Straight-Arm Front Delt Raise Above Head",
+  "head": "front",
+  "done": true
+ },
+ {
+  "id": "Kettlebell_Arnold_Press",
+  "name": "Kettlebell Arnold Press",
+  "head": "front",
+  "done": true
+ },
+ {
+  "id": "One-Arm_Kettlebell_Clean_and_Jerk",
+  "name": "One-Arm Kettlebell Clean and Jerk",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "Anti-Gravity_Press",
+  "name": "Anti-Gravity Press",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "Smith_Incline_Shoulder_Raise",
+  "name": "Smith Incline Shoulder Raise",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "Straight_Raises_on_Incline_Bench",
+  "name": "Straight Raises on Incline Bench",
+  "head": "front",
+  "done": true
+ },
+ {
+  "id": "Front_Cable_Raise",
+  "name": "Front Cable Raise",
+  "head": "front",
+  "done": true
+ },
+ {
+  "id": "Front_Two-Dumbbell_Raise",
+  "name": "Front Two-Dumbbell Raise",
+  "head": "front",
+  "done": true
+ },
+ {
+  "id": "Dumbbell_Lying_Rear_Lateral_Raise",
+  "name": "Dumbbell Lying Rear Lateral Raise",
+  "head": "rear",
+  "done": true
+ },
+ {
+  "id": "Power_Partials",
+  "name": "Power Partials",
+  "head": "side",
+  "done": true
+ },
+ {
+  "id": "Double_Kettlebell_Push_Press",
+  "name": "Double Kettlebell Push Press",
+  "head": "",
+  "done": false
+ },
+ {
+  "id": "One-Arm_Kettlebell_Jerk",
+  "name": "One-Arm Kettlebell Jerk",
+  "head": "",
+  "done": false
+ }
+]
