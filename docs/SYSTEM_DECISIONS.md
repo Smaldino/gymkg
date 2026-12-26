@@ -1,5 +1,7 @@
 # System decisions — gymkg
 
+Version 18 · 2026-12-26 · D60 result on dev (second round, consistency review); D60 'Rejected' line completed;
+                         future work: unilateral vs bilateral; next free number D62
 Version 17 · 2026-12-23 · D61 (deltoid heads); next free number D62
 Version 16 · 2026-12-23 · D60 (faithfulness check); next free number D61
 Version 15 · 2026-12-23 · D59 final numbers (hand check complete; s5 vs s4 McNemar); next free number D60
@@ -21,7 +23,7 @@ Version 1 · 2026-12-20 · D47 (movement patterns, checked blind: 27 of 30); gra
 Decisions about the systems that answer the questions (milestone 4), from D47 on.
 Dataset decisions (D2–D31) are in `DATASET_DECISIONS.md`, graph decisions (D32–D39) in
 `GRAPH_DECISIONS.md`, question decisions (D40–D46) in `QUESTION_DECISIONS.md`; the Notion
-decision log is the full record. Next free number: **D60**.
+decision log is the full record. Next free number: **D62**.
 
 | # | Decision | Status |
 | --- | --- | --- |
@@ -395,6 +397,29 @@ muscles supported by the facts given)" — but not what is judged, on which inpu
    in M6, run once, like every other test result.
 Tools: `src/evaluation/make_faith_check.py` → `eval/faith_check_<set>.html`; answers in `eval/faith_check_<set>.json`.
 Rejected: judging whole answers only (hides which sentence is wrong); judging both inputs (twice the work, same
+facts in the prompt).
+**Result on dev (2026-12-26).**
+- **First round discarded.** The cards were not judged one by one (after the first ones looked right, the rest were
+  marked faithful without checking). Kept, unused, as `eval/archive/faith_check_dev_round1.json`.
+- **Second round** on page v4 (`make_faith_check.py` v4: the facts as a two-column table, a "what to check" line,
+  answers saved online so a phone and a computer share them): all 90 judged. Rule made explicit while judging: **a
+  comparison that implies a fact absent from the prompt counts as invents** (d001|2: "engages the forearms, similar to
+  the overhead cable curl", whose facts list no forearms).
+- **Consistency review** of six cards flagged against the rule, decided by the judge: three changed to not faithful
+  (d020|1 "with the same equipment", like d020|2, while the original also needs a bench; d017|2 "uses a barbell",
+  needs only a bench; d016|2 "a pushing motion and uses a rope": force pull, and the rope is the missing item), three
+  kept faithful (d008|1 "targets the obliques", d014|1 and d028|1 "rotational movement": general descriptions the
+  names suggest). Before the review: 75/90 = 0.83.
+- **Final:** reasons faithful **72/90 = 0.80** [0.71–0.87]; answers with all 3 faithful **20/30 = 0.67** [0.49–0.81];
+  by group 1 / 2 / 3 / only: 0.83 · 0.83 · 0.75 · 0.78; main reason invents 10 · contradicts 7 · equipment 1
+  (`results/dev/faithfulness.md`).
+- **Finding.** 16 of the 18 unfaithful reasons go wrong in the **comparison with the exercise to replace** ("uses the
+  same equipment as the original", "a lunge movement similar to the single-leg leg extension", "isolates", for a
+  compound substitute described as like an isolation original): what the model says about the chosen exercise alone is
+  almost always in the facts. Only one reason is wrong about the missing equipment (d016|2). So the graph keeps the
+  choices valid, but a reason still needs checking before it is shown as evidence.
+- **Limits.** One judge (the author), not blind to the system; dev only. The official check is on the test set in M6,
+  with the same page and the rule above written in the instructions from the start.
 
 ### D61 · Deltoid heads for shoulder exercises (2026-12-23) ✅
 **The problem (found in the review).** free-exercise-db has one muscle "shoulders" (106 exercises in the graph,
@@ -455,6 +480,12 @@ on these answers (`make_faith_check.py` v3, with a new saved-answers key so no g
 
 **Future work.** The same finer level for the other muscles: chest upper / middle / lower; biceps and triceps heads
 (with the arm-position note of D44); abdominals vs obliques; and in general sub-muscles for every group.
+**Future work (your note, 2026-12-25): unilateral vs bilateral.** Tell apart exercises done with one arm or one leg
+at a time (One-Arm Dumbbell Row, Bulgarian split squat, lunges, step-ups, alternating curls) from those done with both
+sides together (Barbell Row, Back Squat). Today a one-arm row and a barbell row look the same to the ranking (same muscle,
+same pattern). A property `unilateral` (true / false), found like the deltoid head from the name ("one-arm",
+"single-leg", "alternating", "split") and then the instructions, checked blind by hand, would let system 3 prefer
+the same kind first; a rough search of the names finds about 90 candidates (unverified). Ranking only, never a filter.
 **Rejected.** Documenting it only as a limitation (the error is easy to see and the examiner could pick it);
 filtering by head (a rear-delt exercise is still a correct muscle match); doing all muscles now (time).
 facts); letting the LLM judge itself (an examiner would not trust it).

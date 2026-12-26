@@ -1,5 +1,8 @@
 """Step 5.5 - build the page for the faithfulness check of GraphRAG reasons (D41, D46, D60).
 
+Version 4 · 2026-12-26 · second round: facts shown as a two-column table (to replace | chosen; rows muscles, movement,
+                         type, force, needs), readable on a phone, a "what to check" line, fresh saved-answers key
+                         (the first round was not judged card by card and is discarded, D60)
 Version 3 · 2026-12-23 · built on the graph-v4 answers (D61); fresh saved-answers key
 Version 2 · 2026-12-23 · one card at a time; keys 1 faithful, 2 not faithful, 3-5 reason, arrows to move
 Version 1 · 2026-12-23 · first version (D60)
@@ -24,12 +27,25 @@ Reads   results/<set>/s5_gold.jsonl, data/llm/prompts_<set>.jsonl, data/question
 Writes  eval/faith_check_<set>.html   (answers are downloaded as eval/faith_check_<set>.json,
         scored by src/evaluation/score_faith.py)
 """
-__version__ = "3"
+__version__ = "4"
 
 import argparse
 import html
 import json
 from pathlib import Path
+
+
+FIELDS = ["muscles", "movement", "type", "force", "needs"]
+
+
+def split_facts(line: str) -> dict:
+    """'Name · muscles · pattern · mechanic · force · needs: x' -> {name, muscles, movement, type, force, needs}."""
+    parts = [x.strip() for x in line.split(" · ")]
+    if len(parts) < 6:
+        return {"name": line, **{k: "" for k in FIELDS}}
+    name, muscles, pattern, mechanic, force = parts[:5]
+    needs = " · ".join(parts[5:]).removeprefix("needs: ")
+    return {"name": name, "muscles": muscles, "movement": pattern, "type": mechanic, "force": force, "needs": needs}
 
 
 def main() -> None:
@@ -70,7 +86,9 @@ def main() -> None:
                               "replace": header[0].removeprefix("Exercise to replace: "),
                               "equipment": header[1] if len(header) > 1 else "",
                               "code": code_of.get(s["id"], "?"), "id": s["id"],
-                              "facts": facts.get(s["id"], "(not on the list)"), "reason": s["reason"]})
+                              "facts": facts.get(s["id"], "(not on the list)"), "reason": s["reason"],
+                              "t_replace": split_facts(header[0].removeprefix("Exercise to replace: ")),
+                              "t_chosen": split_facts(facts.get(s["id"], "(not on the list)"))})
 
     out = Path("eval") / f"faith_check_{a.set}.html"
     out.parent.mkdir(exist_ok=True)
@@ -104,6 +122,9 @@ PAGE = r"""<!DOCTYPE html>
  .nav{display:flex;gap:8px;margin:12px 0}
  button{flex:1;padding:12px;border:0;border-radius:8px;font-size:1rem;background:#2f6feb;color:#fff;cursor:pointer}
  button.sec{background:#5b6475} button.lt{background:#e4e7ec;color:#1d2433}
+ table.f{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:8px;background:#fff}
+ table.f th,table.f td{border:1px solid #d7dbe3;padding:5px 7px;text-align:left;vertical-align:top}
+ table.f th{background:#eef0f4;font-weight:600} .chk{font-size:.88rem;color:#3a4357;margin-top:6px}
 </style></head><body>
 <header><b>Faithfulness check · __SET__</b> · <span id="count"></span><div class="bar"><i id="prog"></i></div></header>
 <main>
@@ -115,7 +136,7 @@ PAGE = r"""<!DOCTYPE html>
 <div class="nav"><button onclick="download()">Download answers</button><button class="sec" onclick="copy()">Copy</button></div>
 </main>
 <script>
-const CARDS=__DATA__, KEY="gymkg_faith_check___SET___graph-v4";  // new key: answers to the graph-v3 reasons are not reused
+const CARDS=__DATA__, KEY="gymkg_faith_check___SET___graph-v4_round2";  // new key: the first-round answers are not reloaded
 let st={}, cur=0; try{st=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
 try{cur=Math.min(CARDS.length-1, +localStorage.getItem(KEY+"_pos")||0)}catch(e){}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -127,8 +148,10 @@ function render(){
  document.getElementById("card").innerHTML=`<div class="card ${s.verdict==="no"?"no":s.verdict==="yes"?"yes":""}">
   <span class="tag">${cur+1} / ${CARDS.length}</span><span class="tag">${esc(c.question_id)} · reason ${c.key.split("|")[1]} of 3</span><span class="tag">group ${esc(c.group)}</span>
   <div class="q">Question: “${esc(c.question)}”</div>
-  <div class="box"><div class="lab">exercise to replace</div><b>${esc(c.replace)}</b><br>${esc(c.equipment)}</div>
-  <div class="box"><div class="lab">chosen · ${esc(c.code)}</div><b>${esc(c.facts)}</b></div>
+  <div class="box"><div class="lab">facts the LLM was given</div>${esc(c.equipment)}
+   <table class="f"><tr><th></th><th>to replace</th><th>chosen ${esc(c.code)}</th></tr>
+   ${[["exercise","name"],["muscles","muscles"],["movement","movement"],["type","type"],["force","force"],["needs","needs"]].map(([l,k])=>`<tr><th>${l}</th><td>${k==="name"?"<b>":""}${esc(c.t_replace[k])}${k==="name"?"</b>":""}</td><td>${k==="name"?"<b>":""}${esc(c.t_chosen[k])}${k==="name"?"</b>":""}</td></tr>`).join("")}</table>
+   <div class="chk">Check each claim of the sentence against the table: <b>equipment</b> (and the missing line) · <b>muscles / delt head</b> · <b>movement</b> (pattern) · <b>type</b> (isolates = isolation) · <b>force</b> (push / pull)</div></div>
   <div class="reason">“${esc(c.reason)}”</div>
   <div class="opt ${s.verdict==="yes"?"sel":""}" onclick="mark('yes')"><kbd>1</kbd> Faithful: every fact it states is in the boxes</div>
   <div class="opt ${s.verdict==="no"?"sel":""}" onclick="mark('no')"><kbd>2</kbd> Not faithful</div>
