@@ -1,5 +1,6 @@
 """Step 2.2 - turn dataset-v1 into the knowledge graph, written as CSV files.
 
+Version 4 · 2026-12-23 · shoulder exercises get the deltoid head (D61, data/lexicon/delt_heads.csv): graph-v4
 Version 3 · 2026-12-20 · no IS_A edges (D52): "bench" no longer covers "preacher bench", "machine" no
                          longer covers "smith machine"; the IS_A mechanism stays, empty: graph-v3
 Version 2 · 2026-12-20 · Exercise nodes get the movement pattern (D47, patterns.py): graph-v2
@@ -12,7 +13,8 @@ Why CSV files and not Neo4j directly
 
 The graph (D32-D36)
     Nodes      Exercise (622)   id, name, level, force, mechanic, category, bodyweight,
-                                equipment_unknown, instructions, pattern (D47)
+                                equipment_unknown, instructions, pattern (D47),
+                                delt_head (D61: front/side/rear/rotator/other; empty if not shoulders)
                Muscle (17)      name
                Equipment (26)   name: the 24 gazetteer items found in the data + "handle" and
                                 "block", which only occur inside one-of groups (D35)
@@ -37,7 +39,7 @@ Prints  the row count of every file and the graph fingerprint (graph-v3: frozen 
 
 Run from the project folder:  uv run python src/graph/build_graph.py
 """
-__version__ = "3"
+__version__ = "4"
 
 import csv
 import hashlib
@@ -52,6 +54,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from patterns import pattern  # noqa: E402  the movement pattern of an exercise (D47)
 
 ENRICHED = Path("data/processed/exercises_enriched.json")
+HEADS = Path("data/lexicon/delt_heads.csv")              # D61: the 106 hand-checked labels
 OUT = Path("data/graph")
 
 NOT_ITEMS = {"body only", "other"}                       # D34: not equipment nodes
@@ -91,6 +94,11 @@ def main() -> None:
         sys.exit("exercises_enriched.json is not dataset-v1: run src/dataset/freeze_check.py (D31).")
     OUT.mkdir(parents=True, exist_ok=True)
 
+    with HEADS.open(encoding="utf-8", newline="") as f:
+        heads = {r["id"]: r["delt_head"] for r in csv.DictReader(f)}
+    shoulder_ids = {ex["id"] for ex in data if "shoulders" in ex["primaryMuscles"]}
+    if set(heads) != shoulder_ids:
+        sys.exit(f"{HEADS} must label exactly the {len(shoulder_ids)} shoulder exercises (D61).")
     exercises, primary, secondary, uses, may_use, needs, = [], [], [], [], [], []
     muscles, equipment, groups = set(), set(), {}
     for ex in data:
@@ -98,7 +106,8 @@ def main() -> None:
         exercises.append([eid, ex["name"], ex["level"], ex["force"] or "", ex["mechanic"] or "",
                           ex["category"], ex["equipment"] == "body only", is_unknown(ex),
                           " ".join(ex["instructions"]),
-                          pattern(ex["name"], ex["instructions"], ex["primaryMuscles"])[0]])
+                          pattern(ex["name"], ex["instructions"], ex["primaryMuscles"])[0],
+                          heads.get(eid, "")])
         for m in ex["primaryMuscles"]:
             primary.append([eid, m])
             muscles.add(m)
@@ -126,7 +135,8 @@ def main() -> None:
     counts = {
         "nodes_exercise.csv": write("nodes_exercise.csv",
                                     ["id", "name", "level", "force", "mechanic", "category",
-                                     "bodyweight", "equipment_unknown", "instructions", "pattern"],
+                                     "bodyweight", "equipment_unknown", "instructions", "pattern",
+                                     "delt_head"],
                                     exercises),
         "nodes_muscle.csv": write("nodes_muscle.csv", ["name"], [[m] for m in sorted(muscles)]),
         "nodes_equipment.csv": write("nodes_equipment.csv", ["name"], [[e] for e in sorted(equipment)]),

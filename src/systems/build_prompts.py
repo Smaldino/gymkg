@@ -1,5 +1,7 @@
 """Step 5.2 - build every LLM prompt on the PC, for systems 4 and 5 (D57, D58).
 
+Version 2 · 2026-12-23 · GraphRAG facts show the deltoid head, e.g. "shoulders [side delt]"; also writes
+                         prompts_<set>_s5.jsonl, the system-5 prompts only, for the graph-v4 re-run (D61)
 Version 1 · 2026-12-22 · first version
 
 Why the prompts are built here and not on Kaggle (D56)
@@ -25,7 +27,7 @@ Run from the project folder:
     uv run python src/systems/build_prompts.py --set test    # M6 only
 Writes  data/llm/prompts_<set>.jsonl   (upload it to Kaggle, then run kaggle/generate.py)
 """
-__version__ = "1"
+__version__ = "2"
 
 import argparse
 import json
@@ -63,12 +65,17 @@ def constraint_text(r: dict) -> str:
     return "Available equipment: only " + (", ".join(r["allowed"]) or "no equipment at all") + "."
 
 
+HEAD_TEXT = {"front": "front delt", "side": "side delt", "rear": "rear delt", "rotator": "rotator cuff"}
+
+
 def facts(eid: str) -> str:
     """One line of graph facts for an exercise (D58): name, muscles, pattern, mechanic, force, needs."""
     g = graph()
     x = g.ex[eid]
     primary = ", ".join(sorted(g.primary[eid])) or "unknown"
     secondary = ", ".join(sorted(s3_graph.SECONDARY[eid]))
+    if x.get("delt_head") in HEAD_TEXT:                    # D61: "shoulders [side delt]"
+        primary = primary.replace("shoulders", f"shoulders [{HEAD_TEXT[x['delt_head']]}]")
     muscles = primary + (f" (also {secondary})" if secondary else "")
     needs = sorted(g.uses[eid]) + [" or ".join(sorted(opts)) for opts in g.groups[eid]]
     need_text = ", ".join(needs) if needs else ("nothing" if x.get("bodyweight") in ("True", "true", "1")
@@ -118,6 +125,13 @@ def main() -> None:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
     skipped = sum(r["messages"] is None for r in rows)
     print(f"{len(rows)} prompts -> {path} ({skipped} skipped: no exercise to retrieve for)")
+    # D61: graph-v4 changes only the GraphRAG prompts, so system 5 alone is re-run on Kaggle
+    part = OUT / f"prompts_{a.set}_s5.jsonl"
+    with part.open("w", encoding="utf-8") as f:
+        for row in rows:
+            if row["system"] == "s5":
+                f.write(json.dumps(row, ensure_ascii=False) + "\n")
+    print(f"{sum(r['system'] == 's5' for r in rows)} system-5 prompts -> {part} (upload this one to Kaggle)")
 
 
 if __name__ == "__main__":

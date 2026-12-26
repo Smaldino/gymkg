@@ -1,11 +1,12 @@
 """Step 4.5 - system 3 inside Neo4j: the D53 filter and score written in Cypher (D54).
 
+Version 2 · 2026-12-23 · same deltoid head +2 (D61, graph-v4)
 Version 1 · 2026-12-20 · first version
 
 What it does
     The same two stages as s3_graph.py, but the graph part runs in the graph database:
       Cypher  stage 1, the filter: same primary muscle + the D37 rule (as Q5 / check_graph.py)
-              stage 2, the score: pattern 3, mechanic 1, force 1, secondary Jaccard 1, level 0.5
+              stage 2, the score: pattern 3, deltoid head 2 (D61), mechanic 1, force 1, secondary Jaccard 1, level 0.5
       Python  only the tie-break: the D51 cosine (the vectors are not in Neo4j; a vector index
               is an option for GraphRAG in M5)
     check_systems.py runs it on the dev set and compares it with s3_graph.py (D54: 30/30 equal).
@@ -14,10 +15,10 @@ Note on the query: the missing items are collected FIRST, with no other variable
 an empty constraint still gives one row (collect over no rows = []); collecting after MATCH (t)
 would give no row at all when nothing is missing.
 
-Needs  Neo4j running with graph-v3 loaded (load_neo4j.py) and .env (NEO4J_URI, NEO4J_PASSWORD,
+Needs  Neo4j running with graph-v4 loaded (load_neo4j.py) and .env (NEO4J_URI, NEO4J_PASSWORD,
        optional NEO4J_USER, NEO4J_DATABASE)
 """
-__version__ = "1"
+__version__ = "2"
 
 from pathlib import Path
 
@@ -46,6 +47,7 @@ WITH x, t, size([s IN xsec WHERE s IN tsec]) AS common,
      size(xsec) + size([s IN tsec WHERE NOT s IN xsec]) AS union_
 RETURN x.id AS id,
        (CASE WHEN x.pattern = t.pattern THEN $w.pattern ELSE 0.0 END)
+     + (CASE WHEN x.delt_head IS NOT NULL AND x.delt_head <> "other" AND x.delt_head = t.delt_head THEN $w.head ELSE 0.0 END)
      + (CASE WHEN x.mechanic IS NOT NULL AND x.mechanic = t.mechanic THEN $w.mechanic ELSE 0.0 END)
      + (CASE WHEN x.force IS NOT NULL AND x.force = t.force THEN $w.force ELSE 0.0 END)
      + (CASE WHEN union_ > 0 THEN $w.secondary * toFloat(common) / union_ ELSE 0.0 END)

@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <!--
-gymkg · Exercise explorer (demo for the oral) · version 1 · 2026-12-23
+gymkg · Exercise explorer (demo for the oral) · version 2 · 2026-12-23 (graph-v4: deltoid heads, D61)
 
 What it is
-  A page that talks to YOUR local Neo4j (graph-v3) with Cypher, live:
+  A page that talks to YOUR local Neo4j (graph-v4) with Cypher, live:
     1. search an exercise and see its card: muscles, movement pattern, mechanic, force, level,
        equipment it USES (with the evidence sentence), its "one of" groups, optional items,
        instructions and the dataset's pictures;
     2. live substitutes: choose what is missing (or "I only have…") and the page runs system 3's
-       query (D53/D54: filter = same primary muscle + the D37 rule; score = pattern 3, mechanic 1,
+       query (D53/D54: filter = same primary muscle + the D37 rule; score = pattern 3, deltoid head 2 (D61), mechanic 1,
        force 1, secondary-muscle Jaccard 1, level 0.5) inside Neo4j, and shows the top 10 as cards.
        Ties are shown alphabetically here; the official system 3 breaks them with the D51 cosine,
        which lives in Python, so the order of equal scores can differ from results/.
@@ -90,7 +90,7 @@ Requirements
 </main>
 <script>
 const IMG = "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/";
-const W = {pattern: 3.0, mechanic: 1.0, force: 1.0, secondary: 1.0, level: 0.5};   // D53
+const W = {pattern: 3.0, head: 2.0, mechanic: 1.0, force: 1.0, secondary: 1.0, level: 0.5};   // D53, D61
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let driver = null, DB = "neo4j", names = {}, items = [], current = null, picked = new Set();
@@ -125,12 +125,14 @@ WITH x, t, size([s IN xsec WHERE s IN tsec]) AS common,
      size(xsec) + size([s IN tsec WHERE NOT s IN xsec]) AS union_
 WITH x, t,
      (CASE WHEN x.pattern = t.pattern THEN $w.pattern ELSE 0.0 END)
+   + (CASE WHEN x.delt_head IS NOT NULL AND x.delt_head <> "other" AND x.delt_head = t.delt_head THEN $w.head ELSE 0.0 END)
    + (CASE WHEN x.mechanic IS NOT NULL AND x.mechanic = t.mechanic THEN $w.mechanic ELSE 0.0 END)
    + (CASE WHEN x.force IS NOT NULL AND x.force = t.force THEN $w.force ELSE 0.0 END)
    + (CASE WHEN union_ > 0 THEN $w.secondary * toFloat(common) / union_ ELSE 0.0 END)
    + (CASE WHEN x.level = t.level THEN $w.level ELSE 0.0 END) AS score,
-     x.pattern = t.pattern AS samePattern
-RETURN x.id AS id, x.name AS name, x.pattern AS pattern, score, samePattern,
+     x.pattern = t.pattern AS samePattern, x.delt_head AS head,
+     x.delt_head IS NOT NULL AND x.delt_head <> "other" AND x.delt_head = t.delt_head AS sameHead
+RETURN x.id AS id, x.name AS name, x.pattern AS pattern, score, samePattern, head, sameHead,
        [(x)-[:USES]->(u:Equipment) | u.name] AS uses,
        [(x)-[:NEEDS_ONE_OF]->(g:EquipmentGroup) | [(g)-[:OPTION]->(o:Equipment) | o.name]] AS groups
 ORDER BY score DESC, name
@@ -190,7 +192,7 @@ async function showCard(id) {
    <div class="pics">${[0, 1].map(i => `<a href="${IMG}${esc(ex.id)}/${i}.jpg" target="_blank"><img src="${IMG}${esc(ex.id)}/${i}.jpg" alt="${esc(ex.name)}" onerror="this.parentNode.remove()"></a>`).join("")}</div>
    <div>
     <h2>${esc(ex.name)}</h2>
-    <div class="tags"><span class="p">${esc(ex.pattern)}</span><span>${esc(ex.mechanic || "–")}</span><span>${esc(ex.force || "–")}</span><span>${esc(ex.level)}</span></div>
+    <div class="tags"><span class="p">${esc(ex.pattern)}</span>${ex.delt_head ? `<span class="p">${esc(ex.delt_head)} delt</span>` : ""}<span>${esc(ex.mechanic || "–")}</span><span>${esc(ex.force || "–")}</span><span>${esc(ex.level)}</span></div>
     <div class="k">Primary muscles</div><div>${r.prim.map(esc).join(", ") || "–"}</div>
     <div class="k">Secondary muscles</div><div>${r.sec.map(esc).join(", ") || "–"}</div>
     <div class="k">Equipment it needs</div>${equipment}
@@ -236,7 +238,7 @@ $("run").onclick = async () => {
       return `<div class="sub" data-id="${esc(r.id)}">
         <img src="${IMG}${esc(r.id)}/0.jpg" alt="${esc(r.name)}" loading="lazy">
         <b>${esc(r.name)}</b>
-        <div class="score">score ${Number(num(r.score)).toFixed(2)} · ${esc(r.pattern)}${r.samePattern ? " ✓ same movement" : ""}</div>
+        <div class="score">score ${Number(num(r.score)).toFixed(2)} · ${esc(r.pattern)}${r.samePattern ? " ✓ same movement" : ""}${r.head ? ` · ${esc(r.head)} delt${r.sameHead ? " ✓ same head" : ""}` : ""}</div>
         <div class="score">needs: ${esc(need.join(", ") || "nothing")}</div></div>`; }).join("")
       : `<div class="muted">No allowed substitute trains the same main muscle with these constraints.</div>`;
     $("subs").querySelectorAll(".sub").forEach(s => s.onclick = () => showCard(s.dataset.id));

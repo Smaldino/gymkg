@@ -1,21 +1,23 @@
 """Step 4.5 - system 3: graph filter + ranking, no LLM (D53).
 
+Version 3 · 2026-12-23 · same deltoid head +2 (D61, graph-v4)
 Version 2 · 2026-12-22 · ranked() returns the whole D53 order, reused by GraphRAG (D58); answers unchanged
 Version 1 · 2026-12-20 · first version (Python; the same query in Cypher is checked in D54)
 
 What it does, in two stages
     1. FILTER (the rules, exact): keep the exercises that
          - share a primary muscle with the exercise to replace, and
-         - are allowed by the D37 rule on graph-v3 (they need nothing that is missing).
+         - are allowed by the D37 rule on graph-v4 (they need nothing that is missing).
        So system 3 can never break a constraint: the graph guarantees it.
     2. RANK (similarity, a judgement): order the candidates by a score built from the graph's
        facts about the exercise to replace, and keep the top 3:
             same movement pattern (D47)             +3
+            same deltoid head (D61, shoulders only) +2   ("other" means no clear head: no bonus)
             same mechanic (compound / isolation)    +1
             same force (push / pull / static)       +1
             secondary muscles in common             +1 x Jaccard overlap (0-1; 0 if neither has any)
             same level                              +0.5
-       Ties (frequent: many candidates reach the maximum 6.5) are broken by the cosine
+       Ties (frequent: many candidates reach the maximum, 6.5, or 8.5 for shoulders) are broken by the cosine
        similarity of the D51 vectors, then by id. The weights were fixed before any result was
        seen and are checked once on the dev set (D55), never on the test set (D49).
     A question with a muscle but no exercise ("what for chest?") has nothing to compare with:
@@ -30,7 +32,7 @@ Run from the project folder:
     uv run python src/systems/s3_graph.py --input end2end
 Writes  results/<set>/s3_<input>.jsonl
 """
-__version__ = "2"
+__version__ = "3"
 
 import csv
 import sys
@@ -43,7 +45,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import K, finish, graph, run, target_muscles  # noqa: E402
 from embeddings import exercise_vectors  # noqa: E402
 
-WEIGHTS = {"pattern": 3.0, "mechanic": 1.0, "force": 1.0, "secondary": 1.0, "level": 0.5}  # D53
+WEIGHTS = {"pattern": 3.0, "head": 2.0, "mechanic": 1.0, "force": 1.0, "secondary": 1.0, "level": 0.5}  # D53, D61
 
 IDS, VECS = exercise_vectors()
 ROW = {eid: i for i, eid in enumerate(IDS)}
@@ -54,7 +56,7 @@ with Path("data/graph/edges_secondary.csv").open(encoding="utf-8", newline="") a
 
 
 def candidates(r: dict) -> list[str]:
-    """Stage 1: same primary muscle and allowed by D37 (graph-v3)."""
+    """Stage 1: same primary muscle and allowed by D37 (graph-v4)."""
     g = graph()
     muscles = target_muscles(r)
     return sorted(x for x in g.ex if x != r["exercise_id"] and g.primary[x] & muscles
@@ -68,6 +70,9 @@ def score(x: str, t: str) -> tuple[float, list[str]]:
     if X["pattern"] == T["pattern"]:
         s += WEIGHTS["pattern"]
         matched.append(f"same pattern {X['pattern']}")
+    if X.get("delt_head") not in ("", None, "other") and X["delt_head"] == T.get("delt_head"):  # D61; "other" = no head
+        s += WEIGHTS["head"]
+        matched.append(f"same head {X['delt_head']} delt")
     for key in ("mechanic", "force"):
         if X[key] and X[key] == T[key]:
             s += WEIGHTS[key]

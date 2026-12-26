@@ -1,0 +1,107 @@
+id,name,delt_head,source,rule_head
+Alternating_Cable_Shoulder_Press,Alternating Cable Shoulder Press,front,"hand, blind",front
+Alternating_Deltoid_Raise,Alternating Deltoid Raise,front,"hand, blind",side
+Alternating_Kettlebell_Press,Alternating Kettlebell Press,front,"hand, blind",front
+Anti-Gravity_Press,Anti-Gravity Press,front,"hand, with help",front
+Arnold_Dumbbell_Press,Arnold Dumbbell Press,front,"hand, blind",front
+Back_Flyes_-_With_Bands,Back Flyes - With Bands,rear,"hand, blind",rear
+Band_Pull_Apart,Band Pull Apart,rear,"hand, blind",rear
+Barbell_Incline_Shoulder_Raise,Barbell Incline Shoulder Raise,other,"proposed with help, accepted by the user",front
+Barbell_Rear_Delt_Row,Barbell Rear Delt Row,rear,"hand, blind",rear
+Barbell_Shoulder_Press,Barbell Shoulder Press,front,"hand, blind",front
+Battling_Ropes,Battling Ropes,other,"proposed with help, accepted by the user",other
+Bent_Over_Dumbbell_Rear_Delt_Raise_With_Head_On_Bench,Bent Over Dumbbell Rear Delt Raise With Head On Bench,rear,"hand, blind",rear
+Bent_Over_Low-Pulley_Side_Lateral,Bent Over Low-Pulley Side Lateral,rear,"hand, blind",rear
+Bradford_Rocky_Presses,Bradford/Rocky Presses,front,"hand, blind",front
+Cable_Internal_Rotation,Cable Internal Rotation,rotator,"hand, blind",rotator
+Cable_Rear_Delt_Fly,Cable Rear Delt Fly,rear,"hand, blind",rear
+Cable_Rope_Rear-Delt_Rows,Cable Rope Rear-Delt Rows,rear,"hand, blind",rear
+Cable_Seated_Lateral_Raise,Cable Seated Lateral Raise,rear,"hand, blind (confirmed in second pass)",side
+Cable_Shoulder_Press,Cable Shoulder Press,front,"hand, blind",front
+Car_Drivers,Car Drivers,front,"proposed with help, accepted by the user",front
+Clean_and_Press,Clean and Press,front,"proposed with help, accepted by the user",front
+Cuban_Press,Cuban Press,rotator,"proposed with help, accepted by the user",rotator
+Double_Kettlebell_Jerk,Double Kettlebell Jerk,front,"proposed with help, accepted by the user",front
+Double_Kettlebell_Push_Press,Double Kettlebell Push Press,front,"proposed with help, accepted by the user",front
+Double_Kettlebell_Snatch,Double Kettlebell Snatch,other,"proposed with help, accepted by the user",other
+Dumbbell_Incline_Shoulder_Raise,Dumbbell Incline Shoulder Raise,other,"proposed with help, accepted by the user",front
+Dumbbell_Lying_One-Arm_Rear_Lateral_Raise,Dumbbell Lying One-Arm Rear Lateral Raise,rear,"hand, blind",rear
+Dumbbell_Lying_Rear_Lateral_Raise,Dumbbell Lying Rear Lateral Raise,rear,"hand, blind",rear
+Dumbbell_One-Arm_Shoulder_Press,Dumbbell One-Arm Shoulder Press,front,"hand, blind",front
+Dumbbell_One-Arm_Upright_Row,Dumbbell One-Arm Upright Row,side,"hand, with help",side
+Dumbbell_Raise,Dumbbell Raise,side,"proposed with help, accepted by the user",side
+Dumbbell_Scaption,Dumbbell Scaption,side,"hand, blind",side
+Dumbbell_Shoulder_Press,Dumbbell Shoulder Press,front,"hand, blind",front
+External_Rotation,External Rotation,rotator,"hand, blind",rotator
+External_Rotation_with_Band,External Rotation with Band,rotator,"hand, blind",rotator
+External_Rotation_with_Cable,External Rotation with Cable,rotator,"hand, blind",rotator
+Face_Pull,Face Pull,rear,"hand, blind",rear
+Front_Cable_Raise,Front Cable Raise,front,"hand, blind",front
+Front_Dumbbell_Raise,Front Dumbbell Raise,front,"hand, blind",front
+Front_Incline_Dumbbell_Raise,Front Incline Dumbbell Raise,front,"hand, blind",front
+Front_Plate_Raise,Front Plate Raise,front,"hand, blind",front
+Front_Two-Dumbbell_Raise,Front Two-Dumbbell Raise,front,"hand, blind",front
+Handstand_Push-Ups,Handstand Push-Ups,front,"hand, blind",front
+Internal_Rotation_with_Band,Internal Rotation with Band,rotator,"hand, blind",rotator
+Iron_Cross,Iron Cross,side,"proposed with help, accepted by the user",side
+Kettlebell_Arnold_Press,Kettlebell Arnold Press,front,"hand, blind",front
+Kettlebell_Halo,Kettlebell Halo,other,"proposed with help, accepted by the user",other
+Kettlebell_Halo_With_Overhead_Extension,Kettlebell Halo with Overhead Extension,other,"proposed with help, accepted by the user",other
+Kettlebell_Pirate_Ships,Kettlebell Pirate Ships,front,"proposed with help, accepted by the user",other
+Kettlebell_Seated_Press,Kettlebell Seated Press,front,"hand, blind",front
+Kettlebell_Seesaw_Press,Kettlebell Seesaw Press,front,"hand, blind",front
+Kettlebell_Thruster,Kettlebell Thruster,other,"proposed with help, accepted by the user",other
+Kettlebell_Turkish_Get-Up_Lunge_style,Kettlebell Turkish Get-Up (Lunge style),other,"proposed with help, accepted by the user",other
+Kettlebell_Turkish_Get-Up_Squat_style,Kettlebell Turkish Get-Up (Squat style),other,"proposed with help, accepted by the user",other
+Landmine_Linear_Jammer,Landmine Linear Jammer,front,"hand, blind",other
+Lateral_Raise_-_With_Bands,Lateral Raise - With Bands,side,"hand, blind",side
+Leverage_Shoulder_Press,Leverage Shoulder Press,front,"hand, blind",front
+Low_Pulley_Row_To_Neck,Low Pulley Row To Neck,rear,"hand, blind",rear
+Lying_One-Arm_Lateral_Raise,Lying One-Arm Lateral Raise,side,"hand, with help",side
+Lying_Rear_Delt_Raise,Lying Rear Delt Raise,rear,"hand, blind",rear
+Machine_Shoulder_Military_Press,Machine Shoulder (Military) Press,front,"hand, blind",front
+One-Arm_Incline_Lateral_Raise,One-Arm Incline Lateral Raise,side,"hand, blind",side
+One-Arm_Kettlebell_Clean_and_Jerk,One-Arm Kettlebell Clean and Jerk,front,"proposed with help, accepted by the user",front
+One-Arm_Kettlebell_Jerk,One-Arm Kettlebell Jerk,front,"proposed with help, accepted by the user",front
+One-Arm_Kettlebell_Military_Press_To_The_Side,One-Arm Kettlebell Military Press To The Side,front,"hand, blind",front
+One-Arm_Kettlebell_Para_Press,One-Arm Kettlebell Para Press,front,"hand, blind",front
+One-Arm_Kettlebell_Push_Press,One-Arm Kettlebell Push Press,front,"hand, blind",front
+One-Arm_Kettlebell_Snatch,One-Arm Kettlebell Snatch,other,"proposed with help, accepted by the user",other
+One-Arm_Kettlebell_Split_Jerk,One-Arm Kettlebell Split Jerk,front,"hand, blind",front
+One-Arm_Kettlebell_Split_Snatch,One-Arm Kettlebell Split Snatch,other,"proposed with help, accepted by the user",other
+One-Arm_Side_Laterals,One-Arm Side Laterals,side,"hand, blind",side
+Power_Partials,Power Partials,side,"hand, blind",side
+Reverse_Flyes,Reverse Flyes,rear,"hand, blind",rear
+Reverse_Flyes_With_External_Rotation,Reverse Flyes With External Rotation,rear,"hand, blind",rear
+Reverse_Machine_Flyes,Reverse Machine Flyes,rear,"hand, blind",rear
+Seated_Barbell_Military_Press,Seated Barbell Military Press,front,"hand, blind",front
+Seated_Bent-Over_Rear_Delt_Raise,Seated Bent-Over Rear Delt Raise,rear,"hand, blind",rear
+Seated_Cable_Shoulder_Press,Seated Cable Shoulder Press,front,"hand, blind",front
+Seated_Dumbbell_Press,Seated Dumbbell Press,front,"hand, blind",front
+Seated_Side_Lateral_Raise,Seated Side Lateral Raise,side,"hand, blind",side
+See-Saw_Press_Alternating_Side_Press,See-Saw Press (Alternating Side Press),front,"hand, blind",front
+Shoulder_Press_-_With_Bands,Shoulder Press - With Bands,front,"hand, blind",front
+Side_Lateral_Raise,Side Lateral Raise,side,"hand, blind",side
+Side_Laterals_to_Front_Raise,Side Laterals to Front Raise,side,"proposed with help, accepted by the user",side
+Single-Arm_Linear_Jammer,Single-Arm Linear Jammer,front,"hand, blind",other
+Single_Dumbbell_Raise,Single Dumbbell Raise,front,"hand, blind",other
+Sled_Overhead_Backward_Walk,Sled Overhead Backward Walk,other,"proposed with help, accepted by the user",other
+Sled_Reverse_Flye,Sled Reverse Flye,rear,"proposed with help, accepted by the user",rear
+Smith_Incline_Shoulder_Raise,Smith Incline Shoulder Raise,other,"proposed with help, accepted by the user",front
+Smith_Machine_One-Arm_Upright_Row,Smith Machine One-Arm Upright Row,side,"hand, with help",side
+Smith_Machine_Overhead_Shoulder_Press,Smith Machine Overhead Shoulder Press,front,"hand, blind",front
+Standing_Alternating_Dumbbell_Press,Standing Alternating Dumbbell Press,front,"hand, blind",front
+Standing_Barbell_Press_Behind_Neck,Standing Barbell Press Behind Neck,front,"hand, blind",front
+Standing_Bradford_Press,Standing Bradford Press,front,"hand, blind",front
+Standing_Dumbbell_Press,Standing Dumbbell Press,front,"hand, blind",front
+Standing_Dumbbell_Straight-Arm_Front_Delt_Raise_Above_Head,Standing Dumbbell Straight-Arm Front Delt Raise Above Head,front,"hand, blind",front
+Standing_Front_Barbell_Raise_Over_Head,Standing Front Barbell Raise Over Head,front,"hand, blind",front
+Standing_Low-Pulley_Deltoid_Raise,Standing Low-Pulley Deltoid Raise,side,"hand, blind",front
+Standing_Military_Press,Standing Military Press,front,"hand, blind",front
+Standing_Palm-In_One-Arm_Dumbbell_Press,Standing Palm-In One-Arm Dumbbell Press,front,"hand, blind",front
+Standing_Palms-In_Dumbbell_Press,Standing Palms-In Dumbbell Press,front,"hand, blind",front
+Straight_Raises_on_Incline_Bench,Straight Raises on Incline Bench,front,"hand, blind",front
+Two-Arm_Kettlebell_Clean,Two-Arm Kettlebell Clean,other,"proposed with help, accepted by the user",other
+Two-Arm_Kettlebell_Jerk,Two-Arm Kettlebell Jerk,front,"hand, blind",front
+Two-Arm_Kettlebell_Military_Press,Two-Arm Kettlebell Military Press,front,"hand, blind",front
+Upright_Barbell_Row,Upright Barbell Row,side,"hand, with help",side
