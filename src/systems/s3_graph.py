@@ -1,5 +1,6 @@
 """Step 4.5 - system 3: graph filter + ranking, no LLM (D53).
 
+Version 2 · 2026-12-22 · ranked() returns the whole D53 order, reused by GraphRAG (D58); answers unchanged
 Version 1 · 2026-12-20 · first version (Python; the same query in Cypher is checked in D54)
 
 What it does, in two stages
@@ -29,7 +30,7 @@ Run from the project folder:
     uv run python src/systems/s3_graph.py --input end2end
 Writes  results/<set>/s3_<input>.jsonl
 """
-__version__ = "1"
+__version__ = "2"
 
 import csv
 import sys
@@ -83,7 +84,11 @@ def score(x: str, t: str) -> tuple[float, list[str]]:
     return s, matched
 
 
-def answer(q: dict, r: dict) -> list[dict]:
+def ranked(r: dict) -> list[tuple[str, str]]:
+    """Every candidate in the D53 order (score, then cosine, then id), with its reason line.
+
+    Used by answer() (top 3) and by GraphRAG (top 10, D58), so both see the same order.
+    """
     t = r["exercise_id"]
     cands = candidates(r)
     if not cands:
@@ -97,14 +102,18 @@ def answer(q: dict, r: dict) -> list[dict]:
     else:                                     # a muscle only: compare with the muscle's average
         query = VECS[[ROW[x] for x in cands]].mean(axis=0)
         query /= np.linalg.norm(query)
-    ranked = []
+    order = []
     for x in cands:
         s, matched = score(x, t) if t else (0.0, [])
         cos = float(VECS[ROW[x]] @ query)
         reason = f"{allowed}; {'; '.join(matched) or 'no shared facts'}; score {s:.2f}; cosine {cos:.2f}"
-        ranked.append((-round(s, 6), -round(cos, 6), x, reason))
-    ranked.sort()
-    return finish(t, [(x, reason) for _, _, x, reason in ranked[: K + 1]])
+        order.append((-round(s, 6), -round(cos, 6), x, reason))
+    order.sort()
+    return [(x, reason) for _, _, x, reason in order]
+
+
+def answer(q: dict, r: dict) -> list[dict]:
+    return finish(r["exercise_id"], ranked(r)[: K + 1])
 
 
 if __name__ == "__main__":

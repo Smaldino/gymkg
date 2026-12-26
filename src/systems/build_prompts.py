@@ -1,0 +1,124 @@
+"""Step 5.2 - build every LLM prompt on the PC, for systems 4 and 5 (D57, D58).
+
+Version 1 · 2026-12-22 · first version
+
+Why the prompts are built here and not on Kaggle (D56)
+    The graph, the reader and all the logic stay in the repo; Kaggle only turns prompts into text.
+    Every prompt is saved, so it is always possible to show exactly what the LLM saw.
+
+What it writes, one JSON line per question x system x input
+    {"key": "d001|s4|gold", "question_id", "system": "s4"|"s5", "input": "gold"|"end2end",
+     "messages": [{"role": "system", ...}, {"role": "user", ...}],
+     "candidates": {"C1": "<exercise id>", ...}}            # system 5 only (D58)
+
+System 4 · LLM alone (D57)
+    gold     the gold reading written as text: exercise to replace + missing / allowed items
+    end2end  the raw question exactly as written; the LLM reads it itself (no M3 reader)
+System 5 · GraphRAG (D58)
+    retrieve system 3's ranked candidates (s3_graph.ranked: same muscle, allowed by D37, D53 order),
+    augment the prompt with the top 10 and their graph facts (no score), and ask the LLM to answer
+    only with candidate codes. end2end = the M3 reader's reading, then the same pipeline.
+Both prompts are zero-shot: no example answers are shown (the candidates are retrieved context).
+
+Run from the project folder:
+    uv run python src/systems/build_prompts.py               # dev set
+    uv run python src/systems/build_prompts.py --set test    # M6 only
+Writes  data/llm/prompts_<set>.jsonl   (upload it to Kaggle, then run kaggle/generate.py)
+"""
+__version__ = "1"
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import graph, questions, reading  # noqa: E402
+import s3_graph  # noqa: E402  the D53 ranking, reused for retrieval (D58)
+
+TOP = 10                     # D58: candidates given to the LLM
+OUT = Path("data/llm")
+
+SYSTEM = "You are an expert strength coach."
+
+S4_TASK = (
+    "Suggest exactly 3 substitute exercises. Each must train the same main muscle as the "
+    "exercise to replace and must NOT need any equipment the person does not have.\n"
+    'Answer only with JSON, no other text: [{"name": "<exercise name>", "reason": "<one sentence>"}, '
+    "...]"
+)
+
+S5_TASK = (
+    "Choose exactly 3 substitutes from the candidates above. Every candidate already trains the "
+    "right muscle and needs none of the missing equipment. Prefer the candidates that move the "
+    "same way as the exercise to replace. Base each reason only on the facts listed.\n"
+    'Answer only with JSON, no other text: [{"code": "C1", "reason": "<one sentence>"}, ...]'
+)
+
+
+def constraint_text(r: dict) -> str:
+    """The equipment constraint of a reading, in plain words."""
+    if r["mode"] == "missing":
+        return "Missing equipment: " + (", ".join(r["missing"]) or "none") + "."
+    return "Available equipment: only " + (", ".join(r["allowed"]) or "no equipment at all") + "."
+
+
+def facts(eid: str) -> str:
+    """One line of graph facts for an exercise (D58): name, muscles, pattern, mechanic, force, needs."""
+    g = graph()
+    x = g.ex[eid]
+    primary = ", ".join(sorted(g.primary[eid])) or "unknown"
+    secondary = ", ".join(sorted(s3_graph.SECONDARY[eid]))
+    muscles = primary + (f" (also {secondary})" if secondary else "")
+    needs = sorted(g.uses[eid]) + [" or ".join(sorted(opts)) for opts in g.groups[eid]]
+    need_text = ", ".join(needs) if needs else ("nothing" if x.get("bodyweight") in ("True", "true", "1")
+                                                else "nothing listed")
+    parts = [x["name"], muscles, x["pattern"], x["mechanic"] or "-", x["force"] or "-", "needs: " + need_text]
+    return " · ".join(parts)
+
+
+def s4_prompt(q: dict, how: str) -> dict:
+    if how == "gold":
+        r = reading(q, "gold")
+        name = graph().ex[r["exercise_id"]]["name"]
+        user = f"Exercise to replace: {name}.\n{constraint_text(r)}\n\n{S4_TASK}"
+    else:
+        user = f"Question: {q['question']}\n\n{S4_TASK}"
+    return {"messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]}
+
+
+def s5_prompt(q: dict, how: str) -> dict:
+    r = reading(q, how)
+    if not r["exercise_id"]:                      # the reader found no exercise: nothing to retrieve
+        return {"messages": None, "candidates": {}, "note": "reader found no exercise"}
+    top = [x for x, _ in s3_graph.ranked(r)][:TOP]
+    codes = {f"C{i}": x for i, x in enumerate(top, 1)}
+    lines = "\n".join(f"{c} · {facts(x)}" for c, x in codes.items())
+    user = (f"Exercise to replace: {facts(r['exercise_id'])}\n{constraint_text(r)}\n\n"
+            f"Candidates (all allowed):\n{lines}\n\n{S5_TASK}")
+    return {"messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}],
+            "candidates": codes}
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--set", choices=["dev", "test"], default="dev")
+    a = ap.parse_args()
+    OUT.mkdir(parents=True, exist_ok=True)
+    rows = []
+    for q in questions(a.set):
+        for system, build in (("s4", s4_prompt), ("s5", s5_prompt)):
+            for how in ("gold", "end2end"):
+                p = build(q, how)
+                rows.append({"key": f"{q['id']}|{system}|{how}", "question_id": q["id"],
+                             "system": system, "input": how, **p})
+    path = OUT / f"prompts_{a.set}.jsonl"
+    with path.open("w", encoding="utf-8") as f:
+        for row in rows:
+            f.write(json.dumps(row, ensure_ascii=False) + "\n")
+    skipped = sum(r["messages"] is None for r in rows)
+    print(f"{len(rows)} prompts -> {path} ({skipped} skipped: no exercise to retrieve for)")
+
+
+if __name__ == "__main__":
+    main()

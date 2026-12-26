@@ -1,5 +1,14 @@
 # System decisions — gymkg
 
+Version 18 · 2026-12-26 · D60 result on dev (second round, consistency review); D60 'Rejected' line completed;
+                         future work: unilateral vs bilateral; next free number D62
+Version 17 · 2026-12-23 · D61 (deltoid heads); next free number D62
+Version 16 · 2026-12-23 · D60 (faithfulness check); next free number D61
+Version 15 · 2026-12-23 · D59 final numbers (hand check complete; s5 vs s4 McNemar); next free number D60
+Version 14 · 2026-12-23 · D59 (trustworthy linking of the LLM's answers); next free number D60
+Version 13 · 2026-12-22 · D56: back to Kaggle (the account was recovered); Colab 4-bit kept as a backup
+Version 12 · 2026-12-22 · D56 amended: Colab (one T4) in 4-bit instead of Kaggle
+Version 11 · 2026-12-22 · M5: D56 (the LLM), D57 (system 4), D58 (system 5); next free number D59
 Version 10 · 2026-12-20 · D52 amended: question files regenerated on graph-v3 (only n_substitutes changes)
 Version 9 · 2026-12-20 · D55 (official scoring of systems 1–3 on dev); D54 result 30/30; next free number D56
 Version 8 · 2026-12-20 · D54 (system 3 in Cypher, compared with Python); next free number D55
@@ -14,7 +23,7 @@ Version 1 · 2026-12-20 · D47 (movement patterns, checked blind: 27 of 30); gra
 Decisions about the systems that answer the questions (milestone 4), from D47 on.
 Dataset decisions (D2–D31) are in `DATASET_DECISIONS.md`, graph decisions (D32–D39) in
 `GRAPH_DECISIONS.md`, question decisions (D40–D46) in `QUESTION_DECISIONS.md`; the Notion
-decision log is the full record. Next free number: **D56**.
+decision log is the full record. Next free number: **D62**.
 
 | # | Decision | Status |
 | --- | --- | --- |
@@ -27,6 +36,12 @@ decision log is the full record. Next free number: **D56**.
 | D53 | System 3: filter (same primary muscle + D37 allowed) then rank (pattern 3, mechanic 1, force 1, secondary Jaccard 1, level 0.5; cosine tie-break) | ✅ |
 | D54 | System 3 in Cypher (filter + score in Neo4j, cosine tie-break in Python), must equal Python on all 30 dev questions | ✅ 30/30 |
 | D55 | Scoring on dev: D46 metrics, gold + end-to-end; same pattern descriptive only; D53 weights kept; McNemar as a dry run | ✅ |
+| D56 | The LLM: Qwen/Qwen3-8B (open weights), pinned revision, thinking off, on Kaggle T4 ×2 in float16 (Colab 4-bit only as a backup); same model for systems 4 and 5 | ✅ |
+| D57 | System 4: gold reading as text + raw question; zero-shot JSON prompt; greedy; names linked with the M3 linker | ✅ |
+| D58 | System 5: top 10 of system 3 with graph facts, LLM picks 3 by code with fact-based reasons; no filling | ✅ |
+| D59 | System 4 links: equipment-aware linker for LLM names; every counted violation and 30 random other links checked by hand | ✅ |
+| D60 | Faithfulness check of GraphRAG reasons: 90 reasons (30 answers × 3, gold input), faithful / not faithful (invents · contradicts · equipment); dev = trial run, test = official (M6) | ✅ |
+| D61 | Deltoid heads (front · side · rear · rotator · other) for the 106 shoulder exercises: rules (name → instructions → pattern) agree with the blind hand labels on 69/75; hand labels used; same head +2 in ranking ("other" no bonus), never a filter; graph-v4; finer muscles elsewhere = future work | ✅ |
 
 ---
 
@@ -259,3 +274,218 @@ no score changes. On generated questions the reader costs nothing; the friends' 
 **Reading.** The constraint problem is real (random breaks it in 63% of questions, more as constraints grow);
 similarity alone is worse (100%: nearest neighbours share the equipment); the graph filter removes it completely,
 by construction. What remains open is quality, for the human judgement and for the LLM systems in M5.
+
+### D56 · The LLM for systems 4 and 5 (2026-12-22) ✅
+**In simple words.** One open-weight model for both LLM systems, so the only difference between them is the
+graph (ablation, as in D48): **Qwen/Qwen3-8B** (Apache-2.0, 8.2B parameters), pinned to Hugging Face revision
+`b968826d9c46dd6066d109eabc6255188de91218`, thinking mode off (`enable_thinking=False`), float16 on Kaggle's two
+T4 GPUs. Rejected: a free API (5–15 requests per minute; models are retired over time, so results may not be
+reproducible by the oral; free-tier data is used by the provider) and a paid API (cost, same versioning problem).
+**Honest risk:** an 8B model knows less and may hallucinate more; the claim is "same model, with and without the
+graph", and a bigger model is future work.
+
+**Backup only (the Kaggle account was recovered the same day, so Kaggle in float16 is used).** When no Kaggle account could be phone-verified, the generation
+runs on Google Colab (free tier, one T4 with 15 GB). The model needs about 16.4 GB in float16, so it is loaded in
+**4-bit NF4** (bitsandbytes, compute in float16, about 6 GB): the same pinned weights, quantised. Every answer line
+records the precision. Honest note: 4-bit can change a few answers compared with float16; the comparison stays fair
+because systems 4 and 5 use exactly the same quantised model. `colab/generate.py` is kept as a backup
+(prompts and answers in Google Drive, `MyDrive/gymkg_llm/`); it is used only if Kaggle becomes unavailable, and
+then the change is recorded here. The cause on Kaggle: an older account under a Gmail alias of the same address
+already held the phone number; signing in to that account solved it.
+
+**What runs where.** Prompts are built in the repo (`src/systems/build_prompts.py` → `data/llm/prompts_<set>.jsonl`),
+Kaggle only generates (`kaggle/generate.py` → `answers_<set>.jsonl`), and the answers are read, linked and scored
+in the repo (`src/systems/read_answers.py`, `score_systems.py`). The graph and `.env` never leave the PC, and every
+prompt is saved. Size: about 300 answers per LLM system, about 600 in total.
+
+### D57 · System 4: LLM alone (2026-12-22) ✅
+- **Inputs.** Gold: the reading written as text ("Exercise to replace: … Missing equipment: …"). End-to-end: the raw
+  question, read by the LLM itself (no M3 reader in between).
+- **Prompt.** Zero-shot (no example answers, which would hint at substitutes); system role "You are an expert
+  strength coach."; task: exactly 3 substitutes, same main muscle, nothing needing the missing equipment; answer
+  only as JSON `[{"name", "reason"}]`.
+- **Decoding.** Greedy (`do_sample=False`), at most 300 new tokens: the same prompt always gives the same answer.
+- **Reading.** The JSON list is parsed (code fences ignored); a fallback reads numbered or bulleted lines; parse
+  failures are counted. Each name goes through the M3 linker (exact → fuzzy → embedding); below the thresholds it is
+  "not in dataset" (D46). Every name and its link is written to `data/llm/links_<set>.csv` for the hand check of a
+  sample (D46).
+
+### D58 · System 5: GraphRAG (2026-12-22) ✅
+- **Retrieve.** System 3's ranked candidates (`s3_graph.ranked`, v2: same answers as v1, checked): same primary
+  muscle, allowed by D37, in the D53 order.
+- **Augment.** The **top 10** go into the prompt with their graph facts — name, primary (and secondary) muscles,
+  movement pattern, mechanic, force, equipment needed — in system 3's order but **without the score**; the same
+  facts for the exercise to replace. Rejected: the top 3 (no real choice) and all candidates (often 30–100: a long
+  prompt whose middle gets ignored, "lost in the middle", S-RAG 50–53).
+- **Generate.** The LLM picks 3 **by code** (C1–C10), each with a reason based only on the facts listed. Still
+  zero-shot: the candidates are retrieved context, not example answers. A code not on the list is invalid and
+  counted; an unreadable answer is **not** filled in from system 3 (missing slots invalid, D48). Same model and
+  decoding as system 4. End-to-end: the M3 reader's reading, then the same pipeline.
+
+**Pipeline check (offline, before any real answer).** With made-up answers, `read_answers.py` and `score_systems.py`
+ran end to end (JSON, fallback lines, failed answers, codes off the list, unlinked names); the made-up files were
+deleted before the commit.
+
+### D59 · Making system 4's score trustworthy (2026-12-23) ✅
+**The problem (first dev run).** System 4 answers with names, linked to dataset ids by the M3 linker. That linker
+was built for questions, where extra words should be ignored ("smith machine squats" is the squat the user means);
+in LLM answers the extra words are the **equipment**, which is what is being tested. Reading all 180 links showed:
+- **false violations** — the LLM named allowed equipment and the link swapped it: "Kettlebell Single Arm Row" →
+  One-Arm *Dumbbell* Row and "Kettlebell Upright Row" → *Dumbbell* Upright Row ("only a kettlebell", d027);
+  "Band Tricep Pushdown" → the *cable* pushdown and "Band Tricep Kickback" → *Dumbbell* Kickback ("only a band",
+  d026); "Banded Face Pull" and "Bodyweight Rear Delt Fly" → *cable* exercises (d030); "Leg Raises" → Standing
+  *Calf* Raises (d029);
+- **wrong links either way** — "Side Plank with Arm Raise" → Plank, "Jump Squats" → Barbell Squat, "Leg Raises on
+  Pull-Up Bar" → Pullups; variants linked to the exercise being replaced ("Wall External Rotation"), so a good
+  suggestion was dropped as "the exercise itself";
+- **real violations stay real** — e.g. "Dumbbell Row" with no dumbbell (d014), Pull-Up / Barbell Row / Kettlebell
+  Deadlift with none of the three (d019), Bench Press with no bench (d015), dumbbell bench exercises with no bench
+  (d011, d025), "bb" misread as available (d021).
+A wrong-muscle suggestion (e.g. a row for a lateral raise) is already caught by the same-muscle check; it must not
+also be counted as an equipment violation.
+
+**Decision (option B).**
+1. **Equipment-aware linker** (`src/systems/llm_link.py`): the equipment a name mentions (M1/M3 gazetteer, plus
+   band/banded and bodyweight) must be used by the linked exercise (USES, a group option, MAY_USE; bodyweight = no
+   equipment). If the M3 link does not, the search is repeated only among compatible exercises: fuzzy ≥ 88, then
+   embedding ≥ **0.80** (stricter than D43, because in a small pool the nearest exercise is often a different
+   movement with the same tool). Otherwise **"not in dataset (equipment)"**: invalid, but not a violation.
+2. **Every counted violation is checked by hand**: "is this the exercise the LLM meant?" (equipment only).
+3. **30 random other links** (seed 59) are checked too, to report the linker's accuracy and catch hidden violations.
+4. Hand verdicts (`eval/llm_link_check_<set>.json`, from the page built by `src/evaluation/make_link_check.py`) replace
+   the automatic links for those (name, id) pairs in `read_answers.py` v2.
+Rejected: checking all links by hand (about 180 on dev, 660 on test); keeping the numbers with a note (the examiner
+could pick one false violation and the result would look unreliable).
+
+**Effect so far (dev, gold, before the hand check).** System 4 violation rate 0.43 → **0.37** [0.22–0.54]; by group
+0.12 · 0.50 · 0.50 · **0.33** ("only X" was 0.67: the false violations were concentrated there); valid@3 0.34 → 0.29,
+not in dataset 0.10 → 0.19 (equipment variants our dataset does not have). System 5 unchanged (it answers with
+candidate codes, never through the linker). Page: 27 violation pairs + 30 sampled pairs.
+
+**Final result (dev, after the hand check of all 57 links, 2026-12-23).**
+- **Linker accuracy.** Violation links: **24/27 right** (89%); the 3 wrong ones: "Leg Raises" → Flat Bench Lying
+  Leg Raise (still a violation: it needs a bench), "Doorway External Rotation" and "Kettlebell Deadlift" → not in
+  dataset. Sampled other links: **17/30 right** (57%); 9 meant another exercise (e.g. "Jump Squats" → Freehand Jump
+  Squat, "Tricep dips using a chair" → Bench Dips, "Side Plank Hold" → Side Bridge), 4 not in dataset (e.g.
+  "Kettlebell Upright Row", "Single-leg squat"). So the violations are real, while the automatic links outside
+  them are weak: this is why every counted violation is checked by hand, and on test the same check is repeated.
+- **System 4 violation rate.** Gold **11/30 = 0.37** [0.22–0.54] (by group 1/8 · 4/8 · 4/8 · 2/6); end-to-end
+  **9/30 = 0.30** [0.17–0.48] (0/8 · 2/8 · 4/8 · 3/6), up from 0.20 because the corrected links revealed hidden
+  violations (e.g. "Tricep dips using a chair" = Bench Dips, which needs the missing bench). valid@3 0.29 (gold) and
+  0.28 (end-to-end); not in dataset 0.20 and 0.17.
+- **System 5 vs system 4** (exact McNemar on "question has a violation", dry run): gold 0 vs 11, p = 0.001;
+  end-to-end 0 vs 9, p = 0.004. Added to `score_systems.py` v2. The real test is in M6, on the test set.
+- Hand verdicts: `eval/llm_link_check_dev.json` (50 cards) and `eval/llm_link_check_dev_open.json` (the last 7,
+  from `make_link_check.py --open` v4); `read_answers.py` v3 reads both.
+
+### D60 · The faithfulness check of GraphRAG reasons (2026-12-23) ✅
+**What D41/D46 left open.** "About 30 GraphRAG answers checked for faithfulness (every claim about equipment and
+muscles supported by the facts given)" — but not what is judged, on which input, or how it is reported.
+**Decision.**
+1. **Unit = one reason.** 30 answers × 3 reasons = **90 cards**, from the **gold** input (the facts the LLM saw are
+   the same on both inputs; gold keeps the question reading out of the judgement).
+2. **Faithful** = every factual claim about **equipment, muscles or movement** is supported by the facts in the
+   prompt: the exercise-to-replace line, the missing/available equipment line and the chosen candidate's facts
+   line. Opinions ("a close substitute", "effective") are not judged.
+3. **Not faithful**, with the main reason: **invents** (a fact the prompt does not give), **contradicts** (the opposite
+   of a given fact), **equipment** (wrong about the missing or available equipment, e.g. d016 "uses a rope, which
+   is the missing equipment").
+4. **Reported** as reasons faithful and answers with all 3 reasons faithful, overall and by group, with 95% Wilson
+   intervals, plus the counts per reason and the list of unfaithful reasons (`score_faith.py` →
+   `results/<set>/faithfulness.md`).
+5. **Dev = trial run** of the page and the categories (and a first number); the **official** check is on the test set
+   in M6, run once, like every other test result.
+Tools: `src/evaluation/make_faith_check.py` → `eval/faith_check_<set>.html`; answers in `eval/faith_check_<set>.json`.
+Rejected: judging whole answers only (hides which sentence is wrong); judging both inputs (twice the work, same
+facts in the prompt).
+**Result on dev (2026-12-26).**
+- **First round discarded.** The cards were not judged one by one (after the first ones looked right, the rest were
+  marked faithful without checking). Kept, unused, as `eval/archive/faith_check_dev_round1.json`.
+- **Second round** on page v4 (`make_faith_check.py` v4: the facts as a two-column table, a "what to check" line,
+  answers saved online so a phone and a computer share them): all 90 judged. Rule made explicit while judging: **a
+  comparison that implies a fact absent from the prompt counts as invents** (d001|2: "engages the forearms, similar to
+  the overhead cable curl", whose facts list no forearms).
+- **Consistency review** of six cards flagged against the rule, decided by the judge: three changed to not faithful
+  (d020|1 "with the same equipment", like d020|2, while the original also needs a bench; d017|2 "uses a barbell",
+  needs only a bench; d016|2 "a pushing motion and uses a rope": force pull, and the rope is the missing item), three
+  kept faithful (d008|1 "targets the obliques", d014|1 and d028|1 "rotational movement": general descriptions the
+  names suggest). Before the review: 75/90 = 0.83.
+- **Final:** reasons faithful **72/90 = 0.80** [0.71–0.87]; answers with all 3 faithful **20/30 = 0.67** [0.49–0.81];
+  by group 1 / 2 / 3 / only: 0.83 · 0.83 · 0.75 · 0.78; main reason invents 10 · contradicts 7 · equipment 1
+  (`results/dev/faithfulness.md`).
+- **Finding.** 16 of the 18 unfaithful reasons go wrong in the **comparison with the exercise to replace** ("uses the
+  same equipment as the original", "a lunge movement similar to the single-leg leg extension", "isolates", for a
+  compound substitute described as like an isolation original): what the model says about the chosen exercise alone is
+  almost always in the facts. Only one reason is wrong about the missing equipment (d016|2). So the graph keeps the
+  choices valid, but a reason still needs checking before it is shown as evidence.
+- **Limits.** One judge (the author), not blind to the system; dev only. The official check is on the test set in M6,
+  with the same page and the rule above written in the instructions from the start.
+
+### D61 · Deltoid heads for shoulder exercises (2026-12-23) ✅
+**The problem (found in the review).** free-exercise-db has one muscle "shoulders" (106 exercises in the graph,
+the second biggest group), and lateral, front and rear raises share the pattern "raise" (D47). So the ranking can
+suggest a rear-delt or front-delt exercise for a lateral raise. On dev: d020 Front Incline Dumbbell Raise → Side
+Lateral Raise (s3 and s5); d030 Seated Bent-Over Rear Delt Raise → Lying One-Arm Lateral Raise (s3); d027 Side Lateral
+Raise with only kettlebells → presses and halos, but there the dataset has **no** kettlebell side-delt exercise
+(a dataset gap for error analysis, not fixed by this decision).
+**Decision (option B; the user's idea: use the name, the instructions and the movement).**
+1. **Five labels**, only for exercises whose primary muscle is shoulders: **front** (presses, front raises, jerks),
+   **side** (lateral raises, upright rows, scaption), **rear** (reverse flyes, rear-delt raises, face pulls,
+   pull-aparts), **rotator** (rotations, Cuban press), **other** (whole-body or unclear: snatches, get-ups, ropes).
+2. **Rules** (`src/graph/delt_heads.py`, frozen before the hand check), first match wins: the **name** (most specific
+   first: "bent over … lateral" is rear), then the **instructions** ("to the sides", "in front of you", "bent over",
+   "rotate"), then the **pattern** (press_overhead → front). First result: front 52 · rear 17 · side 16 · other 15 ·
+   rotator 6; decided by the name 100, instructions 5, none 1. Frozen output: `eval/delt_heads_rules.csv`.
+3. **All 106 labelled blind by hand** (`src/evaluation/make_head_check.py` → `eval/head_check.html`; the rules' label is
+   not shown). The **hand labels go into the graph**; the rules' agreement with them is reported as a result.
+4. **Ranking only, never a filter**: same head **+2** (below same pattern +3), so same head and pattern 5 > pattern
+   only 3 > head only 2. A rear-delt exercise still trains the shoulders and stays a valid substitute. GraphRAG's
+   facts line shows the head (e.g. `shoulders [side delt]`).
+5. **Redone**: graph-v4, system 3 and the Cypher = Python check (D54), system 5 prompts and one Kaggle run, scores,
+   faithfulness page (D60), explorer. System 4 is unchanged (it never sees the graph).
+**Hand labelling, done 2026-12-23.**
+- **Blind pass:** 75 of 106 labelled (31 skipped: whole-body moves the user did not know). **The rules agree on 69/75
+  (92%)**; the 6 differences, all won by the hand label: Standing Low-Pulley Deltoid Raise (side, rules front),
+  Single-Arm and Landmine Linear Jammer (front, rules other), Single Dumbbell Raise (front, rules none), Alternating
+  Deltoid Raise (front and side alternate; rules side), **Cable Seated Lateral Raise (rear, rules side)**: its
+  instructions bend the torso over the thighs, so it is a rear-delt raise despite the name (the user kept it after a
+  second look).
+- **Second pass, with help** (`make_head_check.py --open`, a plain "how it moves" line from the instructions,
+  `eval/head_help.json`; NOT blind): 5 more labelled by the user; the other 26 labelled by the assistant from the
+  instructions and **accepted by the user** (7 front, 3 side, 1 rear, 1 rotator, 14 other).
+- **Final labels** (`data/lexicon/delt_heads.csv`, with the source of each): front 53 · rear 18 · side 15 ·
+  other 14 · rotator 6. The accuracy reported is the blind one (69/75); the rules agree with 96/106 final labels.
+**Implementation (graph-v4, fingerprint 322072add9423fa1).** `build_graph.py` v4 (property `delt_head`),
+`check_graph.py` v4 (new check 1c: the 106 shoulder exercises and only they have a head; the head counts),
+`load_neo4j.py` v3, `s3_graph.py` v3 and `s3_cypher.py` v2 (+2 for the same head), `build_prompts.py` v2
+(facts line `shoulders [side delt]`; also writes `prompts_<set>_s5.jsonl`), `merge_answers.py` v1 (puts the
+re-run system-5 answers into `answers_<set>.jsonl`, keeping the old file as `answers_<set>_graph-v3.jsonl`),
+`demo/explorer.html` v2. **"other" gets no bonus**: it means "no clear head", so two "other" exercises are not more
+alike (without this rule, Battling Ropes was replaced by a sled walk and a kettlebell halo).
+**Effect on system 3 (dev, both inputs): 2 questions change, as intended.** d020 Front Incline Dumbbell Raise: Side
+Lateral Raise → Front Cable Raise (3 front raises). d030 Seated Bent-Over Rear Delt Raise: the two rear-delt exercises
+move to the top; the third stays Lying One-Arm Lateral Raise because with only dumbbells and bands **only two**
+rear-delt exercises exist in the dataset (checked; a dataset gap, like d027). Violations unchanged (0). A weight of 4
+instead of 2 was tried on the 8 shoulder questions and gives the same top 3, so the weight fixed before the results
+stays. System 5: the 16 prompts of the 8 shoulder questions change; system 5 is re-run on Kaggle (60 prompts).
+**Effect on system 5 (Kaggle re-run, 2026-12-23).** 18 of 60 answers changed text: the 16 changed prompts and d029
+(gold and end2end), whose prompt is identical. d029 is GPU noise: Kaggle batches 8 prompts with left padding in
+float16, and this run held only system-5 prompts, so d029 had different neighbours and tiny rounding differences
+flipped one greedy choice. Each answer is generated once and kept (also on test), so this does not affect validity;
+it is noted as a limit of "greedy = deterministic". Violations stay 0, valid@3 1.00. **Same deltoid head** (new
+descriptive measure in `score_systems.py` v3, the 7 shoulder questions with a clear head, 21 suggestions):
+s3 16 → **17/21**, s5 15 → **17/21**; s1 8, s2 9, s4 5 (gold) / 2 (end2end). d020 now gets three front raises from
+s5 too; d030 the two rear-delt exercises plus a side raise (the gap above). The faithfulness page (D60) is rebuilt
+on these answers (`make_faith_check.py` v3, with a new saved-answers key so no graph-v3 answer is reused).
+
+**Future work.** The same finer level for the other muscles: chest upper / middle / lower; biceps and triceps heads
+(with the arm-position note of D44); abdominals vs obliques; and in general sub-muscles for every group.
+**Future work (your note, 2026-12-25): unilateral vs bilateral.** Tell apart exercises done with one arm or one leg
+at a time (One-Arm Dumbbell Row, Bulgarian split squat, lunges, step-ups, alternating curls) from those done with both
+sides together (Barbell Row, Back Squat). Today a one-arm row and a barbell row look the same to the ranking (same muscle,
+same pattern). A property `unilateral` (true / false), found like the deltoid head from the name ("one-arm",
+"single-leg", "alternating", "split") and then the instructions, checked blind by hand, would let system 3 prefer
+the same kind first; a rough search of the names finds about 90 candidates (unverified). Ranking only, never a filter.
+**Rejected.** Documenting it only as a limitation (the error is easy to see and the examiner could pick it);
+filtering by head (a rear-delt exercise is still a correct muscle match); doing all muscles now (time).
+facts); letting the LLM judge itself (an examiner would not trust it).

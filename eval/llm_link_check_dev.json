@@ -1,0 +1,572 @@
+[
+ {
+  "part": "violation",
+  "name": "Assisted chin-ups",
+  "name_norm": "assisted chin-ups",
+  "auto_id": "Chin-Up",
+  "verdict": "right",
+  "reason_wrong": "",
+  "correct_id": "",
+  "done": true
+ },
+ {
+  "part": "violation",
+  "name": "Band Tricep Overhead Extension",
+  "name_norm": "band tricep overhead extension",
+  "auto_id": "Speed_Band_Overhead_Triceps",
+  "verdict": "right",
+  "reason_wrong": "",
+  "correct_id": "",
+  "done": true
+ },
+ {
+  "part": "violation",
+  "name": "Banded Pull Apart",
+  "name_norm": "banded pull apart",
+  "auto_id": "Band_Pull_Apart",
+  "verdict": "right",
+  "reason_wrong": "",
+  "correct_id": "",
+  "done": true
+ },
+ {
+  "part": "violation",
+  "name": "Barbell Curl",
+  "name_norm": "barbell curl",
+  "auto_id": "Barbell_Curl",
+  "verdict": "right",
+  "reason_wrong": "",
+  "correct_id": "",
+  "done": true
+ },
+ {
+  "part": "violation",
+  "name": "Barbell Row",
+  "name_norm": "barbell row",
+  "auto_id": "Bent_Over_Barbell_Row",
+  "verdict": "right",
+  "reason_wrong": "",
+  "correct_id": "",
+  "done": true
+ },
+ {
+  "part": "violation",
+  "name": "Bench Press",
+  "name_norm": "bench press",
+  "auto_id": "Barbell_Bench_Press_-_Medium_Grip",
+  "verdict": "right",
+  "reason_wrong": "",
+  "correct_id": "",
+  "done": true
+ },
+ {
+  "part": "violation",
+  "name": "Deadlifts",
+  "name_norm": "deadlifts",
+  "auto_id": "Barbell_Deadlift",
+  "verdict": "right",
+  "reason_wrong": "",
+  "correct_id": "",
+  "done": true
+ },
+ {
+  "part": "violation",
+  "name": "Doorway External Rotation",
+  "name_norm": "doorway external rotation",
+  "auto_id": "External_Rotation",
+  "verdict": "",
+  "reason_wrong": "",
+  "correct_id": "",
+  "done": false
+ },
+ {
+  "part": "violation",
+  "name": "Dumbbell Bench Press",
+  "name_norm": "dumbbell bench press",
+  "auto_id": "Dumbbell_Bench_Press",
+  "verdict": "right",
+  "reason_wrong": "",
+  "correct_id": "",
+  "done": true
+ },
+ {
+  "part": "violation",
+  "name": "Dumbbell Concentration Curl",
+  "name_norm": "dumbbell concentration curl",
+  "auto_id": "Concentration_Curls",
+  "verdict": "right",
+  "reason_wrong": "",
+  "correct_id": "",
+  "done": true
+ },
+ {
+  "part": "violation",
+  "name": "Dumbbell Fly",
+  "name_norm": "dumbbell fly",
+  "auto_id": "Dumbbell_Flyes",
+  "verdict": "right",
+  "reason_wrong": "",
+  "correct_id": "",
+  "done": true
+ },
+ {
+  "part": "violation",
+  "name": "Dumbbell Incline Press",
+  "name_norm": "dumbbell incline press",
+  "auto_id": "Incline_Dumbbell_Press",
+  "verdict": "right",
+  "reason_wrong": "",
+  "correct_id": "",
+  "done": true
+ },
+ {
+  "part": "violation",
+  "name": "Dumbbell Row",
+  "name_norm": "dumbbell row",
+  "auto_id": "One-Arm_Dumbbell_Row",
+  "verdict": "",
+  "reason_wrong": "",
+  "correct_id": "",
+  "done": false
+ },
+ {
+  "part": "violation",
+  "name": "Dumbbell Shoulder Press",
+  "name_norm": "dumbbell shoulder press",
+  "auto_id": "Dumbbell_Shoulder_Press",
+  "verdict": "right",
+  "reason_wrong": "",
+  "correct_id": "",
+  "done": true
+ },
+ {
+  "part": "violation",
+  "name": "Floor press",
+  "name_norm": "floor press",
+  "auto_id": "Floor_Press",
+  "verdict": "right",
+  "reason_wrong": "",
+  "correct_id": "",
+  "done": true
+ },
+ {
+  "part": "violation",
+  "name": "Hip Thrusts",
+  "name_norm": "hip thrusts",
+  "auto_id": "Barbell_Hip_Thrust",
+  "verdict": "right",
+  "reason_wrong": "",
+  "correct_id": "",
+  "done": true
+ },
+ {
+  "part": "violation",
+  "name": "Incline Dumbbell Curl",
+  "name_norm": "incline dumbbell curl",
+  "auto_id": "Incline_Dumbbell_Curl",
+  "verdict": "right",
+  "reason_wrong": "",
+  "correct_id": "",
+  "done": true
+ },
+ {
+  "part": "violation",
+  "name": "Incline Dumbbell Fly",
+  "name_norm": "incline dumbbell fly",
+  "auto_id": "Incline_Dumbbell_Flyes",
+  "verdict": "right",
+  "reason_wrong": "",
+  "correct_id": "",
+  "done": true
+ },
+ {
+  "part": "violation",
+  "name": "Incline Dumbbell Press",
+  "name_norm": "incline dumbbell press",
+  "auto_id": "Incline_Dumbbell_Press",
+  "verdict": "right",
+  "reason_wrong": "",
+  "correct_id": "",
+  "done": true
+ },
+ {
+  "part": "violation",
+  "name": "Kettlebell Deadlift",
+  "name_norm": "kettlebell deadlift",
+  "auto_id": "Kettlebell_One-Legged_Deadlift",
+  "verdict": "",
+  "reason_wrong": "",
+  "correct_id": "",
+  "done": false
+ },
+ {
+  "part": "violation",
+  "name": "Leg Raises",
+  "name_norm": "leg raises",
+  "auto_id": "Standing_Calf_Raises",
+  "verdict": "wrong",
+  "reason_wrong": "other exercise",
+  "correct_id": "Flat_Bench_Lying_Leg_Raise",
+  "done": true
+ },
+ {
+  "part": "violation",
+  "name": "Pull-Up",
+  "name_norm": "pull-up",
+  "auto_id": "Pullups",
+  "verdict": "right",
+  "reason_wrong": "",
+  "correct_id": "",
+  "done": true
+ },
+ {
+  "part": "violation",
+  "name": "Pull-ups",
+  "name_norm": "pull-ups",
+  "auto_id": "Pullups",
+  "verdict": "right",
+  "reason_wrong": "",
+  "correct_id": "",
+  "done": true
+ },
+ {
+  "part": "violation",
+  "name": "Seated dumbbell curl",
+  "name_norm": "seated dumbbell curl",
+  "auto_id": "Seated_Dumbbell_Curl",
+  "verdict": "right",
+  "reason_wrong": "",
+  "correct_id": "",
+  "done": true
+ },
+ {
+  "part": "violation",
+  "name": "Smith Machine Shoulder Press",
+  "name_norm": "smith machine shoulder press",
+  "auto_id": "Smith_Machine_Overhead_Shoulder_Press",
+  "verdict": "right",
+  "reason_wrong": "",
+  "correct_id": "",
+  "done": true
+ },
+ {
+  "part": "violation",
+  "name": "Tricep Dip Using Parallel Bars",
+  "name_norm": "tricep dip using parallel bars",
+  "auto_id": "Dips_-_Chest_Version",
+  "verdict": "right",
+  "reason_wrong": "",
+  "correct_id": "",
+  "done": true
+ },
+ {
+  "part": "violation",
+  "name": "Wall External Rotation",
+  "name_norm": "wall external rotation",
+  "auto_id": "External_Rotation",
+  "verdict": "wrong",
+  "reason_wrong": "other exercise",
+  "correct_id": "",
+  "done": false
+ },
+ {
+  "part": "sample",
+  "name": "Assisted chin-up",
+  "name_norm": "assisted chin-up",
+  "auto_id": "Chin-Up",
+  "verdict": "wrong",
+  "reason_wrong": "other exercise",
+  "correct_id": "Band_Assisted_Pull-Up",
+  "done": true
+ },
+ {
+  "part": "sample",
+  "name": "Band External Rotation",
+  "name_norm": "band external rotation",
+  "auto_id": "External_Rotation_with_Band",
+  "verdict": "right",
+  "reason_wrong": "",
+  "correct_id": "",
+  "done": true
+ },
+ {
+  "part": "sample",
+  "name": "Barbell Deadlift",
+  "name_norm": "barbell deadlift",
+  "auto_id": "Barbell_Deadlift",
+  "verdict": "right",
+  "reason_wrong": "",
+  "correct_id": "",
+  "done": true
+ },
+ {
+  "part": "sample",
+  "name": "Biceps curl using a water bottle",
+  "name_norm": "biceps curl using a water bottle",
+  "auto_id": "Dumbbell_Bicep_Curl",
+  "verdict": "wrong",
+  "reason_wrong": "not in dataset",
+  "correct_id": "",
+  "done": true
+ },
+ {
+  "part": "sample",
+  "name": "Bodyweight Squat",
+  "name_norm": "bodyweight squat",
+  "auto_id": "Bodyweight_Squat",
+  "verdict": "right",
+  "reason_wrong": "",
+  "correct_id": "",
+  "done": true
+ },
+ {
+  "part": "sample",
+  "name": "Bodyweight Squats",
+  "name_norm": "bodyweight squats",
+  "auto_id": "Bodyweight_Squat",
+  "verdict": "right",
+  "reason_wrong": "",
+  "correct_id": "",
+  "done": true
+ },
+ {
+  "part": "sample",
+  "name": "Bulgarian Split Squats",
+  "name_norm": "bulgarian split squats",
+  "auto_id": "Split_Squat_with_Dumbbells",
+  "verdict": "right",
+  "reason_wrong": "",
+  "correct_id": "",
+  "done": true
+ },
+ {
+  "part": "sample",
+  "name": "Close-Grip Push-Up",
+  "name_norm": "close-grip push-up",
+  "auto_id": "Pushups",
+  "verdict": "right",
+  "reason_wrong": "",
+  "correct_id": "",
+  "done": true
+ },
+ {
+  "part": "sample",
+  "name": "Close-Grip Push-Ups",
+  "name_norm": "close-grip push-ups",
+  "auto_id": "Pushups",
+  "verdict": "right",
+  "reason_wrong": "",
+  "correct_id": "",
+  "done": true
+ },
+ {
+  "part": "sample",
+  "name": "Deadlift",
+  "name_norm": "deadlift",
+  "auto_id": "Barbell_Deadlift",
+  "verdict": "right",
+  "reason_wrong": "",
+  "correct_id": "",
+  "done": true
+ },
+ {
+  "part": "sample",
+  "name": "Dumbbell Front Raise",
+  "name_norm": "dumbbell front raise",
+  "auto_id": "Front_Dumbbell_Raise",
+  "verdict": "right",
+  "reason_wrong": "",
+  "correct_id": "",
+  "done": true
+ },
+ {
+  "part": "sample",
+  "name": "Dumbbell Hammer Curl",
+  "name_norm": "dumbbell hammer curl",
+  "auto_id": "Hammer_Curls",
+  "verdict": "right",
+  "reason_wrong": "",
+  "correct_id": "",
+  "done": true
+ },
+ {
+  "part": "sample",
+  "name": "Dumbbell Lateral Raise",
+  "name_norm": "dumbbell lateral raise",
+  "auto_id": "Side_Lateral_Raise",
+  "verdict": "right",
+  "reason_wrong": "",
+  "correct_id": "",
+  "done": true
+ },
+ {
+  "part": "sample",
+  "name": "Dumbbell Press",
+  "name_norm": "dumbbell press",
+  "auto_id": "Dumbbell_Bench_Press",
+  "verdict": "right",
+  "reason_wrong": "",
+  "correct_id": "",
+  "done": true
+ },
+ {
+  "part": "sample",
+  "name": "EZ Bar Curl",
+  "name_norm": "ez bar curl",
+  "auto_id": "EZ-Bar_Curl",
+  "verdict": "right",
+  "reason_wrong": "",
+  "correct_id": "",
+  "done": true
+ },
+ {
+  "part": "sample",
+  "name": "Jump Squats",
+  "name_norm": "jump squats",
+  "auto_id": "Barbell_Squat",
+  "verdict": "wrong",
+  "reason_wrong": "other exercise",
+  "correct_id": "Freehand_Jump_Squat",
+  "done": true
+ },
+ {
+  "part": "sample",
+  "name": "Kettlebell Overhead Press",
+  "name_norm": "kettlebell overhead press",
+  "auto_id": "One-Arm_Kettlebell_Push_Press",
+  "verdict": "wrong",
+  "reason_wrong": "other exercise",
+  "correct_id": "Two-Arm_Kettlebell_Military_Press",
+  "done": true
+ },
+ {
+  "part": "sample",
+  "name": "Kettlebell Upright Row",
+  "name_norm": "kettlebell upright row",
+  "auto_id": "Alternating_Renegade_Row",
+  "verdict": "wrong",
+  "reason_wrong": "other exercise",
+  "correct_id": "",
+  "done": false
+ },
+ {
+  "part": "sample",
+  "name": "Leg Raises on Pull-Up Bar",
+  "name_norm": "leg raises on pull-up bar",
+  "auto_id": "Pullups",
+  "verdict": "wrong",
+  "reason_wrong": "other exercise",
+  "correct_id": "Hanging_Leg_Raise",
+  "done": true
+ },
+ {
+  "part": "sample",
+  "name": "Overhead Triceps Extension",
+  "name_norm": "overhead triceps extension",
+  "auto_id": "Sled_Overhead_Triceps_Extension",
+  "verdict": "wrong",
+  "reason_wrong": "other exercise",
+  "correct_id": "Triceps_Overhead_Extension_with_Rope",
+  "done": true
+ },
+ {
+  "part": "sample",
+  "name": "Pull-Up (Assisted if needed)",
+  "name_norm": "pull-up assisted if needed",
+  "auto_id": "Pullups",
+  "verdict": "right",
+  "reason_wrong": "",
+  "correct_id": "",
+  "done": true
+ },
+ {
+  "part": "sample",
+  "name": "Push-Ups",
+  "name_norm": "push-ups",
+  "auto_id": "Pushups",
+  "verdict": "right",
+  "reason_wrong": "",
+  "correct_id": "",
+  "done": true
+ },
+ {
+  "part": "sample",
+  "name": "Russian Twist",
+  "name_norm": "russian twist",
+  "auto_id": "Russian_Twist",
+  "verdict": "right",
+  "reason_wrong": "",
+  "correct_id": "",
+  "done": true
+ },
+ {
+  "part": "sample",
+  "name": "Side Plank Hold",
+  "name_norm": "side plank hold",
+  "auto_id": "Plank",
+  "verdict": "wrong",
+  "reason_wrong": "other exercise",
+  "correct_id": "",
+  "done": false
+ },
+ {
+  "part": "sample",
+  "name": "Side Plank with Arm Raise",
+  "name_norm": "side plank with arm raise",
+  "auto_id": "Plank",
+  "verdict": "wrong",
+  "reason_wrong": "not in dataset",
+  "correct_id": "",
+  "done": true
+ },
+ {
+  "part": "sample",
+  "name": "Single-leg squat",
+  "name_norm": "single-leg squat",
+  "auto_id": "Barbell_Squat",
+  "verdict": "wrong",
+  "reason_wrong": "other exercise",
+  "correct_id": "",
+  "done": false
+ },
+ {
+  "part": "sample",
+  "name": "Tricep dips using a chair",
+  "name_norm": "tricep dips using a chair",
+  "auto_id": "Dips_-_Triceps_Version",
+  "verdict": "wrong",
+  "reason_wrong": "other exercise",
+  "correct_id": "Bench_Dips",
+  "done": true
+ },
+ {
+  "part": "sample",
+  "name": "Tricep Dips (using a sturdy chair)",
+  "name_norm": "tricep dips using a sturdy chair",
+  "auto_id": "Dips_-_Triceps_Version",
+  "verdict": "wrong",
+  "reason_wrong": "other exercise",
+  "correct_id": "Bench_Dips",
+  "done": true
+ },
+ {
+  "part": "sample",
+  "name": "Tricep Push-Ups",
+  "name_norm": "tricep push-ups",
+  "auto_id": "Pushups",
+  "verdict": "wrong",
+  "reason_wrong": "other exercise",
+  "correct_id": "Push-Ups_-_Close_Triceps_Position",
+  "done": true
+ },
+ {
+  "part": "sample",
+  "name": "Triceps Dips",
+  "name_norm": "triceps dips",
+  "auto_id": "Dips_-_Triceps_Version",
+  "verdict": "right",
+  "reason_wrong": "",
+  "correct_id": "",
+  "done": true
+ }
+]
