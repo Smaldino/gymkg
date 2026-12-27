@@ -1,5 +1,7 @@
 """Step 5.4 - build the page for the hand check of system-4 links (D59, parts 2 and 3).
 
+Version 5 · 2026-12-27 · --violations-only: part 2 only, no random sample (D65, lean test check; the linker's
+            accuracy on non-violating links is the dev estimate)
 Version 4 · 2026-12-23 · --open: a page with only the cards still unanswered in eval/llm_link_check_<set>.json
 Version 3 · 2026-12-23 · pictures shown whole (no cropping), tap to open full size
 Version 2 · 2026-12-23 · pictures of the linked exercise (and of the exercise to replace) on every card
@@ -19,10 +21,11 @@ uses every checked pair instead of the automatic link, and score_systems.py resc
 Run from the project folder, after read_answers.py:
     uv run python src/evaluation/make_link_check.py          # dev set
     uv run python src/evaluation/make_link_check.py --open   # only the cards not finished yet
+    uv run python src/evaluation/make_link_check.py --set test --violations-only   # M6 (D65)
 Writes  eval/llm_link_check_<set>.html  (with --open: eval/llm_link_check_<set>_open.html, whose answers
         are saved as llm_link_check_<set>_open.json; read_answers.py reads both files)
 """
-__version__ = "4"
+__version__ = "5"
 
 import argparse
 import csv
@@ -54,6 +57,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--set", choices=["dev", "test"], default="dev")
     ap.add_argument("--open", action="store_true", help="only the cards not finished in the saved answers")
+    ap.add_argument("--violations-only", action="store_true", help="part 2 only, no random sample (D65)")
     a = ap.parse_args()
     g = graph()
     qs = {q["id"]: q for q in questions(a.set)}
@@ -103,7 +107,7 @@ def main() -> None:
     viol = [c for c in pairs.values() if c["violation"]]
     others = sorted((c for c in pairs.values() if not c["violation"]), key=lambda c: (c["name_norm"], c["auto_id"]))
     rnd = random.Random(SEED)
-    sample = rnd.sample(others, min(SAMPLE, len(others)))
+    sample = [] if a.violations_only else rnd.sample(others, min(SAMPLE, len(others)))
     cards = [dict(c, part="violation") for c in sorted(viol, key=lambda c: c["name_norm"])] + \
             [dict(c, part="sample") for c in sorted(sample, key=lambda c: c["name_norm"])]
     names = sorted((g.ex[x]["name"], x) for x in g.ex)
