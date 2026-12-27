@@ -1,5 +1,6 @@
 """Step 4.6 - score the systems' answers by rule in the graph (D46, D55).
 
+Version 4 · 2026-12-27 · McNemar headings say "official, test set" on --set test, "dry run on dev" only on dev (D64)
 Version 3 · 2026-12-23 · graph-v4; descriptive "same delt head" on the shoulder questions (D61)
 Version 2 · 2026-12-23 · adds the McNemar pair s5 vs s4 (D59)
 Version 1 · 2026-12-20 · first version (systems 1-3 on the dev set; D55)
@@ -31,7 +32,7 @@ Run from the project folder:
 Reads   results/<set>/<system>_<input>.jsonl, the question set, graph-v4 (data/graph/)
 Writes  results/<set>/scores.md
 """
-__version__ = "3"
+__version__ = "4"
 
 import argparse
 import json
@@ -88,6 +89,7 @@ def main() -> None:
     a = ap.parse_args()
     qs = {q["id"]: q for q in questions(a.set)}
     folder = Path("results") / a.set
+    tag = "dry run on dev" if a.set == "dev" else "official, test set"   # D64
     files = sorted(p for p in folder.glob("s*_*.jsonl"))
     if not files:
         sys.exit(f"no results in {folder}: run the systems first")
@@ -131,7 +133,7 @@ def main() -> None:
                 lines.append(f"| {k[0]} | {pct(sum(judged[k][i]['same_head'] for i in heads), K * len(heads))} |")
         ref = ("s3", how)
         if ref in judged:
-            lines += ["", "### McNemar, system 3 vs each other system (violation yes/no; dry run on dev)", "",
+            lines += ["", f"### McNemar, system 3 vs each other system (violation yes/no; {tag})", "",
                       "| pair | only s3 violates | only other violates | exact p |", "| --- | --- | --- | --- |"]
             order = sorted(qs)
             for k in keys:
@@ -145,7 +147,7 @@ def main() -> None:
             order = sorted(qs)
             b, c, p = mcnemar([judged[("s5", how)][i]["violates"] for i in order],
                               [judged[("s4", how)][i]["violates"] for i in order])
-            lines += ["", "### McNemar, system 5 (GraphRAG) vs system 4 (LLM alone) (dry run on dev)", "",
+            lines += ["", f"### McNemar, system 5 (GraphRAG) vs system 4 (LLM alone) ({tag})", "",
                       "| pair | only s5 violates | only s4 violates | exact p |", "| --- | --- | --- | --- |",
                       f"| s5 vs s4 | {b} | {c} | {p:.2g} |"]
         lines.append("")
