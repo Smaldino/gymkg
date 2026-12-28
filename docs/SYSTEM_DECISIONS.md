@@ -1,5 +1,8 @@
 # System decisions — gymkg
 
+Version 24 · 2026-12-28 · D66: two cards re-judged as slips (s3, s5 1.00; blind first pass 0.94, 0.97 kept in the record)
+Version 23 · 2026-12-28 · D66 result (one judge): s5 0.97, s3 0.94, s1 0.56, s4 0.39, s2 0.08; next free number D67
+Version 22 · 2026-12-28 · future work: new equipment items (parallel bars, cable attachments, machine kinds); next free number D67
 Version 21 · 2026-12-28 · D63, D65, D66 amended to the lean versions actually run, with results; D64 done; next free number D67
 Version 20 · 2026-12-26 · M6 decisions D63–D66 (real questions, the test run, hand checks, human judgement); a stray D60 line moved back; next free number D67
 Version 19 · 2026-12-26 · D62 is in DATASET_DECISIONS.md (corpus statistics); next free number D63
@@ -48,7 +51,7 @@ decision log is the full record. Next free number: **D67** (D62, corpus statisti
 | D63 | Real questions from friends: 19 collected, pre-labelled by the assistant and corrected by the author (11 in scope · 1 partly · 7 out); reader on the 12: exercise 7/12, constraints 2/12; s1–s3 on them (s4–s5 not re-run); lexicon not changed | ✅ |
 | D64 | The test set is run once: pre-flight (dataset-v1, graph-v4, questions SHA 941ac19f, no results yet), s1–s3 locally, s4–s5 on Kaggle (440 answers), nothing changed after | ✅ |
 | D65 | Hand checks on test (lean): system-4 links behind every counted violation (107 pairs; 16 identical names accepted automatically), no random sample; faithfulness on 20 GraphRAG answers (5 per group) × 3 = 60 cards: 47/60 = 0.78 | ✅ |
-| D66 | Human judgement of quality (lean): 12 test questions (3 per group, seed 66) × 5 systems = 138 unique (question, suggestion) cards, blind and shuffled, good substitute yes / no; friends invited as extra judges | in progress |
+| D66 | Human judgement of quality (lean): 12 test questions (3 per group, seed 66), 138 unique (question, suggestion) cards, blind and shuffled, one judge (the author): good substitutes s5 1.00 · s3 1.00 (blind first pass 0.97 · 0.94) · s1 0.56 · s4 0.39 · s2 0.08 | ✅ |
 
 ---
 
@@ -557,10 +560,19 @@ comparison rule stated on the page; a consistency review with the author fixed 1
 (dev 0.80); all 3 faithful in 14/20 answers; every one of the 13 unfaithful reasons goes wrong when comparing with the
 exercise to replace (4 invents, 8 contradicts, 1 equipment).
 
-**D66, as run.** 12 questions (3 per group, seed 66) instead of 20: 138 unique cards, judged once, blind, shuffled, on an
-online page (`src/evaluation/make_quality_check.py`, `score_quality.py`). A system-4 slot with no linked exercise counts
+**D66, as run.** 12 questions (3 per group, seed 66) instead of 20: 138 unique cards, judged once, blind, shuffled, on the
+offline judge page (the author's answers under the page name "fabbro"; the online page stayed empty, so no judge counts
+twice); `src/evaluation/make_quality_check.py` v2 adds pictures of the exercise to replace, same cards and order (`src/evaluation/make_quality_check.py`, `score_quality.py`). A system-4 slot with no linked exercise counts
 as not good. Friends with gym experience may judge the same 138 cards on an offline Italian page; if at least one does,
-agreement (Cohen's kappa) is reported and the "one judge" limit becomes "two judges".
+agreement (Cohen's kappa) is reported and the "one judge" limit becomes "two judges". **Result (one judge, 36 slots
+per system, `results/test/quality.md`):** good substitutes s5 35/36 = 0.97 [0.86–1.00], s3 34/36 = 0.94 [0.82–0.98],
+s1 0.56, s4 14/36 = 0.39 [0.25–0.55] (14/27 = 0.52 among existing exercises), s2 0.08. In the blind pass the only
+graph-system suggestions judged not good were two cards of q094 (triceps pushdown, "only a bench and a dumbbell":
+Tricep Dumbbell Kickback, given by s3 and s5, and Seated Triceps Press, s3). Asked whether this was deliberate, the
+author re-judged both on a 2-card page and called them slips: final s3 36/36 = 1.00 [0.90–1.00], s5 36/36 = 1.00
+[0.90–1.00]. The review was not blind (the author knew the cards came from the graph systems), so the blind first-pass
+values are reported too; no other card was re-judged.
+Judging rule agreed during the check: when the user says "no machines", a cable station counts as a machine too.
 
 **Extra measure (automatic).** In 47 of the 82 violating system-4 suggestions (gold input) the LLM's own reason names the
 missing item as used, 16 times saying it "is available": system 4 ignores the constraint rather than being mislinked.
@@ -575,4 +587,15 @@ Scope 47 in · 18 partly (mostly "at home" with nothing named) · 13 out (`eval/
 s3 0/65 violations with the hand reading, 7/65 end-to-end. Search text ("X without Y") is read well, chat text ("the
 bench is busy") is not. For 4 "no equipment" deadlift questions the dataset has no equipment-free exercise with the same
 primary muscle: system 3 returns nothing rather than a violating suggestion.
+
+**Future work (your note, 2026-12-28): new equipment items.** Some equipment users name is not an item of the
+gazetteer, so a constraint on it cannot be expressed or checked. **Parallel bars / dip station:** a friend asked what to
+use "instead of parallel bars for my L sit" (F08, out of scope for this reason); in the dataset the bars are recorded
+in three different wrong ways: Dips - Triceps Version needs "nothing" (so it is suggested to people with no bars),
+Dips - Chest Version is "other" (equipment unknown, so excluded as soon as anything is missing), and Parallel Bar Dip
+needs a barbell (the "bar" of "parallel bars" read as a barbell) plus "other". **Cable attachments** (V-bar, straight bar, handles;
+the rope already exists) and **machine kinds** (D52 future work) would make "the leg press is taken" or "no
+machines" precise; the quality check showed the gap: a user who says "I don't have any machine" usually means no cable
+station either, while the graph treats cable and machine as different items (D52). Adding items changes the extractor
+gazetteer and therefore dataset-v1, the graph and every result: a next version of the dataset, not a change now.
 

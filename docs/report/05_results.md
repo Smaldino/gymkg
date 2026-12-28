@@ -2,7 +2,7 @@
 Report section 5 · Results and error analysis — draft v1 · 2026-12-28 (milestone 6)
 Numbers from results/test/scores.md, faithfulness.md, s4_self_named.md, results/friends/scores.md and
 score_reader.py on eval/friends_questions.jsonl (SYSTEM_DECISIONS.md, D63–D66 and the M6 amendments).
-TODO before M7: §5.3 quality table (score_quality.py, after the hand judgement). Moved into the CEUR template in M7,
+§5.3 filled 2026-12-28 (score_quality.py, one judge). Moved into the CEUR template in M7,
 where the whole report is cut to 6 pages.
 -->
 
@@ -57,8 +57,27 @@ chosen exercise correctly and over-generalises the comparison.
 
 ## 5.3 Are the suggestions good substitutes?
 
-*TODO (D66): quality table from `score_quality.py`: share of good substitutes per system on 12 questions × 3 slots,
-one judge (the author) and, if they answer, the friends, with Cohen's kappa.*
+| System | good substitutes (36 slots) | good among existing suggestions |
+| --- | --- | --- |
+| s1 random | 0.56 [0.40–0.70] | 0.56 |
+| s2 dense | 0.08 [0.03–0.22] | 0.08 |
+| s3 graph | **1.00** [0.90–1.00] | 1.00 |
+| s4 LLM alone | 0.39 [0.25–0.55] | 0.52 [0.34–0.69] |
+| s5 GraphRAG | **1.00** [0.90–1.00] | 1.00 |
+
+*Table: share of suggestion slots judged a good substitute for the user, with the equipment they have; 12 test
+questions (3 per group), 138 distinct (question, exercise) pairs judged once, blind and shuffled, by one judge (the
+author). A system-4 slot with no dataset exercise counts as not good.*
+
+Human judgement gives the same ranking as the automatic checks. Every suggestion of the two graph systems was judged
+acceptable. In the blind pass the judge had rejected two of them (a triceps kickback and a seated triceps press for a
+pushdown, with only a bench and a dumbbell); asked about them, he called both slips and changed them. Because this
+review happened after he knew the two cards came from the graph systems, we also give the blind first-pass values:
+0.94 for system 3 and 0.97 for GraphRAG. The LLM alone is acceptable in about half of the suggestions that exist, and in
+0.39 of all slots, because a quarter of its slots are not dataset exercises. GraphRAG's re-ranking does not choose better
+exercises than system 3 here; its value is the explanation, not the choice. Dense retrieval, which keeps the equipment
+of the exercise to replace, is almost never usable. With one judge and 36 slots per system, the intervals are wide; the judge's two notes on dips point to the dataset's
+equipment errors (parallel bars recorded as a barbell).
 
 ## 5.4 Real users
 

@@ -12,7 +12,11 @@
    "movement": "hinge",
    "type": "compound",
    "force": "pull",
-   "needs": "barbell"
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Deadlift/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Deadlift/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Weighted_Ball_Hyperextension",
@@ -45,7 +49,11 @@
    "movement": "arm_isolation",
    "type": "isolation",
    "force": "push",
-   "needs": "cable"
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Triceps_Pushdown_-_V-Bar_Attachment",
@@ -77,7 +85,11 @@
    "movement": "fly",
    "type": "isolation",
    "force": "push",
-   "needs": "bench, dumbbell"
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Flyes/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Flyes/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Single-Arm_Cable_Crossover",
@@ -110,7 +122,11 @@
    "movement": "press_flat",
    "type": "compound",
    "force": "push",
-   "needs": "bench, dumbbell"
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+   ]
   },
   "suggested": {
    "id": "One-Arm_Flat_Bench_Dumbbell_Flye",
@@ -142,7 +158,11 @@
    "movement": "press_flat",
    "type": "compound",
    "force": "push",
-   "needs": "bench, dumbbell"
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Pushups_Close_and_Wide_Hand_Positions",
@@ -175,7 +195,11 @@
    "movement": "fly",
    "type": "isolation",
    "force": "push",
-   "needs": "bench, dumbbell"
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Flyes/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Flyes/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Low_Cable_Crossover",
@@ -208,7 +232,11 @@
    "movement": "squat",
    "type": "compound",
    "force": "push",
-   "needs": "machine"
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hack_Squat/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hack_Squat/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Lying_Machine_Squat",
@@ -241,7 +269,11 @@
    "movement": "pull_horizontal",
    "type": "compound",
    "force": "pull",
-   "needs": "barbell"
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Bent_Over_Two-Dumbbell_Row",
@@ -275,7 +307,11 @@
    "movement": "pull_horizontal",
    "type": "compound",
    "force": "pull",
-   "needs": "barbell"
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Upright_Barbell_Row",
@@ -307,7 +343,11 @@
    "movement": "fly",
    "type": "isolation",
    "force": "push",
-   "needs": "bench, dumbbell"
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Flyes/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Flyes/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Leverage_Chest_Press",
@@ -339,7 +379,11 @@
    "movement": "pull_horizontal",
    "type": "compound",
    "force": "pull",
-   "needs": "bench, dumbbell"
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Bodyweight_Mid_Row",
@@ -371,7 +415,11 @@
    "movement": "pull_horizontal",
    "type": "compound",
    "force": "pull",
-   "needs": "bench, dumbbell"
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/1.jpg"
+   ]
   },
   "suggested": {
    "id": "One_Arm_Dumbbell_Bench_Press",
@@ -403,7 +451,11 @@
    "movement": "press_flat",
    "type": "compound",
    "force": "push",
-   "needs": "bench, dumbbell"
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Dumbbell_Floor_Press",
@@ -435,7 +487,11 @@
    "movement": "press_flat",
    "type": "compound",
    "force": "push",
-   "needs": "bench, dumbbell"
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Low_Cable_Crossover",
@@ -467,7 +523,11 @@
    "movement": "squat",
    "type": "compound",
    "force": "push",
-   "needs": "machine"
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hack_Squat/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hack_Squat/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Leg_Press",
@@ -499,7 +559,11 @@
    "movement": "fly",
    "type": "isolation",
    "force": "push",
-   "needs": "cable"
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Clock_Push-Up",
@@ -531,7 +595,11 @@
    "movement": "press_flat",
    "type": "compound",
    "force": "push",
-   "needs": "bench, dumbbell"
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Incline_Push-Up",
@@ -563,7 +631,11 @@
    "movement": "pull_horizontal",
    "type": "compound",
    "force": "pull",
-   "needs": "bench, dumbbell"
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Seated_Cable_Rows",
@@ -595,7 +667,11 @@
    "movement": "squat",
    "type": "compound",
    "force": "push",
-   "needs": "machine"
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hack_Squat/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hack_Squat/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Squats_-_With_Bands",
@@ -627,7 +703,11 @@
    "movement": "press_flat",
    "type": "compound",
    "force": "push",
-   "needs": "barbell, bench, rack"
+   "needs": "barbell, bench, rack",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Reverse_Triceps_Bench_Press",
@@ -659,7 +739,11 @@
    "movement": "arm_isolation",
    "type": "isolation",
    "force": "push",
-   "needs": "cable"
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Floor_Press",
@@ -691,7 +775,11 @@
    "movement": "fly",
    "type": "isolation",
    "force": "push",
-   "needs": "cable"
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Push_Up_to_Side_Plank",
@@ -723,7 +811,11 @@
    "movement": "press_flat",
    "type": "compound",
    "force": "push",
-   "needs": "bench, dumbbell"
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Incline_Dumbbell_Press",
@@ -755,7 +847,11 @@
    "movement": "fly",
    "type": "isolation",
    "force": "push",
-   "needs": "cable"
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Chin-Up",
@@ -787,7 +883,11 @@
    "movement": "press_flat",
    "type": "compound",
    "force": "push",
-   "needs": "bench, dumbbell"
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Floor_Press",
@@ -819,7 +919,11 @@
    "movement": "hinge",
    "type": "compound",
    "force": "pull",
-   "needs": "barbell"
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Deadlift/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Deadlift/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Deficit_Deadlift",
@@ -851,7 +955,11 @@
    "movement": "arm_isolation",
    "type": "isolation",
    "force": "pull",
-   "needs": "dumbbell"
+   "needs": "dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Zottman_Curl",
@@ -883,7 +991,11 @@
    "movement": "press_flat",
    "type": "compound",
    "force": "push",
-   "needs": "barbell, bench, rack"
+   "needs": "barbell, bench, rack",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Incline_Push-Up",
@@ -915,7 +1027,11 @@
    "movement": "hinge",
    "type": "compound",
    "force": "pull",
-   "needs": "barbell"
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Deadlift/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Deadlift/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Hyperextensions_With_No_Hyperextension_Bench",
@@ -948,7 +1064,11 @@
    "movement": "arm_isolation",
    "type": "isolation",
    "force": "pull",
-   "needs": "dumbbell"
+   "needs": "dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Barbell_Curl",
@@ -982,7 +1102,11 @@
    "movement": "fly",
    "type": "isolation",
    "force": "pull",
-   "needs": "machine"
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Dumbbell_Flyes",
@@ -1015,7 +1139,11 @@
    "movement": "fly",
    "type": "isolation",
    "force": "push",
-   "needs": "bench, dumbbell"
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Flyes/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Flyes/1.jpg"
+   ]
   },
   "suggested": {
    "id": "One-Arm_Flat_Bench_Dumbbell_Flye",
@@ -1047,7 +1175,11 @@
    "movement": "press_flat",
    "type": "compound",
    "force": "push",
-   "needs": "bench, dumbbell"
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Pushups",
@@ -1081,7 +1213,11 @@
    "movement": "press_flat",
    "type": "compound",
    "force": "push",
-   "needs": "bench, dumbbell"
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Machine_Bench_Press",
@@ -1113,7 +1249,11 @@
    "movement": "pull_horizontal",
    "type": "compound",
    "force": "pull",
-   "needs": "bench, dumbbell"
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Bent_Over_Barbell_Row",
@@ -1146,7 +1286,11 @@
    "movement": "fly",
    "type": "isolation",
    "force": "push",
-   "needs": "bench, dumbbell"
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Flyes/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Flyes/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Cable_Crossover",
@@ -1179,7 +1323,11 @@
    "movement": "pull_horizontal",
    "type": "compound",
    "force": "pull",
-   "needs": "bench, dumbbell"
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Reverse_Flyes",
@@ -1211,7 +1359,11 @@
    "movement": "squat",
    "type": "compound",
    "force": "push",
-   "needs": "machine"
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hack_Squat/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hack_Squat/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Goblet_Squat",
@@ -1243,7 +1395,11 @@
    "movement": "fly",
    "type": "isolation",
    "force": "push",
-   "needs": "cable"
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Leverage_Decline_Chest_Press",
@@ -1275,7 +1431,11 @@
    "movement": "hinge",
    "type": "compound",
    "force": "pull",
-   "needs": "barbell"
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Deadlift/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Deadlift/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Stiff-Legged_Barbell_Deadlift",
@@ -1307,7 +1467,11 @@
    "movement": "squat",
    "type": "compound",
    "force": "push",
-   "needs": "machine"
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hack_Squat/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hack_Squat/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Plie_Dumbbell_Squat",
@@ -1339,7 +1503,11 @@
    "movement": "hinge",
    "type": "compound",
    "force": "pull",
-   "needs": "barbell"
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Deadlift/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Deadlift/1.jpg"
+   ]
   },
   "suggested": {
    "id": "One-Arm_Side_Deadlift",
@@ -1371,7 +1539,11 @@
    "movement": "squat",
    "type": "compound",
    "force": "push",
-   "needs": "machine"
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hack_Squat/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hack_Squat/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Barbell_Bench_Press_-_Medium_Grip",
@@ -1403,7 +1575,11 @@
    "movement": "hinge",
    "type": "compound",
    "force": "pull",
-   "needs": "barbell"
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Deadlift/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Deadlift/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Rack_Pulls",
@@ -1435,7 +1611,11 @@
    "movement": "press_flat",
    "type": "compound",
    "force": "push",
-   "needs": "bench, dumbbell"
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Pushups_Close_and_Wide_Hand_Positions",
@@ -1468,7 +1648,11 @@
    "movement": "fly",
    "type": "isolation",
    "force": "push",
-   "needs": "cable"
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Incline_Cable_Flye",
@@ -1500,7 +1684,11 @@
    "movement": "press_flat",
    "type": "compound",
    "force": "push",
-   "needs": "bench, dumbbell"
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Push_Up_to_Side_Plank",
@@ -1532,7 +1720,11 @@
    "movement": "fly",
    "type": "isolation",
    "force": "pull",
-   "needs": "machine"
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Bent_Over_Barbell_Row",
@@ -1564,7 +1756,11 @@
    "movement": "hinge",
    "type": "compound",
    "force": "pull",
-   "needs": "barbell"
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Deadlift/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Deadlift/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Seated_Cable_Rows",
@@ -1596,7 +1792,11 @@
    "movement": "press_flat",
    "type": "compound",
    "force": "push",
-   "needs": "barbell, bench, rack"
+   "needs": "barbell, bench, rack",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Parallel_Bar_Dip",
@@ -1628,7 +1828,11 @@
    "movement": "press_flat",
    "type": "compound",
    "force": "push",
-   "needs": "bench, dumbbell"
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Bench_Press_-_With_Bands",
@@ -1660,7 +1864,11 @@
    "movement": "arm_isolation",
    "type": "isolation",
    "force": "push",
-   "needs": "cable"
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Dumbbell_Shoulder_Press",
@@ -1692,7 +1900,11 @@
    "movement": "press_flat",
    "type": "compound",
    "force": "push",
-   "needs": "bench, dumbbell"
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Incline_Dumbbell_Press",
@@ -1724,7 +1936,11 @@
    "movement": "press_flat",
    "type": "compound",
    "force": "push",
-   "needs": "bench, dumbbell"
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Machine_Bench_Press",
@@ -1756,7 +1972,11 @@
    "movement": "fly",
    "type": "isolation",
    "force": "push",
-   "needs": "cable"
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Front_Raise_And_Pullover",
@@ -1788,7 +2008,11 @@
    "movement": "squat",
    "type": "compound",
    "force": "push",
-   "needs": "machine"
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hack_Squat/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hack_Squat/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Narrow_Stance_Hack_Squats",
@@ -1820,7 +2044,11 @@
    "movement": "fly",
    "type": "isolation",
    "force": "push",
-   "needs": "cable"
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Bent_Over_Barbell_Row",
@@ -1852,7 +2080,11 @@
    "movement": "pull_horizontal",
    "type": "compound",
    "force": "pull",
-   "needs": "barbell"
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Lying_T-Bar_Row",
@@ -1884,7 +2116,11 @@
    "movement": "arm_isolation",
    "type": "isolation",
    "force": "pull",
-   "needs": "dumbbell"
+   "needs": "dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Seated_Dumbbell_Inner_Biceps_Curl",
@@ -1916,7 +2152,11 @@
    "movement": "press_flat",
    "type": "compound",
    "force": "push",
-   "needs": "bench, dumbbell"
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Incline_Dumbbell_Bench_With_Palms_Facing_In",
@@ -1948,7 +2188,11 @@
    "movement": "press_flat",
    "type": "compound",
    "force": "push",
-   "needs": "barbell, bench, rack"
+   "needs": "barbell, bench, rack",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Incline_Push-Up_Close-Grip",
@@ -1980,7 +2224,11 @@
    "movement": "pull_horizontal",
    "type": "compound",
    "force": "pull",
-   "needs": "barbell"
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Smith_Machine_Bent_Over_Row",
@@ -2012,7 +2260,11 @@
    "movement": "pull_horizontal",
    "type": "compound",
    "force": "pull",
-   "needs": "bench, dumbbell"
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Sled_Row",
@@ -2044,7 +2296,11 @@
    "movement": "squat",
    "type": "compound",
    "force": "push",
-   "needs": "machine"
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hack_Squat/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hack_Squat/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Dumbbell_Squat",
@@ -2076,7 +2332,11 @@
    "movement": "pull_horizontal",
    "type": "compound",
    "force": "pull",
-   "needs": "bench, dumbbell"
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Smith_Machine_Bent_Over_Row",
@@ -2108,7 +2368,11 @@
    "movement": "press_flat",
    "type": "compound",
    "force": "push",
-   "needs": "barbell, bench, rack"
+   "needs": "barbell, bench, rack",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Dumbbell_Bench_Press",
@@ -2140,7 +2404,11 @@
    "movement": "fly",
    "type": "isolation",
    "force": "pull",
-   "needs": "machine"
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Machine_Bench_Press",
@@ -2172,7 +2440,11 @@
    "movement": "press_flat",
    "type": "compound",
    "force": "push",
-   "needs": "bench, dumbbell"
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Cable_Crossover",
@@ -2204,7 +2476,11 @@
    "movement": "arm_isolation",
    "type": "isolation",
    "force": "push",
-   "needs": "cable"
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Bench_Dips",
@@ -2236,7 +2512,11 @@
    "movement": "fly",
    "type": "isolation",
    "force": "push",
-   "needs": "cable"
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Pushups_Close_and_Wide_Hand_Positions",
@@ -2269,7 +2549,11 @@
    "movement": "fly",
    "type": "isolation",
    "force": "pull",
-   "needs": "machine"
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Cable_Crossover",
@@ -2301,7 +2585,11 @@
    "movement": "arm_isolation",
    "type": "isolation",
    "force": "pull",
-   "needs": "dumbbell"
+   "needs": "dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Reverse_Barbell_Curl",
@@ -2334,7 +2622,11 @@
    "movement": "hinge",
    "type": "compound",
    "force": "pull",
-   "needs": "barbell"
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Deadlift/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Deadlift/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Reverse_Band_Deadlift",
@@ -2366,7 +2658,11 @@
    "movement": "press_flat",
    "type": "compound",
    "force": "push",
-   "needs": "bench, dumbbell"
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Decline_Dumbbell_Bench_Press",
@@ -2398,7 +2694,11 @@
    "movement": "press_flat",
    "type": "compound",
    "force": "push",
-   "needs": "barbell, bench, rack"
+   "needs": "barbell, bench, rack",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Body-Up",
@@ -2430,7 +2730,11 @@
    "movement": "pull_horizontal",
    "type": "compound",
    "force": "pull",
-   "needs": "bench, dumbbell"
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Straight-Arm_Dumbbell_Pullover",
@@ -2462,7 +2766,11 @@
    "movement": "fly",
    "type": "isolation",
    "force": "push",
-   "needs": "bench, dumbbell"
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Flyes/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Flyes/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Dips_-_Chest_Version",
@@ -2494,7 +2802,11 @@
    "movement": "pull_horizontal",
    "type": "compound",
    "force": "pull",
-   "needs": "barbell"
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Band_Pull_Apart",
@@ -2526,7 +2838,11 @@
    "movement": "arm_isolation",
    "type": "isolation",
    "force": "pull",
-   "needs": "dumbbell"
+   "needs": "dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Wide-Grip_Standing_Barbell_Curl",
@@ -2558,7 +2874,11 @@
    "movement": "arm_isolation",
    "type": "isolation",
    "force": "push",
-   "needs": "cable"
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Standing_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension",
@@ -2591,7 +2911,11 @@
    "movement": "arm_isolation",
    "type": "isolation",
    "force": "pull",
-   "needs": "dumbbell"
+   "needs": "dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Seated_Dumbbell_Curl",
@@ -2623,7 +2947,11 @@
    "movement": "pull_horizontal",
    "type": "compound",
    "force": "pull",
-   "needs": "barbell"
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Reverse_Grip_Bent-Over_Rows",
@@ -2655,7 +2983,11 @@
    "movement": "fly",
    "type": "isolation",
    "force": "push",
-   "needs": "cable"
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Dumbbell_Bench_Press_with_Neutral_Grip",
@@ -2687,7 +3019,11 @@
    "movement": "press_flat",
    "type": "compound",
    "force": "push",
-   "needs": "barbell, bench, rack"
+   "needs": "barbell, bench, rack",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Pushups",
@@ -2719,7 +3055,11 @@
    "movement": "squat",
    "type": "compound",
    "force": "push",
-   "needs": "machine"
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hack_Squat/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hack_Squat/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Dumbbell_Step_Ups",
@@ -2751,7 +3091,11 @@
    "movement": "pull_horizontal",
    "type": "compound",
    "force": "pull",
-   "needs": "barbell"
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Dumbbell_Incline_Row",
@@ -2783,7 +3127,11 @@
    "movement": "press_flat",
    "type": "compound",
    "force": "push",
-   "needs": "bench, dumbbell"
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Incline_Dumbbell_Bench_With_Palms_Facing_In",
@@ -2815,7 +3163,11 @@
    "movement": "fly",
    "type": "isolation",
    "force": "push",
-   "needs": "cable"
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Dips_-_Triceps_Version",
@@ -2847,7 +3199,11 @@
    "movement": "pull_horizontal",
    "type": "compound",
    "force": "pull",
-   "needs": "barbell"
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/1.jpg"
+   ]
   },
   "suggested": {
    "id": "One-Arm_Dumbbell_Row",
@@ -2880,7 +3236,11 @@
    "movement": "arm_isolation",
    "type": "isolation",
    "force": "push",
-   "needs": "cable"
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Standing_Dumbbell_Triceps_Extension",
@@ -2913,7 +3273,11 @@
    "movement": "press_flat",
    "type": "compound",
    "force": "push",
-   "needs": "bench, dumbbell"
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Decline_Dumbbell_Bench_Press",
@@ -2945,7 +3309,11 @@
    "movement": "fly",
    "type": "isolation",
    "force": "pull",
-   "needs": "machine"
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Plyo_Kettlebell_Pushups",
@@ -2977,7 +3345,11 @@
    "movement": "pull_horizontal",
    "type": "compound",
    "force": "pull",
-   "needs": "bench, dumbbell"
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Bent_Over_Two-Dumbbell_Row",
@@ -3011,7 +3383,11 @@
    "movement": "arm_isolation",
    "type": "isolation",
    "force": "pull",
-   "needs": "dumbbell"
+   "needs": "dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Alternate_Hammer_Curl",
@@ -3043,7 +3419,11 @@
    "movement": "press_flat",
    "type": "compound",
    "force": "push",
-   "needs": "barbell, bench, rack"
+   "needs": "barbell, bench, rack",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Dip_Machine",
@@ -3075,7 +3455,11 @@
    "movement": "fly",
    "type": "isolation",
    "force": "pull",
-   "needs": "machine"
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Bench_Press_-_With_Bands",
@@ -3107,7 +3491,11 @@
    "movement": "hinge",
    "type": "compound",
    "force": "pull",
-   "needs": "barbell"
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Deadlift/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Deadlift/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Standing_Military_Press",
@@ -3139,7 +3527,11 @@
    "movement": "press_flat",
    "type": "compound",
    "force": "push",
-   "needs": "barbell, bench, rack"
+   "needs": "barbell, bench, rack",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Push-Ups_-_Close_Triceps_Position",
@@ -3171,7 +3563,11 @@
    "movement": "arm_isolation",
    "type": "isolation",
    "force": "push",
-   "needs": "cable"
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Seated_Triceps_Press",
@@ -3203,7 +3599,11 @@
    "movement": "press_flat",
    "type": "compound",
    "force": "push",
-   "needs": "barbell, bench, rack"
+   "needs": "barbell, bench, rack",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Lying_Close-Grip_Barbell_Triceps_Press_To_Chin",
@@ -3235,7 +3635,11 @@
    "movement": "pull_horizontal",
    "type": "compound",
    "force": "pull",
-   "needs": "barbell"
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Inverted_Row_with_Straps",
@@ -3267,7 +3671,11 @@
    "movement": "fly",
    "type": "isolation",
    "force": "pull",
-   "needs": "machine"
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Single-Arm_Cable_Crossover",
@@ -3300,7 +3708,11 @@
    "movement": "arm_isolation",
    "type": "isolation",
    "force": "push",
-   "needs": "cable"
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Triceps_Pushdown_-_Rope_Attachment",
@@ -3332,7 +3744,11 @@
    "movement": "fly",
    "type": "isolation",
    "force": "pull",
-   "needs": "machine"
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Leg-Over_Floor_Press",
@@ -3364,7 +3780,11 @@
    "movement": "hinge",
    "type": "compound",
    "force": "pull",
-   "needs": "barbell"
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Deadlift/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Deadlift/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Pullups",
@@ -3396,7 +3816,11 @@
    "movement": "arm_isolation",
    "type": "isolation",
    "force": "push",
-   "needs": "cable"
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Reverse_Grip_Triceps_Pushdown",
@@ -3428,7 +3852,11 @@
    "movement": "press_flat",
    "type": "compound",
    "force": "push",
-   "needs": "barbell, bench, rack"
+   "needs": "barbell, bench, rack",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Lying_Close-Grip_Barbell_Triceps_Extension_Behind_The_Head",
@@ -3460,7 +3888,11 @@
    "movement": "fly",
    "type": "isolation",
    "force": "pull",
-   "needs": "machine"
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Cross_Over_-_With_Bands",
@@ -3492,7 +3924,11 @@
    "movement": "fly",
    "type": "isolation",
    "force": "push",
-   "needs": "bench, dumbbell"
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Flyes/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Flyes/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Cross_Over_-_With_Bands",
@@ -3524,7 +3960,11 @@
    "movement": "fly",
    "type": "isolation",
    "force": "pull",
-   "needs": "machine"
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Flat_Bench_Cable_Flyes",
@@ -3556,7 +3996,11 @@
    "movement": "press_flat",
    "type": "compound",
    "force": "push",
-   "needs": "bench, dumbbell"
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Floor_Press",
@@ -3588,7 +4032,11 @@
    "movement": "squat",
    "type": "compound",
    "force": "push",
-   "needs": "machine"
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hack_Squat/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hack_Squat/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Smith_Machine_Pistol_Squat",
@@ -3620,7 +4068,11 @@
    "movement": "fly",
    "type": "isolation",
    "force": "pull",
-   "needs": "machine"
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Knee_Hip_Raise_On_Parallel_Bars",
@@ -3652,7 +4104,11 @@
    "movement": "press_flat",
    "type": "compound",
    "force": "push",
-   "needs": "bench, dumbbell"
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Leverage_Incline_Chest_Press",
@@ -3684,7 +4140,11 @@
    "movement": "arm_isolation",
    "type": "isolation",
    "force": "pull",
-   "needs": "dumbbell"
+   "needs": "dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Concentration_Curls",
@@ -3716,7 +4176,11 @@
    "movement": "squat",
    "type": "compound",
    "force": "push",
-   "needs": "machine"
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hack_Squat/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hack_Squat/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Smith_Machine_Squat",
@@ -3750,7 +4214,11 @@
    "movement": "press_flat",
    "type": "compound",
    "force": "push",
-   "needs": "bench, dumbbell"
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Clock_Push-Up",
@@ -3782,7 +4250,11 @@
    "movement": "press_flat",
    "type": "compound",
    "force": "push",
-   "needs": "bench, dumbbell"
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Push_Up_to_Side_Plank",
@@ -3814,7 +4286,11 @@
    "movement": "fly",
    "type": "isolation",
    "force": "push",
-   "needs": "bench, dumbbell"
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Flyes/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Flyes/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Decline_Dumbbell_Flyes",
@@ -3846,7 +4322,11 @@
    "movement": "press_flat",
    "type": "compound",
    "force": "push",
-   "needs": "bench, dumbbell"
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Pushups",
@@ -3880,7 +4360,11 @@
    "movement": "press_flat",
    "type": "compound",
    "force": "push",
-   "needs": "barbell, bench, rack"
+   "needs": "barbell, bench, rack",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Cable_Rope_Overhead_Triceps_Extension",
@@ -3912,7 +4396,11 @@
    "movement": "arm_isolation",
    "type": "isolation",
    "force": "push",
-   "needs": "cable"
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Tricep_Dumbbell_Kickback",
@@ -3945,7 +4433,11 @@
    "movement": "press_flat",
    "type": "compound",
    "force": "push",
-   "needs": "barbell, bench, rack"
+   "needs": "barbell, bench, rack",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Dips_-_Triceps_Version",
@@ -3978,7 +4470,11 @@
    "movement": "fly",
    "type": "isolation",
    "force": "push",
-   "needs": "cable"
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Single-Arm_Push-Up",
@@ -4010,7 +4506,11 @@
    "movement": "fly",
    "type": "isolation",
    "force": "push",
-   "needs": "cable"
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Pushups",
@@ -4043,7 +4543,11 @@
    "movement": "pull_horizontal",
    "type": "compound",
    "force": "pull",
-   "needs": "barbell"
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Bodyweight_Mid_Row",
@@ -4075,7 +4579,11 @@
    "movement": "arm_isolation",
    "type": "isolation",
    "force": "push",
-   "needs": "cable"
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/1.jpg"
+   ]
   },
   "suggested": {
    "id": "One_Arm_Supinated_Dumbbell_Triceps_Extension",
@@ -4107,7 +4615,11 @@
    "movement": "fly",
    "type": "isolation",
    "force": "push",
-   "needs": "bench, dumbbell"
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Flyes/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Flyes/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Dumbbell_Bench_Press",
@@ -4139,7 +4651,11 @@
    "movement": "press_flat",
    "type": "compound",
    "force": "push",
-   "needs": "barbell, bench, rack"
+   "needs": "barbell, bench, rack",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Kneeling_Cable_Triceps_Extension",
@@ -4171,7 +4687,11 @@
    "movement": "arm_isolation",
    "type": "isolation",
    "force": "pull",
-   "needs": "dumbbell"
+   "needs": "dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Close-Grip_Standing_Barbell_Curl",
@@ -4204,7 +4724,11 @@
    "movement": "arm_isolation",
    "type": "isolation",
    "force": "push",
-   "needs": "cable"
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Cable_Lying_Triceps_Extension",
@@ -4236,7 +4760,11 @@
    "movement": "fly",
    "type": "isolation",
    "force": "pull",
-   "needs": "machine"
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Low_Cable_Crossover",
@@ -4268,7 +4796,11 @@
    "movement": "hinge",
    "type": "compound",
    "force": "pull",
-   "needs": "barbell"
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Deadlift/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Deadlift/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Hyperextensions_Back_Extensions",
@@ -4301,7 +4833,11 @@
    "movement": "pull_horizontal",
    "type": "compound",
    "force": "pull",
-   "needs": "bench, dumbbell"
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Dumbbell_Bench_Press",
@@ -4333,7 +4869,11 @@
    "movement": "fly",
    "type": "isolation",
    "force": "push",
-   "needs": "bench, dumbbell"
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Flyes/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Flyes/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Pushups",
@@ -4365,7 +4905,11 @@
    "movement": "fly",
    "type": "isolation",
    "force": "push",
-   "needs": "cable"
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Overhead_Cable_Curl",
@@ -4397,7 +4941,11 @@
    "movement": "arm_isolation",
    "type": "isolation",
    "force": "pull",
-   "needs": "dumbbell"
+   "needs": "dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Dumbbell_Prone_Incline_Curl",
@@ -4429,7 +4977,11 @@
    "movement": "pull_horizontal",
    "type": "compound",
    "force": "pull",
-   "needs": "barbell"
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/1.jpg"
+   ]
   },
   "suggested": {
    "id": "Bent_Over_One-Arm_Long_Bar_Row",

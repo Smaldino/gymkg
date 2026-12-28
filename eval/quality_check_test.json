@@ -1,0 +1,830 @@
+[
+ {
+  "key": "q075|Weighted_Ball_Hyperextension",
+  "good": true,
+  "note": "answered in chat 2026-12-28",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q094|Triceps_Pushdown_-_V-Bar_Attachment",
+  "good": false,
+  "note": "the user said that the only thing that I have is a bench and dumbells",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q014|Single-Arm_Cable_Crossover",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q070|One-Arm_Flat_Bench_Dumbbell_Flye",
+  "good": false,
+  "note": "its missing bench bar and dumbells",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q060|Pushups_Close_and_Wide_Hand_Positions",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q014|Low_Cable_Crossover",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q069|Lying_Machine_Squat",
+  "good": false,
+  "note": "the user said that i doesnt have any machines",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q056|Bent_Over_Two-Dumbbell_Row",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q056|Upright_Barbell_Row",
+  "good": false,
+  "note": "no becuase is missing a barbell and the replacement train a diffeernt muscle",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q014|Leverage_Chest_Press",
+  "good": true,
+  "note": "they have different movement but its ok as a substitute",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q010|Bodyweight_Mid_Row",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q010|One_Arm_Dumbbell_Bench_Press",
+  "good": false,
+  "note": "they train diffeten muscles",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q070|Dumbbell_Floor_Press",
+  "good": false,
+  "note": "missing dumbells",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q070|Low_Cable_Crossover",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q069|Leg_Press",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q108|Clock_Push-Up",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q060|Incline_Push-Up",
+  "good": true,
+  "note": "nonostante sia un esercizio con piu focus sul upper chest",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q010|Seated_Cable_Rows",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q069|Squats_-_With_Bands",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q003|Reverse_Triceps_Bench_Press",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q094|Floor_Press",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q108|Push_Up_to_Side_Plank",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q060|Incline_Dumbbell_Press",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q108|Chin-Up",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q070|Floor_Press",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q075|Deficit_Deadlift",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q106|Zottman_Curl",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q003|Incline_Push-Up",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q075|Hyperextensions_With_No_Hyperextension_Bench",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q106|Barbell_Curl",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q038|Dumbbell_Flyes",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q014|One-Arm_Flat_Bench_Dumbbell_Flye",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q060|Pushups",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q060|Machine_Bench_Press",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q010|Bent_Over_Barbell_Row",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q014|Cable_Crossover",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q010|Reverse_Flyes",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q069|Goblet_Squat",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q108|Leverage_Decline_Chest_Press",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q075|Stiff-Legged_Barbell_Deadlift",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q069|Plie_Dumbbell_Squat",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q075|One-Arm_Side_Deadlift",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q069|Barbell_Bench_Press_-_Medium_Grip",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q075|Rack_Pulls",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q070|Pushups_Close_and_Wide_Hand_Positions",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q108|Incline_Cable_Flye",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q060|Push_Up_to_Side_Plank",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q038|Bent_Over_Barbell_Row",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q075|Seated_Cable_Rows",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q003|Parallel_Bar_Dip",
+  "good": true,
+  "note": "im confused here, it says that the parallel bar dip need a barbell",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q060|Bench_Press_-_With_Bands",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q094|Dumbbell_Shoulder_Press",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q070|Incline_Dumbbell_Press",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q070|Machine_Bench_Press",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q108|Front_Raise_And_Pullover",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q069|Narrow_Stance_Hack_Squats",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q108|Bent_Over_Barbell_Row",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q056|Lying_T-Bar_Row",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q106|Seated_Dumbbell_Inner_Biceps_Curl",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q060|Incline_Dumbbell_Bench_With_Palms_Facing_In",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q003|Incline_Push-Up_Close-Grip",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q056|Smith_Machine_Bent_Over_Row",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q010|Sled_Row",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q069|Dumbbell_Squat",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q010|Smith_Machine_Bent_Over_Row",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q003|Dumbbell_Bench_Press",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q038|Machine_Bench_Press",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q060|Cable_Crossover",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q094|Bench_Dips",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q108|Pushups_Close_and_Wide_Hand_Positions",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q038|Cable_Crossover",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q106|Reverse_Barbell_Curl",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q075|Reverse_Band_Deadlift",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q070|Decline_Dumbbell_Bench_Press",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q003|Body-Up",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q010|Straight-Arm_Dumbbell_Pullover",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q014|Dips_-_Chest_Version",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q056|Band_Pull_Apart",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q106|Wide-Grip_Standing_Barbell_Curl",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q094|Standing_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q106|Seated_Dumbbell_Curl",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q056|Reverse_Grip_Bent-Over_Rows",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q108|Dumbbell_Bench_Press_with_Neutral_Grip",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q003|Pushups",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q069|Dumbbell_Step_Ups",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q056|Dumbbell_Incline_Row",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q070|Incline_Dumbbell_Bench_With_Palms_Facing_In",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q108|Dips_-_Triceps_Version",
+  "good": true,
+  "note": "in this case will be better a dips chest version",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q056|One-Arm_Dumbbell_Row",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q094|Standing_Dumbbell_Triceps_Extension",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q060|Decline_Dumbbell_Bench_Press",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q038|Plyo_Kettlebell_Pushups",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q010|Bent_Over_Two-Dumbbell_Row",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q106|Alternate_Hammer_Curl",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q003|Dip_Machine",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q038|Bench_Press_-_With_Bands",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q075|Standing_Military_Press",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q003|Push-Ups_-_Close_Triceps_Position",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q094|Seated_Triceps_Press",
+  "good": true,
+  "note": "re-judged 2026-12-28: first answer was a slip (author)",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q003|Lying_Close-Grip_Barbell_Triceps_Press_To_Chin",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q056|Inverted_Row_with_Straps",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q038|Single-Arm_Cable_Crossover",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q094|Triceps_Pushdown_-_Rope_Attachment",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q038|Leg-Over_Floor_Press",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q075|Pullups",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q094|Reverse_Grip_Triceps_Pushdown",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q003|Lying_Close-Grip_Barbell_Triceps_Extension_Behind_The_Head",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q038|Cross_Over_-_With_Bands",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q014|Cross_Over_-_With_Bands",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q038|Flat_Bench_Cable_Flyes",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q060|Floor_Press",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q069|Smith_Machine_Pistol_Squat",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q038|Knee_Hip_Raise_On_Parallel_Bars",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q070|Leverage_Incline_Chest_Press",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q106|Concentration_Curls",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q069|Smith_Machine_Squat",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q060|Clock_Push-Up",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q070|Push_Up_to_Side_Plank",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q014|Decline_Dumbbell_Flyes",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q070|Pushups",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q003|Cable_Rope_Overhead_Triceps_Extension",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q094|Tricep_Dumbbell_Kickback",
+  "good": true,
+  "note": "re-judged 2026-12-28: first answer was a slip (author)",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q003|Dips_-_Triceps_Version",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q108|Single-Arm_Push-Up",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q108|Pushups",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q056|Bodyweight_Mid_Row",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q094|One_Arm_Supinated_Dumbbell_Triceps_Extension",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q014|Dumbbell_Bench_Press",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q003|Kneeling_Cable_Triceps_Extension",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q106|Close-Grip_Standing_Barbell_Curl",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q094|Cable_Lying_Triceps_Extension",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q038|Low_Cable_Crossover",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q075|Hyperextensions_Back_Extensions",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q010|Dumbbell_Bench_Press",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q014|Pushups",
+  "good": true,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q108|Overhead_Cable_Curl",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q106|Dumbbell_Prone_Incline_Curl",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ },
+ {
+  "key": "q056|Bent_Over_One-Arm_Long_Bar_Row",
+  "good": false,
+  "note": "",
+  "judge": "author (Fabrizio; page name \"fabbro\")"
+ }
+]

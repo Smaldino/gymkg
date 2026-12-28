@@ -1,5 +1,6 @@
 """Step 6.5 - the cards of the human quality judgement (D66, lean version decided 2026-12-28).
 
+Version 2 · 2026-12-28 · pictures of the exercise to replace too (same cards, same order)
 Version 1 · 2026-12-28 · first version
 
 What it does
@@ -16,7 +17,7 @@ Run from the project folder (after the test results and the D65 link verdicts):
     uv run python src/evaluation/make_quality_check.py
 Writes  eval/quality_cards_test.json   (the cards; the online check page is built from this file)
 """
-__version__ = "1"
+__version__ = "2"
 
 import json
 import random
@@ -74,7 +75,8 @@ def main() -> None:
         cards.append({"key": f"{qid}|{eid}", "question_id": qid, "group": q["group"], "question": q["question"],
                       "constraint": (f"Missing: {', '.join(q['missing'])}" if q["mode"] == "missing"
                                      else f"Only: {', '.join(q['allowed'])}"),
-                      "replace": facts(q["exercise_id"]), "suggested": dict(facts(eid), images=images.get(eid, [])),
+                      "replace": dict(facts(q["exercise_id"]), images=images.get(q["exercise_id"], [])),
+                      "suggested": dict(facts(eid), images=images.get(eid, [])),
                       "systems": systems})           # kept for scoring; never shown on the page
     rnd.shuffle(cards)                                 # blind: the order says nothing about the system
     OUT.write_text(json.dumps(cards, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
