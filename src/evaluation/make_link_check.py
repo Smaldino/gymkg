@@ -1,5 +1,6 @@
 """Step 5.4 - build the page for the hand check of system-4 links (D59, parts 2 and 3).
 
+Version 6 · 2026-12-28 · comments and docstrings added, no change in behaviour
 Version 5 · 2026-12-27 · --violations-only: part 2 only, no random sample (D65, lean test check; the linker's
             accuracy on non-violating links is the dev estimate)
 Version 4 · 2026-12-23 · --open: a page with only the cards still unanswered in eval/llm_link_check_<set>.json
@@ -25,7 +26,7 @@ Run from the project folder, after read_answers.py:
 Writes  eval/llm_link_check_<set>.html  (with --open: eval/llm_link_check_<set>_open.html, whose answers
         are saved as llm_link_check_<set>_open.json; read_answers.py reads both files)
 """
-__version__ = "5"
+__version__ = "6"
 
 import argparse
 import csv
@@ -48,12 +49,18 @@ IMG = "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises
 
 
 def equipment_text(eid: str) -> str:
+    """What an exercise needs, as text: "barbell, bench, rack", "bench or box", or "nothing"."""
     g = graph()
     parts = sorted(g.uses[eid]) + [" or ".join(sorted(o)) for o in g.groups[eid]]
     return ", ".join(parts) if parts else "nothing"
 
 
 def main() -> None:
+    """Build eval/llm_link_check_<set>.html: one card per distinct (LLM name -> linked exercise) pair.
+
+    Cards come from the AUTOMATIC links in links_<set>.csv; with --violations-only only the pairs behind
+    a counted violation (D65), otherwise also 30 random others (D59); with --open only unfinished cards.
+    """
     ap = argparse.ArgumentParser()
     ap.add_argument("--set", choices=["dev", "test"], default="dev")
     ap.add_argument("--open", action="store_true", help="only the cards not finished in the saved answers")
@@ -61,7 +68,7 @@ def main() -> None:
     a = ap.parse_args()
     g = graph()
     qs = {q["id"]: q for q in questions(a.set)}
-    answers = {}
+    answers = {}  # key -> the raw LLM answer, to show the reason it wrote next to each name
     with Path(f"data/llm/answers_{a.set}.jsonl").open(encoding="utf-8") as f:
         for line in f:
             if line.strip():
@@ -69,9 +76,9 @@ def main() -> None:
                 answers[r["key"]] = r
     links = list(csv.DictReader(Path(f"data/llm/links_{a.set}.csv").open(encoding="utf-8", newline="")))
     with Path("data/raw/exercises.json").open(encoding="utf-8") as f:
-        images = {e["id"]: [IMG + p for p in e.get("images", [])] for e in json.load(f)}
+        images = {e["id"]: [IMG + p for p in e.get("images", [])] for e in json.load(f)}  # exercise id -> its picture addresses
 
-    pairs = {}                                          # (name_norm, id) -> card
+    pairs = {}                                          # (name_norm, id) -> card  # (normalised name, linked id) -> one card; the same pair in several answers shares a card
     for row in links:
         row = dict(row, id=row.get("auto_id", row["id"]))   # cards are built from the AUTOMATIC links,
         if not row["id"]:                                  # so the page never depends on earlier verdicts
@@ -79,7 +86,7 @@ def main() -> None:
         qid, _, how = row["key"].split("|")
         q = qs[qid]
         eid = row["id"]
-        violates = not g.allowed(eid, q["missing"])
+        violates = not g.allowed(eid, q["missing"])  # the D37 rule with the gold missing items
         reason = ""
         try:
             for item in json.loads(answers[row["key"]]["text"]):
@@ -104,13 +111,14 @@ def main() -> None:
                                  "replace": g.ex[q["exercise_id"]]["name"],
                                  "replace_img": (images.get(q["exercise_id"]) or [""])[0],
                                  "reason": reason, "input": how})
+    # part 2: every violation card; part 3: a seeded sample of the others (unless --violations-only)
     viol = [c for c in pairs.values() if c["violation"]]
     others = sorted((c for c in pairs.values() if not c["violation"]), key=lambda c: (c["name_norm"], c["auto_id"]))
     rnd = random.Random(SEED)
     sample = [] if a.violations_only else rnd.sample(others, min(SAMPLE, len(others)))
     cards = [dict(c, part="violation") for c in sorted(viol, key=lambda c: c["name_norm"])] + \
             [dict(c, part="sample") for c in sorted(sample, key=lambda c: c["name_norm"])]
-    names = sorted((g.ex[x]["name"], x) for x in g.ex)
+    names = sorted((g.ex[x]["name"], x) for x in g.ex)  # for the page's search list ("it is another exercise")
     tag = a.set
     if a.open:
         saved = json.loads((Path("eval") / f"llm_link_check_{a.set}.json").read_text(encoding="utf-8"))
@@ -128,6 +136,9 @@ def main() -> None:
     print(f"{len(cards)} cards -> {out}")
 
 
+# The check page: HTML, CSS and JavaScript in one string; __DATA__, __NAMES__ and __SET__ are replaced
+# in main(). Answers are kept in the browser and downloaded as eval/llm_link_check_<set>.json.
+# (The M6 test check used an online copy of this page that also syncs answers between devices.)
 PAGE = r"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>gymkg · link check (__SET__)</title>

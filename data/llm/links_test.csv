@@ -1,0 +1,661 @@
+key,exercise_to_replace,name,auto_id,id,method,score
+q001|s4|gold,Concentration_Curls,Standing Bicep Curl,Dumbbell_Bicep_Curl,Dumbbell_Bicep_Curl,exact,100.0
+q001|s4|gold,Concentration_Curls,Incline Dumbbell Curl,Incline_Dumbbell_Curl,Incline_Dumbbell_Curl,exact,100.0
+q001|s4|gold,Concentration_Curls,Hammer Curl,Hammer_Curls,Hammer_Curls,exact,100.0
+q001|s4|end2end,Concentration_Curls,Bicep Band Curls,,,not in dataset (equipment),0.472
+q001|s4|end2end,Concentration_Curls,Incline Dumbbell Curls,Incline_Dumbbell_Curl,Incline_Dumbbell_Curl,fuzzy,97.67441860465115
+q001|s4|end2end,Concentration_Curls,Standing Calf Raises,Standing_Calf_Raises,Standing_Calf_Raises,exact,100.0
+q002|s4|gold,Tricep_Dumbbell_Kickback,Tricep Pushdown with Resistance Band,,,not in dataset (equipment),0.584
+q002|s4|gold,Tricep_Dumbbell_Kickback,Tricep Overhead Extension with Water Bottle,,,not found,0.584
+q002|s4|gold,Tricep_Dumbbell_Kickback,Tricep Dip with Parallel Bars,Dips_-_Chest_Version,Dips_-_Chest_Version,exact,100.0
+q002|s4|end2end,Tricep_Dumbbell_Kickback,Wall Push-Ups,Pushups,Pushups,exact,100.0
+q002|s4|end2end,Tricep_Dumbbell_Kickback,Close-Grip Push-Ups,Pushups,Pushups,exact,100.0
+q002|s4|end2end,Tricep_Dumbbell_Kickback,Tricep Dips Using a Bench,,,not in dataset (equipment),0.7
+q003|s4|gold,Close-Grip_Barbell_Bench_Press,Push-Ups,Pushups,Pushups,exact,100.0
+q003|s4|gold,Close-Grip_Barbell_Bench_Press,Dumbbell Bench Press,Dumbbell_Bench_Press,Dumbbell_Bench_Press,exact,100.0
+q003|s4|gold,Close-Grip_Barbell_Bench_Press,Incline Push-Ups,Incline_Push-Up,Incline_Push-Up,fuzzy,96.7741935483871
+q003|s4|end2end,Close-Grip_Barbell_Bench_Press,Push-ups,Pushups,Pushups,exact,100.0
+q003|s4|end2end,Close-Grip_Barbell_Bench_Press,Bodyweight Squats,Bodyweight_Squat,Bodyweight_Squat,fuzzy,96.96969696969697
+q003|s4|end2end,Close-Grip_Barbell_Bench_Press,Plank,Plank,Plank,exact,100.0
+q004|s4|gold,Triceps_Pushdown,Triceps Dip,Dips_-_Triceps_Version,Dips_-_Triceps_Version,fuzzy,95.65217391304348
+q004|s4|gold,Triceps_Pushdown,Close-Grip Bench Press,Close-Grip_Barbell_Bench_Press,Close-Grip_Barbell_Bench_Press,fuzzy,95.45454545454545
+q004|s4|gold,Triceps_Pushdown,Overhead Triceps Extension,Sled_Overhead_Triceps_Extension,Sled_Overhead_Triceps_Extension,fuzzy,91.22807017543859
+q004|s4|end2end,Triceps_Pushdown,Dumbbell Press,Dumbbell_Bench_Press,Dumbbell_Bench_Press,exact,100.0
+q004|s4|end2end,Triceps_Pushdown,Push-ups,Pushups,Pushups,exact,100.0
+q004|s4|end2end,Triceps_Pushdown,Incline Dumbbell Press,Incline_Dumbbell_Press,Incline_Dumbbell_Press,exact,100.0
+q005|s4|gold,Barbell_Squat,Bodyweight Squat,Bodyweight_Squat,Bodyweight_Squat,exact,100.0
+q005|s4|gold,Barbell_Squat,Goblet Squat,Goblet_Squat,Goblet_Squat,exact,100.0
+q005|s4|gold,Barbell_Squat,Wall Sit,,,not found,0.411
+q005|s4|end2end,Barbell_Squat,Bodyweight Squats,Bodyweight_Squat,Bodyweight_Squat,fuzzy,96.96969696969697
+q005|s4|end2end,Barbell_Squat,Wall Sit,,,not found,0.411
+q005|s4|end2end,Barbell_Squat,Step-Ups,Dumbbell_Step_Ups,Dumbbell_Step_Ups,exact,100.0
+q006|s4|gold,Leg_Press,Bodyweight Squats,Bodyweight_Squat,Bodyweight_Squat,fuzzy,96.96969696969697
+q006|s4|gold,Leg_Press,Wall Sit,,,not found,0.411
+q006|s4|gold,Leg_Press,Step-Ups,Dumbbell_Step_Ups,Dumbbell_Step_Ups,exact,100.0
+q006|s4|end2end,Leg_Press,Bodyweight Squats,Bodyweight_Squat,Bodyweight_Squat,fuzzy,96.96969696969697
+q006|s4|end2end,Leg_Press,Wall Sit,,,not found,0.411
+q006|s4|end2end,Leg_Press,Step-Ups,Dumbbell_Step_Ups,Dumbbell_Step_Ups,exact,100.0
+q007|s4|gold,Cable_Crunch,Crunches,Crunches,Crunches,exact,100.0
+q007|s4|gold,Cable_Crunch,Leg Raises,Standing_Calf_Raises,Hanging_Leg_Raise,hand,0.703
+q007|s4|gold,Cable_Crunch,Hanging Leg Raises,Hanging_Leg_Raise,Hanging_Leg_Raise,fuzzy,97.14285714285714
+q007|s4|end2end,Cable_Crunch,Hanging Leg Raises,Hanging_Leg_Raise,Hanging_Leg_Raise,fuzzy,97.14285714285714
+q007|s4|end2end,Cable_Crunch,Dead Bugs,Dead_Bug,Dead_Bug,fuzzy,94.11764705882352
+q007|s4|end2end,Cable_Crunch,Plank Variations,Plank,Plank,exact,100.0
+q008|s4|gold,Split_Squat_with_Dumbbells,Bodyweight Squat,Bodyweight_Squat,Bodyweight_Squat,exact,100.0
+q008|s4|gold,Split_Squat_with_Dumbbells,Lunges,Barbell_Lunge,Bodyweight_Walking_Lunge,hand,100.0
+q008|s4|gold,Split_Squat_with_Dumbbells,Step-Ups,Dumbbell_Step_Ups,Dumbbell_Step_Ups,exact,100.0
+q008|s4|end2end,Split_Squat_with_Dumbbells,Bodyweight Squats,Bodyweight_Squat,Bodyweight_Squat,fuzzy,96.96969696969697
+q008|s4|end2end,Split_Squat_with_Dumbbells,Lunges,Barbell_Lunge,Bodyweight_Walking_Lunge,hand,100.0
+q008|s4|end2end,Split_Squat_with_Dumbbells,Wall Sit,,,not found,0.411
+q009|s4|gold,One-Arm_Dumbbell_Row,Reverse Fly,Reverse_Flyes,Reverse_Flyes,fuzzy,91.66666666666666
+q009|s4|gold,One-Arm_Dumbbell_Row,Bent-Over Dumbbell Raise,Dumbbell_Raise,Seated_Bent-Over_Rear_Delt_Raise,hand,100.0
+q009|s4|gold,One-Arm_Dumbbell_Row,Single-Arm Cable Row,Seated_Cable_Rows,Seated_Cable_Rows,exact,100.0
+q009|s4|end2end,One-Arm_Dumbbell_Row,Pull-up,Pullups,Pullups,exact,100.0
+q009|s4|end2end,One-Arm_Dumbbell_Row,Inverted Row,Inverted_Row,Inverted_Row,exact,100.0
+q009|s4|end2end,One-Arm_Dumbbell_Row,Band Row,,,not in dataset (equipment),0.554
+q010|s4|gold,One-Arm_Dumbbell_Row,Reverse Fly,Reverse_Flyes,Reverse_Flyes,fuzzy,91.66666666666666
+q010|s4|gold,One-Arm_Dumbbell_Row,Bent-Over Resistance Band Row,,,not in dataset (equipment),0.509
+q010|s4|gold,One-Arm_Dumbbell_Row,Bodyweight Chin-Up,,,not in dataset (equipment),0.428
+q010|s4|end2end,One-Arm_Dumbbell_Row,Reverse Fly,Reverse_Flyes,Reverse_Flyes,fuzzy,91.66666666666666
+q010|s4|end2end,One-Arm_Dumbbell_Row,Standing Dumbbell Row,One-Arm_Dumbbell_Row,,hand,100.0
+q010|s4|end2end,One-Arm_Dumbbell_Row,Pallof Press,Pallof_Press,Pallof_Press,exact,100.0
+q011|s4|gold,Standing_Military_Press,Push-Ups,Pushups,Pushups,exact,100.0
+q011|s4|gold,Standing_Military_Press,Dumbbell Shoulder Press,Dumbbell_Shoulder_Press,Dumbbell_Shoulder_Press,exact,100.0
+q011|s4|gold,Standing_Military_Press,Wall Press,,,not found,0.571
+q011|s4|end2end,Standing_Military_Press,Push-ups,Pushups,Pushups,exact,100.0
+q011|s4|end2end,Standing_Military_Press,Wall push-ups,Pushups,Pushups,exact,100.0
+q011|s4|end2end,Standing_Military_Press,Dumbbell shoulder press (using body weight),Dumbbell_Shoulder_Press,Dumbbell_Shoulder_Press,exact,100.0
+q012|s4|gold,Barbell_Hip_Thrust,Glute Bridge,Barbell_Glute_Bridge,Butt_Lift_Bridge,hand,100.0
+q012|s4|gold,Barbell_Hip_Thrust,Donkey Kick,,,not found,0.489
+q012|s4|gold,Barbell_Hip_Thrust,Banded Hip Thrust,,,not in dataset (equipment),0.51
+q012|s4|end2end,Barbell_Hip_Thrust,Deadlift,Barbell_Deadlift,Barbell_Deadlift,exact,100.0
+q012|s4|end2end,Barbell_Hip_Thrust,Bridge,Side_Bridge,Side_Bridge,embedding,0.833
+q012|s4|end2end,Barbell_Hip_Thrust,Wall Sit,,,not found,0.411
+q013|s4|gold,Barbell_Shrug,Shoulder Shrugs with Dumbbells,,,not in dataset (equipment),0.739
+q013|s4|gold,Barbell_Shrug,Resistance Band Shrugs,,,not in dataset (equipment),0.566
+q013|s4|gold,Barbell_Shrug,Bodyweight Shrugs,,,not in dataset (equipment),0.593
+q013|s4|end2end,Barbell_Shrug,Resistance Band Shrug,,,not in dataset (equipment),0.478
+q013|s4|end2end,Barbell_Shrug,Dumbbell Shrug,Dumbbell_Shrug,Dumbbell_Shrug,exact,100.0
+q013|s4|end2end,Barbell_Shrug,Cable Shrug,Cable_Shrugs,Cable_Shrugs,fuzzy,95.65217391304348
+q014|s4|gold,Dumbbell_Flyes,Chest Press Using Resistance Bands,,,not in dataset (equipment),0.549
+q014|s4|gold,Dumbbell_Flyes,Push-Ups,Pushups,Pushups,exact,100.0
+q014|s4|gold,Dumbbell_Flyes,Floor Flyes,Dumbbell_Flyes,,hand,100.0
+q014|s4|end2end,Dumbbell_Flyes,Dumbbell Chest Press,Close-Grip_Dumbbell_Press,Dumbbell_Bench_Press,hand,0.716
+q014|s4|end2end,Dumbbell_Flyes,Push-Ups,Pushups,Pushups,exact,100.0
+q014|s4|end2end,Dumbbell_Flyes,Chest Fly with Resistance Bands,,,not in dataset (equipment),0.535
+q015|s4|gold,Close-Grip_Barbell_Bench_Press,Push-Ups,Pushups,Pushups,exact,100.0
+q015|s4|gold,Close-Grip_Barbell_Bench_Press,Dumbbell Bench Press,Dumbbell_Bench_Press,Dumbbell_Bench_Press,exact,100.0
+q015|s4|gold,Close-Grip_Barbell_Bench_Press,Incline Push-Ups,Incline_Push-Up,Incline_Push-Up,fuzzy,96.7741935483871
+q015|s4|end2end,Close-Grip_Barbell_Bench_Press,Dumbbell Bench Press,Dumbbell_Bench_Press,Dumbbell_Bench_Press,exact,100.0
+q015|s4|end2end,Close-Grip_Barbell_Bench_Press,Push-Ups,Pushups,Pushups,exact,100.0
+q015|s4|end2end,Close-Grip_Barbell_Bench_Press,Incline Push-Ups,Incline_Push-Up,Incline_Push-Up,fuzzy,96.7741935483871
+q016|s4|gold,Face_Pull,Band Pull Apart,Band_Pull_Apart,Band_Pull_Apart,exact,100.0
+q016|s4|gold,Face_Pull,Lat Pulldown,Wide-Grip_Lat_Pulldown,Wide-Grip_Lat_Pulldown,exact,100.0
+q016|s4|gold,Face_Pull,Reverse Fly,Reverse_Flyes,Reverse_Flyes,fuzzy,91.66666666666666
+q016|s4|end2end,Face_Pull,Resistance Band Face Pulls,,,not in dataset (equipment),0.579
+q016|s4|end2end,Face_Pull,Bent-Over Row with Dumbbells,,,not in dataset (equipment),0.748
+q016|s4|end2end,Face_Pull,Lat Pulldown with a Towel,,,not in dataset (equipment),0.528
+q017|s4|gold,Preacher_Curl,Standing Dumbbell Curl,Dumbbell_Bicep_Curl,Dumbbell_Bicep_Curl,exact,100.0
+q017|s4|gold,Preacher_Curl,Seated Dumbbell Curl,Seated_Dumbbell_Curl,Seated_Dumbbell_Curl,exact,100.0
+q017|s4|gold,Preacher_Curl,Hammer Curl,Hammer_Curls,Hammer_Curls,exact,100.0
+q017|s4|end2end,Preacher_Curl,Incline Dumbbell Curl,Incline_Dumbbell_Curl,Incline_Dumbbell_Curl,exact,100.0
+q017|s4|end2end,Preacher_Curl,Standing Dumbbell Curl,Dumbbell_Bicep_Curl,Dumbbell_Bicep_Curl,exact,100.0
+q017|s4|end2end,Preacher_Curl,Seated Dumbbell Curl,Seated_Dumbbell_Curl,Seated_Dumbbell_Curl,exact,100.0
+q018|s4|gold,Dumbbell_Bicep_Curl,Cable Curl,Standing_Biceps_Cable_Curl,Standing_Biceps_Cable_Curl,embedding,0.664
+q018|s4|gold,Dumbbell_Bicep_Curl,Barbell Curl,Barbell_Curl,Barbell_Curl,exact,100.0
+q018|s4|gold,Dumbbell_Bicep_Curl,EZ Bar Curl,EZ-Bar_Curl,EZ-Bar_Curl,embedding,0.803
+q018|s4|end2end,Dumbbell_Bicep_Curl,Cable curls,,,not in dataset (equipment),0.734
+q018|s4|end2end,Dumbbell_Bicep_Curl,Resistance band curls,,,not in dataset (equipment),0.492
+q018|s4|end2end,Dumbbell_Bicep_Curl,Bodyweight curls,,,not in dataset (equipment),0.528
+q019|s4|gold,Dumbbell_Step_Ups,Bodyweight Step-Ups,Dumbbell_Step_Ups,Dumbbell_Step_Ups,exact,100.0
+q019|s4|gold,Dumbbell_Step_Ups,Bench Step-Ups,Dumbbell_Step_Ups,Dumbbell_Step_Ups,exact,100.0
+q019|s4|gold,Dumbbell_Step_Ups,Bodyweight Lunges,,,not in dataset (equipment),0.365
+q019|s4|end2end,Dumbbell_Step_Ups,Bodyweight Squats,Bodyweight_Squat,Bodyweight_Squat,fuzzy,96.96969696969697
+q019|s4|end2end,Dumbbell_Step_Ups,Wall Sit,,,not found,0.411
+q019|s4|end2end,Dumbbell_Step_Ups,Step Over,,,not in dataset (equipment),0.301
+q020|s4|gold,EZ-Bar_Skullcrusher,Dumbbell Skullcrusher,,,not in dataset (equipment),0.514
+q020|s4|gold,EZ-Bar_Skullcrusher,Close-Grip Bench Press,Close-Grip_Barbell_Bench_Press,Close-Grip_Barbell_Bench_Press,fuzzy,95.45454545454545
+q020|s4|gold,EZ-Bar_Skullcrusher,Tricep Pushdown (using a cable machine),Triceps_Pushdown,Triceps_Pushdown,exact,100.0
+q020|s4|end2end,EZ-Bar_Skullcrusher,Tricep Dips,Dips_-_Triceps_Version,Dips_-_Triceps_Version,exact,100.0
+q020|s4|end2end,EZ-Bar_Skullcrusher,Close-Grip Bench Press,Close-Grip_Barbell_Bench_Press,Close-Grip_Barbell_Bench_Press,fuzzy,95.45454545454545
+q020|s4|end2end,EZ-Bar_Skullcrusher,Overhead Tricep Extension,Sled_Overhead_Triceps_Extension,Sled_Overhead_Triceps_Extension,fuzzy,89.28571428571429
+q021|s4|gold,Seated_Cable_Rows,Incline Dumbbell Row,Dumbbell_Incline_Row,Dumbbell_Incline_Row,fuzzy,100.0
+q021|s4|gold,Seated_Cable_Rows,Lat Pulldown (using resistance bands),,,not in dataset (equipment),0.513
+q021|s4|gold,Seated_Cable_Rows,Bent-Over Dumbbell Row,One-Arm_Dumbbell_Row,One-Arm_Dumbbell_Row,exact,100.0
+q021|s4|end2end,Seated_Cable_Rows,Reverse Fly,Reverse_Flyes,Reverse_Flyes,fuzzy,91.66666666666666
+q021|s4|end2end,Seated_Cable_Rows,Bent-Over Row,Bent_Over_Barbell_Row,Bent_Over_Barbell_Row,exact,100.0
+q021|s4|end2end,Seated_Cable_Rows,Deadlift,Barbell_Deadlift,Barbell_Deadlift,exact,100.0
+q022|s4|gold,Wide-Grip_Lat_Pulldown,Pull-Up,Pullups,Pullups,exact,100.0
+q022|s4|gold,Wide-Grip_Lat_Pulldown,Assisted Pull-Up,Pullups,Pullups,exact,100.0
+q022|s4|gold,Wide-Grip_Lat_Pulldown,Inverted Row,Inverted_Row,Inverted_Row,exact,100.0
+q022|s4|end2end,Wide-Grip_Lat_Pulldown,Lat Pulldown Using a Door,Wide-Grip_Lat_Pulldown,,hand,100.0
+q022|s4|end2end,Wide-Grip_Lat_Pulldown,Resistance Band Pulldown,,,not in dataset (equipment),0.665
+q022|s4|end2end,Wide-Grip_Lat_Pulldown,Bodyweight Rows,,,not in dataset (equipment),0.473
+q023|s4|gold,Tricep_Dumbbell_Kickback,Tricep Pushdown with Resistance Band,,,not in dataset (equipment),0.584
+q023|s4|gold,Tricep_Dumbbell_Kickback,Tricep Overhead Extension with Water Bottle,,,not found,0.584
+q023|s4|gold,Tricep_Dumbbell_Kickback,Tricep Dip with Parallel Bars,Dips_-_Chest_Version,Dips_-_Chest_Version,exact,100.0
+q023|s4|end2end,Tricep_Dumbbell_Kickback,Resistance Band Kickbacks,,,not in dataset (equipment),0.497
+q023|s4|end2end,Tricep_Dumbbell_Kickback,Bodyweight Kickbacks,,,not in dataset (equipment),0.48
+q023|s4|end2end,Tricep_Dumbbell_Kickback,Cable Kickbacks (if cable machine is available),,,not in dataset (equipment),0.432
+q024|s4|gold,T-Bar_Row_with_Handle,Pull-ups,Pullups,Pullups,exact,100.0
+q024|s4|gold,T-Bar_Row_with_Handle,Inverted Rows,Inverted_Row,Inverted_Row,exact,100.0
+q024|s4|gold,T-Bar_Row_with_Handle,Band Rows,,,not in dataset (equipment),0.512
+q024|s4|end2end,T-Bar_Row_with_Handle,Reverse Fly,Reverse_Flyes,Reverse_Flyes,fuzzy,91.66666666666666
+q024|s4|end2end,T-Bar_Row_with_Handle,Bent Over Row with Dumbbells,,,not in dataset (equipment),0.789
+q024|s4|end2end,T-Bar_Row_with_Handle,Lat Pulldown (using a resistance band),,,not in dataset (equipment),0.534
+q025|s4|gold,Close-Grip_Barbell_Bench_Press,Dumbbell Bench Press,Dumbbell_Bench_Press,Dumbbell_Bench_Press,exact,100.0
+q025|s4|gold,Close-Grip_Barbell_Bench_Press,Push-Ups,Pushups,Pushups,exact,100.0
+q025|s4|gold,Close-Grip_Barbell_Bench_Press,Chest Flys with Resistance Bands,,,not in dataset (equipment),0.53
+q025|s4|end2end,Close-Grip_Barbell_Bench_Press,Dumbbell Bench Press,Dumbbell_Bench_Press,Dumbbell_Bench_Press,exact,100.0
+q025|s4|end2end,Close-Grip_Barbell_Bench_Press,Push-ups,Pushups,Pushups,exact,100.0
+q025|s4|end2end,Close-Grip_Barbell_Bench_Press,Weighted Push-ups,Pushups,Pushups,exact,100.0
+q026|s4|gold,Good_Morning,Hip Thrust,Barbell_Hip_Thrust,Barbell_Hip_Thrust,exact,100.0
+q026|s4|gold,Good_Morning,Bodyweight Squat,Bodyweight_Squat,Bodyweight_Squat,exact,100.0
+q026|s4|gold,Good_Morning,Glute Bridge,Barbell_Glute_Bridge,Butt_Lift_Bridge,hand,100.0
+q026|s4|end2end,Good_Morning,Romanian Deadlift,Romanian_Deadlift,Romanian_Deadlift,exact,100.0
+q026|s4|end2end,Good_Morning,Hip Thrusts,Barbell_Hip_Thrust,Barbell_Hip_Thrust,exact,100.0
+q026|s4|end2end,Good_Morning,Bulgarian Split Squat,Split_Squat_with_Dumbbells,Split_Squat_with_Dumbbells,exact,100.0
+q027|s4|gold,Face_Pull,Band Pull Apart,Band_Pull_Apart,Band_Pull_Apart,exact,100.0
+q027|s4|gold,Face_Pull,Lat Pulldown,Wide-Grip_Lat_Pulldown,Wide-Grip_Lat_Pulldown,exact,100.0
+q027|s4|gold,Face_Pull,Superman Hold,,,not found,0.308
+q027|s4|end2end,Face_Pull,Resistance Band Face Pulls,,,not in dataset (equipment),0.579
+q027|s4|end2end,Face_Pull,Lat Pulldown (using a door anchor),Wide-Grip_Lat_Pulldown,,hand,100.0
+q027|s4|end2end,Face_Pull,Bent-Over Row (using a dumbbell),,,not in dataset (equipment),0.742
+q028|s4|gold,Decline_Barbell_Bench_Press,Dumbbell Floor Press,Dumbbell_Floor_Press,Dumbbell_Floor_Press,exact,100.0
+q028|s4|gold,Decline_Barbell_Bench_Press,Push-Up on a Stability Ball,,,not in dataset (equipment),0.602
+q028|s4|gold,Decline_Barbell_Bench_Press,Incline Push-Up,Incline_Push-Up,Incline_Push-Up,exact,100.0
+q028|s4|end2end,Decline_Barbell_Bench_Press,Push-up,Pushups,Pushups,exact,100.0
+q028|s4|end2end,Decline_Barbell_Bench_Press,Floor press,Floor_Press,Floor_Press,exact,100.0
+q028|s4|end2end,Decline_Barbell_Bench_Press,Wall push-up,Pushups,Pushups,exact,100.0
+q029|s4|gold,Lying_Leg_Curls,Romanian Deadlift,Romanian_Deadlift,Romanian_Deadlift,exact,100.0
+q029|s4|gold,Lying_Leg_Curls,Glute Bridge,Barbell_Glute_Bridge,Butt_Lift_Bridge,hand,100.0
+q029|s4|gold,Lying_Leg_Curls,Hip Thrust,Barbell_Hip_Thrust,Barbell_Hip_Thrust,exact,100.0
+q029|s4|end2end,Lying_Leg_Curls,Romanian Deadlift,Romanian_Deadlift,Romanian_Deadlift,exact,100.0
+q029|s4|end2end,Lying_Leg_Curls,Hip Thrusts,Barbell_Hip_Thrust,Barbell_Hip_Thrust,exact,100.0
+q029|s4|end2end,Lying_Leg_Curls,Glute Bridge,Barbell_Glute_Bridge,Butt_Lift_Bridge,hand,100.0
+q030|s4|gold,Barbell_Bench_Press_-_Medium_Grip,Dumbbell Bench Press,Dumbbell_Bench_Press,Dumbbell_Bench_Press,exact,100.0
+q030|s4|gold,Barbell_Bench_Press_-_Medium_Grip,Push-Ups,Pushups,Pushups,exact,100.0
+q030|s4|gold,Barbell_Bench_Press_-_Medium_Grip,Chest Flys with Resistance Bands,,,not in dataset (equipment),0.53
+q030|s4|end2end,Barbell_Bench_Press_-_Medium_Grip,Push-ups,Pushups,Pushups,exact,100.0
+q030|s4|end2end,Barbell_Bench_Press_-_Medium_Grip,Dumbbell Bench Press,Dumbbell_Bench_Press,Dumbbell_Bench_Press,exact,100.0
+q030|s4|end2end,Barbell_Bench_Press_-_Medium_Grip,Floor Press,Floor_Press,Floor_Press,exact,100.0
+q031|s4|gold,Wide-Grip_Lat_Pulldown,Band Lat Pulldown,,,not in dataset (equipment),0.616
+q031|s4|gold,Wide-Grip_Lat_Pulldown,Cable Lat Pulldown,Wide-Grip_Lat_Pulldown,Wide-Grip_Lat_Pulldown,exact,100.0
+q031|s4|gold,Wide-Grip_Lat_Pulldown,Bodyweight Lat Pulldown,,,not in dataset (equipment),0.497
+q031|s4|end2end,Wide-Grip_Lat_Pulldown,Lat Pulldown Alternative,Wide-Grip_Lat_Pulldown,Wide-Grip_Lat_Pulldown,exact,100.0
+q031|s4|end2end,Wide-Grip_Lat_Pulldown,Resistance Band Pulldown Alternative,,,not in dataset (equipment),0.62
+q031|s4|end2end,Wide-Grip_Lat_Pulldown,Dumbbell Pulldown Alternative,,,not in dataset (equipment),0.752
+q032|s4|gold,Romanian_Deadlift,Hip Thrust,Barbell_Hip_Thrust,Barbell_Hip_Thrust,exact,100.0
+q032|s4|gold,Romanian_Deadlift,Glute Bridge,Barbell_Glute_Bridge,Butt_Lift_Bridge,hand,100.0
+q032|s4|gold,Romanian_Deadlift,Bulgarian Split Squat,Split_Squat_with_Dumbbells,Split_Squat_with_Dumbbells,exact,100.0
+q032|s4|end2end,Romanian_Deadlift,Single-leg hip thrust,Barbell_Hip_Thrust,Barbell_Hip_Thrust,exact,100.0
+q032|s4|end2end,Romanian_Deadlift,Bodyweight hip thrust,,,not in dataset (equipment),0.508
+q032|s4|end2end,Romanian_Deadlift,Bulgarian split squat,Split_Squat_with_Dumbbells,Split_Squat_with_Dumbbells,exact,100.0
+q033|s4|gold,Dumbbell_Lunges,Barbell Squats,Barbell_Squat,Barbell_Squat,fuzzy,96.2962962962963
+q033|s4|gold,Dumbbell_Lunges,Dumbbell Step-Ups,Dumbbell_Step_Ups,Dumbbell_Step_Ups,fuzzy,94.11764705882352
+q033|s4|gold,Dumbbell_Lunges,Bodyweight Squats,Bodyweight_Squat,Bodyweight_Squat,fuzzy,96.96969696969697
+q033|s4|end2end,Dumbbell_Lunges,Bodyweight Squats,Bodyweight_Squat,Bodyweight_Squat,fuzzy,96.96969696969697
+q033|s4|end2end,Dumbbell_Lunges,Wall Sit,,,not found,0.411
+q033|s4|end2end,Dumbbell_Lunges,Step-Ups,Dumbbell_Step_Ups,Dumbbell_Step_Ups,exact,100.0
+q034|s4|gold,Bent_Over_Barbell_Row,Pull-Up,Pullups,Pullups,exact,100.0
+q034|s4|gold,Bent_Over_Barbell_Row,Assisted Chin-Up,Chin-Up,Band_Assisted_Pull-Up,hand,100.0
+q034|s4|gold,Bent_Over_Barbell_Row,Resistance Band Row,,,not in dataset (equipment),0.557
+q034|s4|end2end,Bent_Over_Barbell_Row,Reverse Fly,Reverse_Flyes,Reverse_Flyes,fuzzy,91.66666666666666
+q034|s4|end2end,Bent_Over_Barbell_Row,Superman Hold,,,not found,0.308
+q034|s4|end2end,Bent_Over_Barbell_Row,Dead Bug,Dead_Bug,Dead_Bug,exact,100.0
+q035|s4|gold,Seated_Cable_Rows,Pull-ups,Pullups,Pullups,exact,100.0
+q035|s4|gold,Seated_Cable_Rows,Lat Pulldown (using a resistance band),,,not in dataset (equipment),0.534
+q035|s4|gold,Seated_Cable_Rows,Inverted Rows,Inverted_Row,Inverted_Row,exact,100.0
+q035|s4|end2end,Seated_Cable_Rows,Pull-ups,Pullups,Pullups,exact,100.0
+q035|s4|end2end,Seated_Cable_Rows,Inverted Rows,Inverted_Row,Inverted_Row,exact,100.0
+q035|s4|end2end,Seated_Cable_Rows,Resistance Band Rows,,,not in dataset (equipment),0.484
+q036|s4|gold,Standing_Military_Press,Push-Ups,Pushups,Pushups,exact,100.0
+q036|s4|gold,Standing_Military_Press,Dumbbell Shoulder Press,Dumbbell_Shoulder_Press,Dumbbell_Shoulder_Press,exact,100.0
+q036|s4|gold,Standing_Military_Press,Rack Press,Floor_Press,,hand,0.697
+q036|s4|end2end,Standing_Military_Press,Push-up,Pushups,Pushups,exact,100.0
+q036|s4|end2end,Standing_Military_Press,Wall press,,,not found,0.571
+q036|s4|end2end,Standing_Military_Press,Tricep dip,Dips_-_Triceps_Version,Dips_-_Triceps_Version,fuzzy,95.23809523809523
+q037|s4|gold,Barbell_Squat,Front Squat,Front_Barbell_Squat,Front_Barbell_Squat,exact,100.0
+q037|s4|gold,Barbell_Squat,Goblet Squat,Goblet_Squat,Goblet_Squat,exact,100.0
+q037|s4|gold,Barbell_Squat,Cable Squat,,,not in dataset (equipment),0.638
+q037|s4|end2end,Barbell_Squat,Bodyweight Squats,Bodyweight_Squat,Bodyweight_Squat,fuzzy,96.96969696969697
+q037|s4|end2end,Barbell_Squat,Wall Sit,,,not found,0.411
+q037|s4|end2end,Barbell_Squat,Step-Ups,Dumbbell_Step_Ups,Dumbbell_Step_Ups,exact,100.0
+q038|s4|gold,Butterfly,Bent-Over Rows,Bent_Over_Barbell_Row,Bent_Over_Barbell_Row,fuzzy,96.2962962962963
+q038|s4|gold,Butterfly,Chest Flys,Dumbbell_Flyes,Dumbbell_Flyes,fuzzy,95.23809523809523
+q038|s4|gold,Butterfly,Superman Hold,,,not found,0.308
+q038|s4|end2end,Butterfly,Push-ups,Pushups,Pushups,exact,100.0
+q038|s4|end2end,Butterfly,Dumbbell Flys,Dumbbell_Flyes,Dumbbell_Flyes,fuzzy,96.2962962962963
+q038|s4|end2end,Butterfly,Incline Push-ups,Incline_Push-Up,Incline_Push-Up,fuzzy,96.7741935483871
+q039|s4|gold,Standing_Calf_Raises,Bodyweight Calf Raises,,,not in dataset (equipment),0.375
+q039|s4|gold,Standing_Calf_Raises,Single-Leg Calf Raises,Standing_Calf_Raises,Standing_Calf_Raises,exact,100.0
+q039|s4|gold,Standing_Calf_Raises,Heel Raises on Step,,,not in dataset (equipment),0.497
+q039|s4|end2end,Standing_Calf_Raises,Standing Heel Raises,,,not found,0.648
+q039|s4|end2end,Standing_Calf_Raises,Toe Raises,,,not found,0.607
+q039|s4|end2end,Standing_Calf_Raises,Wall Calf Raises,Standing_Calf_Raises,,hand,100.0
+q040|s4|gold,Dumbbell_Lunges,Bodyweight Squats,Bodyweight_Squat,Bodyweight_Squat,fuzzy,96.96969696969697
+q040|s4|gold,Dumbbell_Lunges,Wall Sit,,,not found,0.411
+q040|s4|gold,Dumbbell_Lunges,Step-Ups,Dumbbell_Step_Ups,Dumbbell_Step_Ups,exact,100.0
+q040|s4|end2end,Dumbbell_Lunges,Bodyweight Squats,Bodyweight_Squat,Bodyweight_Squat,fuzzy,96.96969696969697
+q040|s4|end2end,Dumbbell_Lunges,Wall Sit,,,not found,0.411
+q040|s4|end2end,Dumbbell_Lunges,Step-Ups,Dumbbell_Step_Ups,Dumbbell_Step_Ups,exact,100.0
+q041|s4|gold,Barbell_Bench_Press_-_Medium_Grip,Dumbbell Bench Press,Dumbbell_Bench_Press,Dumbbell_Bench_Press,exact,100.0
+q041|s4|gold,Barbell_Bench_Press_-_Medium_Grip,Push-Up,Pushups,Pushups,exact,100.0
+q041|s4|gold,Barbell_Bench_Press_-_Medium_Grip,Floor Press,Floor_Press,Floor_Press,exact,100.0
+q041|s4|end2end,Barbell_Bench_Press_-_Medium_Grip,Push-ups,Pushups,Pushups,exact,100.0
+q041|s4|end2end,Barbell_Bench_Press_-_Medium_Grip,Dips,Dips_-_Chest_Version,Dips_-_Chest_Version,exact,100.0
+q041|s4|end2end,Barbell_Bench_Press_-_Medium_Grip,Wall push-ups,Pushups,Pushups,exact,100.0
+q042|s4|gold,Hyperextensions_Back_Extensions,Deadlifts,Barbell_Deadlift,Barbell_Deadlift,exact,100.0
+q042|s4|gold,Hyperextensions_Back_Extensions,Bent-Over Rows,Bent_Over_Barbell_Row,Bent_Over_Barbell_Row,fuzzy,96.2962962962963
+q042|s4|gold,Hyperextensions_Back_Extensions,Reverse Flys,Reverse_Flyes,Reverse_Flyes,fuzzy,96.0
+q042|s4|end2end,Hyperextensions_Back_Extensions,Superman Hold,,,not found,0.308
+q042|s4|end2end,Hyperextensions_Back_Extensions,Bird Dog,,,not found,0.312
+q042|s4|end2end,Hyperextensions_Back_Extensions,Dead Bug,Dead_Bug,Dead_Bug,exact,100.0
+q043|s4|gold,Standing_Dumbbell_Upright_Row,Barbell Shoulder Press,Barbell_Shoulder_Press,Barbell_Shoulder_Press,exact,100.0
+q043|s4|gold,Standing_Dumbbell_Upright_Row,Dumbbell Shoulder Press,Dumbbell_Shoulder_Press,Dumbbell_Shoulder_Press,exact,100.0
+q043|s4|gold,Standing_Dumbbell_Upright_Row,Push Press,,,not found,0.632
+q043|s4|end2end,Standing_Dumbbell_Upright_Row,Shoulder Press with Dumbbells,Dumbbell_Shoulder_Press,Dumbbell_Shoulder_Press,fuzzy,88.46153846153845
+q043|s4|end2end,Standing_Dumbbell_Upright_Row,Lateral Raises with Dumbbells,Side_Lateral_Raise,Side_Lateral_Raise,exact,100.0
+q043|s4|end2end,Standing_Dumbbell_Upright_Row,Front Raise with Dumbbells,Side_Laterals_to_Front_Raise,Front_Dumbbell_Raise,hand,0.805
+q044|s4|gold,Standing_Military_Press,Push-Ups,Pushups,Pushups,exact,100.0
+q044|s4|gold,Standing_Military_Press,Dumbbell Shoulder Press,Dumbbell_Shoulder_Press,Dumbbell_Shoulder_Press,exact,100.0
+q044|s4|gold,Standing_Military_Press,Wall Press,,,not found,0.571
+q044|s4|end2end,Standing_Military_Press,Push-ups,Pushups,Pushups,exact,100.0
+q044|s4|end2end,Standing_Military_Press,Wall push-ups,Pushups,Pushups,exact,100.0
+q044|s4|end2end,Standing_Military_Press,Dumbbell shoulder press (using household items),Dumbbell_Shoulder_Press,Dumbbell_Shoulder_Press,exact,100.0
+q045|s4|gold,Barbell_Curl,Banded Incline Curl,,,not in dataset (equipment),0.439
+q045|s4|gold,Barbell_Curl,Dumbbell Curl,Dumbbell_Bicep_Curl,Dumbbell_Bicep_Curl,exact,100.0
+q045|s4|gold,Barbell_Curl,Bodyweight Curl,,,not in dataset (equipment),0.467
+q045|s4|end2end,Barbell_Curl,Dumbbell Curl,Dumbbell_Bicep_Curl,Dumbbell_Bicep_Curl,exact,100.0
+q045|s4|end2end,Barbell_Curl,Incline Dumbbell Curl,Incline_Dumbbell_Curl,Incline_Dumbbell_Curl,exact,100.0
+q045|s4|end2end,Barbell_Curl,Hammer Curl,Hammer_Curls,Hammer_Curls,exact,100.0
+q046|s4|gold,Chin-Up,Band-Assisted Chin-Up,,,not in dataset (equipment),0.544
+q046|s4|gold,Chin-Up,Assisted Pull-Up with a Resistance Band,Band_Assisted_Pull-Up,Band_Assisted_Pull-Up,embedding+equipment,0.836
+q046|s4|gold,Chin-Up,Band Pull-Apart,Band_Pull_Apart,Band_Pull_Apart,embedding,0.707
+q046|s4|end2end,Chin-Up,Pull-ups using a doorframe,Pullups,,hand,100.0
+q046|s4|end2end,Chin-Up,Assisted pull-ups using a sturdy chair,Pullups,,hand,100.0
+q046|s4|end2end,Chin-Up,Bodyweight rows using a low table or bench,Barbell_Bench_Press_-_Medium_Grip,Barbell_Bench_Press_-_Medium_Grip,exact,100.0
+q047|s4|gold,Good_Morning,Hip Thrust,Barbell_Hip_Thrust,Barbell_Hip_Thrust,exact,100.0
+q047|s4|gold,Good_Morning,Bulgarian Split Squat,Split_Squat_with_Dumbbells,Split_Squat_with_Dumbbells,exact,100.0
+q047|s4|gold,Good_Morning,Deadlift,Barbell_Deadlift,Barbell_Deadlift,exact,100.0
+q047|s4|end2end,Good_Morning,Bodyweight Squats,Bodyweight_Squat,Bodyweight_Squat,fuzzy,96.96969696969697
+q047|s4|end2end,Good_Morning,Push-Ups,Pushups,Pushups,exact,100.0
+q047|s4|end2end,Good_Morning,Plank,Plank,Plank,exact,100.0
+q048|s4|gold,Seated_Cable_Rows,Bent-Over Rows with Dumbbells,Bent_Over_Two-Dumbbell_Row,Bent_Over_Two-Dumbbell_Row,embedding,0.724
+q048|s4|gold,Seated_Cable_Rows,Lat Pulldown with Resistance Bands,,,not in dataset (equipment),0.522
+q048|s4|gold,Seated_Cable_Rows,Superman Hold,,,not found,0.308
+q048|s4|end2end,Seated_Cable_Rows,Seated Dumbbell Row,One-Arm_Dumbbell_Row,One-Arm_Dumbbell_Row,exact,100.0
+q048|s4|end2end,Seated_Cable_Rows,Incline Dumbbell Press,Incline_Dumbbell_Press,Incline_Dumbbell_Press,exact,100.0
+q048|s4|end2end,Seated_Cable_Rows,Bodyweight Rows,,,not in dataset (equipment),0.473
+q049|s4|gold,Barbell_Lunge,Bodyweight Lunge,,,not in dataset (equipment),0.421
+q049|s4|gold,Barbell_Lunge,Step-Up,Dumbbell_Step_Ups,Dumbbell_Step_Ups,exact,100.0
+q049|s4|gold,Barbell_Lunge,Wall Sit,,,not found,0.411
+q049|s4|end2end,Barbell_Lunge,Bodyweight Squat,Bodyweight_Squat,Bodyweight_Squat,exact,100.0
+q049|s4|end2end,Barbell_Lunge,Step-Up,Dumbbell_Step_Ups,Dumbbell_Step_Ups,exact,100.0
+q049|s4|end2end,Barbell_Lunge,Wall Sit,,,not found,0.411
+q050|s4|gold,Barbell_Glute_Bridge,Bodyweight Glute Bridge,,,not in dataset (equipment),0.642
+q050|s4|gold,Barbell_Glute_Bridge,Donkey Kick,,,not found,0.489
+q050|s4|gold,Barbell_Glute_Bridge,Fire Hydrant,,,not found,0.297
+q050|s4|end2end,Barbell_Glute_Bridge,Bodyweight Glute Bridge,,,not in dataset (equipment),0.642
+q050|s4|end2end,Barbell_Glute_Bridge,Donkey Kick,,,not found,0.489
+q050|s4|end2end,Barbell_Glute_Bridge,Fire Hydrant,,,not found,0.297
+q051|s4|gold,Sumo_Deadlift,Cable Deadlift,Cable_Deadlifts,Cable_Deadlifts,fuzzy,96.55172413793103
+q051|s4|gold,Sumo_Deadlift,Romanian Deadlift,Romanian_Deadlift,Romanian_Deadlift,exact,100.0
+q051|s4|gold,Sumo_Deadlift,Cable Hip Thrust,,,not in dataset (equipment),0.634
+q051|s4|end2end,Sumo_Deadlift,Romanian Deadlift,Romanian_Deadlift,Romanian_Deadlift,exact,100.0
+q051|s4|end2end,Sumo_Deadlift,Hip Thrusts,Barbell_Hip_Thrust,Barbell_Hip_Thrust,exact,100.0
+q051|s4|end2end,Sumo_Deadlift,Bulgarian Split Squat,Split_Squat_with_Dumbbells,Split_Squat_with_Dumbbells,exact,100.0
+q052|s4|gold,Bent_Over_Barbell_Row,Dumbbell Row,One-Arm_Dumbbell_Row,One-Arm_Dumbbell_Row,exact,100.0
+q052|s4|gold,Bent_Over_Barbell_Row,Single Arm Dumbbell Row,One-Arm_Dumbbell_Row,One-Arm_Dumbbell_Row,exact,100.0
+q052|s4|gold,Bent_Over_Barbell_Row,Dumbbell Deadlift,,,not in dataset (equipment),0.717
+q052|s4|end2end,Bent_Over_Barbell_Row,Superman Hold,,,not found,0.308
+q052|s4|end2end,Bent_Over_Barbell_Row,Pull-Ups,Pullups,Pullups,exact,100.0
+q052|s4|end2end,Bent_Over_Barbell_Row,Band Pull-Aparts,Band_Pull_Apart,Band_Pull_Apart,embedding,0.674
+q053|s4|gold,Concentration_Curls,Barbell Curls,Barbell_Curl,Barbell_Curl,exact,100.0
+q053|s4|gold,Concentration_Curls,Pull-Up Bar Curls,Pullups,,hand,100.0
+q053|s4|gold,Concentration_Curls,Dumbbell Hammer Curls,Hammer_Curls,Hammer_Curls,exact,100.0
+q053|s4|end2end,Concentration_Curls,Standing Bicep Curls with a Water Bottle,Dumbbell_Bicep_Curl,,hand,100.0
+q053|s4|end2end,Concentration_Curls,Incline Dumbbell Curls (using a chair),Dumbbell_Bicep_Curl,,hand,100.0
+q053|s4|end2end,Concentration_Curls,Wall Push-Ups with Arm Raise,Pushups,Pushups,exact,100.0
+q054|s4|gold,Romanian_Deadlift,Cable Deadlift,Cable_Deadlifts,Cable_Deadlifts,fuzzy,96.55172413793103
+q054|s4|gold,Romanian_Deadlift,Bodyweight Deadlift,,,not in dataset (equipment),0.479
+q054|s4|gold,Romanian_Deadlift,Cable Romanian Deadlift,,,not in dataset (equipment),0.537
+q054|s4|end2end,Romanian_Deadlift,Single-leg deadlift using a water bottle,Barbell_Deadlift,,hand,100.0
+q054|s4|end2end,Romanian_Deadlift,Bulgarian split squat,Split_Squat_with_Dumbbells,Split_Squat_with_Dumbbells,exact,100.0
+q054|s4|end2end,Romanian_Deadlift,Hip thrust using a resistance band,,,not in dataset (equipment),0.562
+q055|s4|gold,Leg_Extensions,Bodyweight Leg Extensions,,,not in dataset (equipment),0.48
+q055|s4|gold,Leg_Extensions,Resistance Band Leg Extensions,,,not in dataset (equipment),0.551
+q055|s4|gold,Leg_Extensions,Machine Leg Extensions,Leg_Extensions,Leg_Extensions,exact,100.0
+q055|s4|end2end,Leg_Extensions,Bodyweight Squats,Bodyweight_Squat,Bodyweight_Squat,fuzzy,96.96969696969697
+q055|s4|end2end,Leg_Extensions,Wall Sit,,,not found,0.411
+q055|s4|end2end,Leg_Extensions,Step-Ups,Dumbbell_Step_Ups,Dumbbell_Step_Ups,exact,100.0
+q056|s4|gold,Bent_Over_Barbell_Row,Band Pull Apart,Band_Pull_Apart,Band_Pull_Apart,exact,100.0
+q056|s4|gold,Bent_Over_Barbell_Row,Bent Over Dumbbell Row,One-Arm_Dumbbell_Row,One-Arm_Dumbbell_Row,exact,100.0
+q056|s4|gold,Bent_Over_Barbell_Row,Single Arm Dumbbell Row,One-Arm_Dumbbell_Row,One-Arm_Dumbbell_Row,exact,100.0
+q056|s4|end2end,Bent_Over_Barbell_Row,Dumbbell Row,One-Arm_Dumbbell_Row,One-Arm_Dumbbell_Row,exact,100.0
+q056|s4|end2end,Bent_Over_Barbell_Row,Pull-Ups,Pullups,Pullups,exact,100.0
+q056|s4|end2end,Bent_Over_Barbell_Row,Bodyweight Rows,,,not in dataset (equipment),0.473
+q057|s4|gold,Leg_Extensions,Cable Leg Press,,,not in dataset (equipment),0.674
+q057|s4|gold,Leg_Extensions,Machine Leg Press,Leg_Press,Leg_Press,exact,100.0
+q057|s4|gold,Leg_Extensions,Bodyweight Squats,Bodyweight_Squat,Bodyweight_Squat,fuzzy,96.96969696969697
+q057|s4|end2end,Leg_Extensions,Bodyweight Squats,Bodyweight_Squat,Bodyweight_Squat,fuzzy,96.96969696969697
+q057|s4|end2end,Leg_Extensions,Wall Sit,,,not found,0.411
+q057|s4|end2end,Leg_Extensions,Step-Ups,Dumbbell_Step_Ups,Dumbbell_Step_Ups,exact,100.0
+q058|s4|gold,Preacher_Curl,Cable Curl,Standing_Biceps_Cable_Curl,Standing_Biceps_Cable_Curl,embedding,0.664
+q058|s4|gold,Preacher_Curl,Dumbbell Curl,Dumbbell_Bicep_Curl,Dumbbell_Bicep_Curl,exact,100.0
+q058|s4|gold,Preacher_Curl,EZ Bar Curl,EZ-Bar_Curl,EZ-Bar_Curl,embedding,0.803
+q058|s4|end2end,Preacher_Curl,Incline Dumbbell Curl,Incline_Dumbbell_Curl,Incline_Dumbbell_Curl,exact,100.0
+q058|s4|end2end,Preacher_Curl,Standing Dumbbell Curl,Dumbbell_Bicep_Curl,Dumbbell_Bicep_Curl,exact,100.0
+q058|s4|end2end,Preacher_Curl,Seated Dumbbell Curl,Seated_Dumbbell_Curl,Seated_Dumbbell_Curl,exact,100.0
+q059|s4|gold,Barbell_Squat,Banded Squat,,,not in dataset (equipment),0.611
+q059|s4|gold,Barbell_Squat,Bodyweight Squat,Bodyweight_Squat,Bodyweight_Squat,exact,100.0
+q059|s4|gold,Barbell_Squat,Banded Bulgarian Split Squat,,,not in dataset (equipment),0.45
+q059|s4|end2end,Barbell_Squat,Bodyweight Squats,Bodyweight_Squat,Bodyweight_Squat,fuzzy,96.96969696969697
+q059|s4|end2end,Barbell_Squat,Wall Sit,,,not found,0.411
+q059|s4|end2end,Barbell_Squat,Glute Bridges,Barbell_Glute_Bridge,Butt_Lift_Bridge,hand,100.0
+q060|s4|gold,Dumbbell_Bench_Press,Push-ups,Pushups,Pushups,exact,100.0
+q060|s4|gold,Dumbbell_Bench_Press,Floor Press,Floor_Press,Floor_Press,exact,100.0
+q060|s4|gold,Dumbbell_Bench_Press,Incline Push-ups,Incline_Push-Up,Incline_Push-Up,fuzzy,96.7741935483871
+q060|s4|end2end,Dumbbell_Bench_Press,Push-ups,Pushups,Pushups,exact,100.0
+q060|s4|end2end,Dumbbell_Bench_Press,Floor Press,Floor_Press,Floor_Press,exact,100.0
+q060|s4|end2end,Dumbbell_Bench_Press,Wall Press,,,not found,0.571
+q061|s4|gold,Leg_Extensions,Bodyweight Squats,Bodyweight_Squat,Bodyweight_Squat,fuzzy,96.96969696969697
+q061|s4|gold,Leg_Extensions,Wall Sit,,,not found,0.411
+q061|s4|gold,Leg_Extensions,Step-Ups,Dumbbell_Step_Ups,Dumbbell_Step_Ups,exact,100.0
+q061|s4|end2end,Leg_Extensions,Bodyweight Squats,Bodyweight_Squat,Bodyweight_Squat,fuzzy,96.96969696969697
+q061|s4|end2end,Leg_Extensions,Wall Sit,,,not found,0.411
+q061|s4|end2end,Leg_Extensions,Step-Ups,Dumbbell_Step_Ups,Dumbbell_Step_Ups,exact,100.0
+q062|s4|gold,EZ-Bar_Skullcrusher,Dumbbell Bench Press,Dumbbell_Bench_Press,Dumbbell_Bench_Press,exact,100.0
+q062|s4|gold,EZ-Bar_Skullcrusher,Chest Fly,Dumbbell_Flyes,Dumbbell_Flyes,exact,100.0
+q062|s4|gold,EZ-Bar_Skullcrusher,Push-Up,Pushups,Pushups,exact,100.0
+q062|s4|end2end,EZ-Bar_Skullcrusher,Tricep Push-Ups,Pushups,Pushups,exact,100.0
+q062|s4|end2end,EZ-Bar_Skullcrusher,Close-Grip Bench Press (using floor),Close-Grip_Barbell_Bench_Press,Close-Grip_Barbell_Bench_Press,exact,100.0
+q062|s4|end2end,EZ-Bar_Skullcrusher,Overhead Dips,Dips_-_Chest_Version,,hand,100.0
+q063|s4|gold,EZ-Bar_Skullcrusher,Dumbbell Bench Press,Dumbbell_Bench_Press,Dumbbell_Bench_Press,exact,100.0
+q063|s4|gold,EZ-Bar_Skullcrusher,Cable Fly,Cable_Crossover,Cable_Crossover,exact,100.0
+q063|s4|gold,EZ-Bar_Skullcrusher,EZ-Bar Bench Press,Close-Grip_EZ-Bar_Press,Close-Grip_EZ-Bar_Press,embedding+equipment,0.819
+q063|s4|end2end,EZ-Bar_Skullcrusher,Tricep dips,Dips_-_Triceps_Version,Dips_-_Triceps_Version,exact,100.0
+q063|s4|end2end,EZ-Bar_Skullcrusher,Close-grip push-ups,Pushups,Pushups,exact,100.0
+q063|s4|end2end,EZ-Bar_Skullcrusher,Overhead press with dumbbells,Dumbbell_Shoulder_Press,Dumbbell_Shoulder_Press,fuzzy,88.46153846153845
+q064|s4|gold,Split_Squat_with_Dumbbells,Bodyweight Squat,Bodyweight_Squat,Bodyweight_Squat,exact,100.0
+q064|s4|gold,Split_Squat_with_Dumbbells,Lunges,Barbell_Lunge,Bodyweight_Walking_Lunge,hand,100.0
+q064|s4|gold,Split_Squat_with_Dumbbells,Step-Ups,Dumbbell_Step_Ups,Dumbbell_Step_Ups,exact,100.0
+q064|s4|end2end,Split_Squat_with_Dumbbells,Bodyweight Squats,Bodyweight_Squat,Bodyweight_Squat,fuzzy,96.96969696969697
+q064|s4|end2end,Split_Squat_with_Dumbbells,Wall Sit,,,not found,0.411
+q064|s4|end2end,Split_Squat_with_Dumbbells,Step-Ups,Dumbbell_Step_Ups,Dumbbell_Step_Ups,exact,100.0
+q065|s4|gold,Dumbbell_Bicep_Curl,Pull-Up,Pullups,Pullups,exact,100.0
+q065|s4|gold,Dumbbell_Bicep_Curl,Dumbbell Concentration Curl,Concentration_Curls,Concentration_Curls,exact,100.0
+q065|s4|gold,Dumbbell_Bicep_Curl,Bench Dumbbell Curl,Seated_Dumbbell_Curl,Seated_Dumbbell_Curl,embedding+equipment,0.844
+q065|s4|end2end,Dumbbell_Bicep_Curl,Bodyweight Curl,,,not in dataset (equipment),0.467
+q065|s4|end2end,Dumbbell_Bicep_Curl,Incline Push-Up,Incline_Push-Up,Incline_Push-Up,exact,100.0
+q065|s4|end2end,Dumbbell_Bicep_Curl,Wall Ball Squeeze,,,not found,0.421
+q066|s4|gold,Cable_Crunch,Barbell Crunch,,,not in dataset (equipment),0.623
+q066|s4|gold,Cable_Crunch,Resistance Band Crunch,,,not in dataset (equipment),0.489
+q066|s4|gold,Cable_Crunch,Rope Crunch,Rope_Crunch,Rope_Crunch,exact,100.0
+q066|s4|end2end,Cable_Crunch,Floor Crunches,Crunches,Crunches,exact,100.0
+q066|s4|end2end,Cable_Crunch,Dead Bugs,Dead_Bug,Dead_Bug,fuzzy,94.11764705882352
+q066|s4|end2end,Cable_Crunch,Hanging Leg Raises,Hanging_Leg_Raise,Hanging_Leg_Raise,fuzzy,97.14285714285714
+q067|s4|gold,Barbell_Bench_Press_-_Medium_Grip,Dumbbell Bench Press,Dumbbell_Bench_Press,Dumbbell_Bench_Press,exact,100.0
+q067|s4|gold,Barbell_Bench_Press_-_Medium_Grip,Push-Up,Pushups,Pushups,exact,100.0
+q067|s4|gold,Barbell_Bench_Press_-_Medium_Grip,Incline Dumbbell Press,Incline_Dumbbell_Press,Incline_Dumbbell_Press,exact,100.0
+q067|s4|end2end,Barbell_Bench_Press_-_Medium_Grip,Push-ups,Pushups,Pushups,exact,100.0
+q067|s4|end2end,Barbell_Bench_Press_-_Medium_Grip,Dumbbell press,Dumbbell_Bench_Press,Dumbbell_Bench_Press,exact,100.0
+q067|s4|end2end,Barbell_Bench_Press_-_Medium_Grip,Wall push-ups,Pushups,Pushups,exact,100.0
+q068|s4|gold,Front_Barbell_Squat,Kettlebell Squat,Goblet_Squat,Goblet_Squat,embedding+equipment,0.829
+q068|s4|gold,Front_Barbell_Squat,Smith Machine Squat,Smith_Machine_Squat,Smith_Machine_Squat,exact,100.0
+q068|s4|gold,Front_Barbell_Squat,Rack Squat,Barbell_Squat,Barbell_Squat,fuzzy,90.0
+q068|s4|end2end,Front_Barbell_Squat,Bodyweight Squat,Bodyweight_Squat,Bodyweight_Squat,exact,100.0
+q068|s4|end2end,Front_Barbell_Squat,Wall Sit,,,not found,0.411
+q068|s4|end2end,Front_Barbell_Squat,Step-Ups,Dumbbell_Step_Ups,Dumbbell_Step_Ups,exact,100.0
+q069|s4|gold,Hack_Squat,Bench Press,Barbell_Bench_Press_-_Medium_Grip,Barbell_Bench_Press_-_Medium_Grip,exact,100.0
+q069|s4|gold,Hack_Squat,Machine Leg Press,Leg_Press,Leg_Press,exact,100.0
+q069|s4|gold,Hack_Squat,Band Squat,,,not in dataset (equipment),0.736
+q069|s4|end2end,Hack_Squat,Bodyweight Squat,Bodyweight_Squat,Bodyweight_Squat,exact,100.0
+q069|s4|end2end,Hack_Squat,Wall Sit,,,not found,0.411
+q069|s4|end2end,Hack_Squat,Step-Up,Dumbbell_Step_Ups,Dumbbell_Step_Ups,exact,100.0
+q070|s4|gold,Dumbbell_Bench_Press,Push-Up,Pushups,Pushups,exact,100.0
+q070|s4|gold,Dumbbell_Bench_Press,Floor Press,Floor_Press,Floor_Press,exact,100.0
+q070|s4|gold,Dumbbell_Bench_Press,Dumbbell Floor Press,Dumbbell_Floor_Press,Dumbbell_Floor_Press,exact,100.0
+q070|s4|end2end,Dumbbell_Bench_Press,Push-ups,Pushups,Pushups,exact,100.0
+q070|s4|end2end,Dumbbell_Bench_Press,Wall push-ups,Pushups,Pushups,exact,100.0
+q070|s4|end2end,Dumbbell_Bench_Press,Bodyweight chest dips,,,not in dataset (equipment),0.589
+q071|s4|gold,Arnold_Dumbbell_Press,Kettlebell Press,One-Arm_Kettlebell_Push_Press,Kettlebell_Seated_Press,hand,0.835
+q071|s4|gold,Arnold_Dumbbell_Press,Pull-Up Bar Push-Up,Pullups,,hand,100.0
+q071|s4|gold,Arnold_Dumbbell_Press,Kettlebell Floor Press,Alternating_Floor_Press,,hand,0.821
+q071|s4|end2end,Arnold_Dumbbell_Press,Push-ups,Pushups,Pushups,exact,100.0
+q071|s4|end2end,Arnold_Dumbbell_Press,Diamond push-ups,Pushups,Pushups,exact,100.0
+q071|s4|end2end,Arnold_Dumbbell_Press,Tricep dips,Dips_-_Triceps_Version,Dips_-_Triceps_Version,exact,100.0
+q072|s4|gold,Standing_Calf_Raises,Bodyweight Calf Raises,,,not in dataset (equipment),0.375
+q072|s4|gold,Standing_Calf_Raises,Step-Ups on a Stool,Dumbbell_Step_Ups,Dumbbell_Step_Ups,exact,100.0
+q072|s4|gold,Standing_Calf_Raises,Wall Calf Raises,Standing_Calf_Raises,,hand,100.0
+q072|s4|end2end,Standing_Calf_Raises,Bodyweight Calf Raises,,,not in dataset (equipment),0.375
+q072|s4|end2end,Standing_Calf_Raises,Step-Ups on a Stool,Dumbbell_Step_Ups,Dumbbell_Step_Ups,exact,100.0
+q072|s4|end2end,Standing_Calf_Raises,Heel Raises on the Floor,Alternate_Heel_Touchers,Alternate_Heel_Touchers,embedding,0.688
+q073|s4|gold,Triceps_Pushdown,Tricep Dips,Dips_-_Triceps_Version,Dips_-_Triceps_Version,exact,100.0
+q073|s4|gold,Triceps_Pushdown,Close-Grip Push-Ups,Pushups,Pushups,exact,100.0
+q073|s4|gold,Triceps_Pushdown,Overhead Press,Standing_Military_Press,Standing_Military_Press,exact,100.0
+q073|s4|end2end,Triceps_Pushdown,Close-Grip Push-Ups,Pushups,Pushups,exact,100.0
+q073|s4|end2end,Triceps_Pushdown,Triceps Dips,Dips_-_Triceps_Version,Dips_-_Triceps_Version,exact,100.0
+q073|s4|end2end,Triceps_Pushdown,Wall Push-Ups,Pushups,Pushups,exact,100.0
+q074|s4|gold,Good_Morning,Deadlift,Barbell_Deadlift,Barbell_Deadlift,exact,100.0
+q074|s4|gold,Good_Morning,Hip Thrust,Barbell_Hip_Thrust,Barbell_Hip_Thrust,exact,100.0
+q074|s4|gold,Good_Morning,Glute Bridge,Barbell_Glute_Bridge,Butt_Lift_Bridge,hand,100.0
+q074|s4|end2end,Good_Morning,Deadlifts,Barbell_Deadlift,Barbell_Deadlift,exact,100.0
+q074|s4|end2end,Good_Morning,Hip Thrusts,Barbell_Hip_Thrust,Barbell_Hip_Thrust,exact,100.0
+q074|s4|end2end,Good_Morning,Bodyweight Squats,Bodyweight_Squat,Bodyweight_Squat,fuzzy,96.96969696969697
+q075|s4|gold,Barbell_Deadlift,Pull-Up,Pullups,Pullups,exact,100.0
+q075|s4|gold,Barbell_Deadlift,Cable Row,Seated_Cable_Rows,Seated_Cable_Rows,exact,100.0
+q075|s4|gold,Barbell_Deadlift,Bodyweight Deadlift,,,not in dataset (equipment),0.479
+q075|s4|end2end,Barbell_Deadlift,Single-leg Romanian Deadlift,Romanian_Deadlift,Romanian_Deadlift,exact,100.0
+q075|s4|end2end,Barbell_Deadlift,Hip Thrusts,Barbell_Hip_Thrust,Barbell_Hip_Thrust,exact,100.0
+q075|s4|end2end,Barbell_Deadlift,Glute Bridge,Barbell_Glute_Bridge,Butt_Lift_Bridge,hand,100.0
+q076|s4|gold,Wide-Grip_Lat_Pulldown,Cable Row,Seated_Cable_Rows,Seated_Cable_Rows,exact,100.0
+q076|s4|gold,Wide-Grip_Lat_Pulldown,Bent-Over Row on a Bench,,,not in dataset (equipment),0.627
+q076|s4|gold,Wide-Grip_Lat_Pulldown,Box Reverse Fly,,,not in dataset (equipment),0.393
+q076|s4|end2end,Wide-Grip_Lat_Pulldown,Bodyweight Rows,,,not in dataset (equipment),0.473
+q076|s4|end2end,Wide-Grip_Lat_Pulldown,Inverted Rows,Inverted_Row,Inverted_Row,exact,100.0
+q076|s4|end2end,Wide-Grip_Lat_Pulldown,Pull-Ups,Pullups,Pullups,exact,100.0
+q077|s4|gold,Dumbbell_Step_Ups,Bodyweight Step-Ups,Dumbbell_Step_Ups,Dumbbell_Step_Ups,exact,100.0
+q077|s4|gold,Dumbbell_Step_Ups,Plyometric Step-Ups,Dumbbell_Step_Ups,Dumbbell_Step_Ups,exact,100.0
+q077|s4|gold,Dumbbell_Step_Ups,Bodyweight Lunges,,,not in dataset (equipment),0.365
+q077|s4|end2end,Dumbbell_Step_Ups,Bodyweight Step-Ups,Dumbbell_Step_Ups,Dumbbell_Step_Ups,exact,100.0
+q077|s4|end2end,Dumbbell_Step_Ups,Plyometric Box Jumps,,,not in dataset (equipment),0.412
+q077|s4|end2end,Dumbbell_Step_Ups,Wall Sit to Stand,,,not found,0.454
+q078|s4|gold,Decline_Barbell_Bench_Press,Cable Fly,Cable_Crossover,Cable_Crossover,exact,100.0
+q078|s4|gold,Decline_Barbell_Bench_Press,Dumbbell Fly,Dumbbell_Flyes,Dumbbell_Flyes,exact,100.0
+q078|s4|gold,Decline_Barbell_Bench_Press,Incline Dumbbell Press,Incline_Dumbbell_Press,Incline_Dumbbell_Press,exact,100.0
+q078|s4|end2end,Decline_Barbell_Bench_Press,Push-up,Pushups,Pushups,exact,100.0
+q078|s4|end2end,Decline_Barbell_Bench_Press,Wall push-up,Pushups,Pushups,exact,100.0
+q078|s4|end2end,Decline_Barbell_Bench_Press,Floor press,Floor_Press,Floor_Press,exact,100.0
+q079|s4|gold,Barbell_Hip_Thrust,Glute Bridge,Barbell_Glute_Bridge,Butt_Lift_Bridge,hand,100.0
+q079|s4|gold,Barbell_Hip_Thrust,Donkey Kick,,,not found,0.489
+q079|s4|gold,Barbell_Hip_Thrust,Bulgarian Split Squat,Split_Squat_with_Dumbbells,Split_Squat_with_Dumbbells,exact,100.0
+q079|s4|end2end,Barbell_Hip_Thrust,Bodyweight Squats,Bodyweight_Squat,Bodyweight_Squat,fuzzy,96.96969696969697
+q079|s4|end2end,Barbell_Hip_Thrust,Donkey Kicks,,,not found,0.549
+q079|s4|end2end,Barbell_Hip_Thrust,Glute Bridges,Barbell_Glute_Bridge,Butt_Lift_Bridge,hand,100.0
+q080|s4|gold,Dumbbell_Flyes,Kettlebell Flyes,,,not in dataset (equipment),0.734
+q080|s4|gold,Dumbbell_Flyes,Pull-Up Bar Chest Flyes,,,not in dataset (equipment),0.672
+q080|s4|gold,Dumbbell_Flyes,Bench Dips,Bench_Dips,Bench_Dips,exact,100.0
+q080|s4|end2end,Dumbbell_Flyes,Push-ups,Pushups,Pushups,exact,100.0
+q080|s4|end2end,Dumbbell_Flyes,Inchworms,,,not found,0.277
+q080|s4|end2end,Dumbbell_Flyes,Wall push-ups,Pushups,Pushups,exact,100.0
+q081|s4|gold,Dumbbell_Step_Ups,Barbell Hip Thrust,Barbell_Hip_Thrust,Barbell_Hip_Thrust,exact,100.0
+q081|s4|gold,Dumbbell_Step_Ups,Bench Press,Barbell_Bench_Press_-_Medium_Grip,Barbell_Bench_Press_-_Medium_Grip,exact,100.0
+q081|s4|gold,Dumbbell_Step_Ups,Box Squats,Box_Squat,Box_Squat,fuzzy,94.73684210526316
+q081|s4|end2end,Dumbbell_Step_Ups,Bodyweight Squats,Bodyweight_Squat,Bodyweight_Squat,fuzzy,96.96969696969697
+q081|s4|end2end,Dumbbell_Step_Ups,Wall Sit,,,not found,0.411
+q081|s4|end2end,Dumbbell_Step_Ups,Step-Over,,,not in dataset (equipment),0.299
+q082|s4|gold,Preacher_Curl,Dumbbell Curl,Dumbbell_Bicep_Curl,Dumbbell_Bicep_Curl,exact,100.0
+q082|s4|gold,Preacher_Curl,Hammer Curl,Hammer_Curls,Hammer_Curls,exact,100.0
+q082|s4|gold,Preacher_Curl,Cable Curl,Standing_Biceps_Cable_Curl,Standing_Biceps_Cable_Curl,embedding,0.664
+q082|s4|end2end,Preacher_Curl,Cable Curl,Standing_Biceps_Cable_Curl,Standing_Biceps_Cable_Curl,embedding,0.664
+q082|s4|end2end,Preacher_Curl,Dumbbell Curl,Dumbbell_Bicep_Curl,Dumbbell_Bicep_Curl,exact,100.0
+q082|s4|end2end,Preacher_Curl,EZ Bar Curl,EZ-Bar_Curl,EZ-Bar_Curl,embedding,0.803
+q083|s4|gold,Dumbbell_Bench_Press,Band Bench Press,Bench_Press_-_With_Bands,Bench_Press_-_With_Bands,embedding+equipment,0.804
+q083|s4|gold,Dumbbell_Bench_Press,Bodyweight Bench Press,Barbell_Bench_Press_-_Medium_Grip,,hand,100.0
+q083|s4|gold,Dumbbell_Bench_Press,Banded Incline Push-Up,,,not in dataset (equipment),0.528
+q083|s4|end2end,Dumbbell_Bench_Press,Push-ups,Pushups,Pushups,exact,100.0
+q083|s4|end2end,Dumbbell_Bench_Press,Floor Press,Floor_Press,Floor_Press,exact,100.0
+q083|s4|end2end,Dumbbell_Bench_Press,Wall Push-ups,Pushups,Pushups,exact,100.0
+q084|s4|gold,Barbell_Glute_Bridge,Bodyweight Glute Bridge,,,not in dataset (equipment),0.642
+q084|s4|gold,Barbell_Glute_Bridge,Single-Leg Glute Bridge,Barbell_Glute_Bridge,Single_Leg_Glute_Bridge,hand,100.0
+q084|s4|gold,Barbell_Glute_Bridge,Donkey Kick,,,not found,0.489
+q084|s4|end2end,Barbell_Glute_Bridge,Bodyweight Hip Thrusts,,,not in dataset (equipment),0.508
+q084|s4|end2end,Barbell_Glute_Bridge,Donkey Kicks,,,not found,0.549
+q084|s4|end2end,Barbell_Glute_Bridge,Single-Leg Glute Bridge,Barbell_Glute_Bridge,Single_Leg_Glute_Bridge,hand,100.0
+q085|s4|gold,Face_Pull,Lat Pulldown,Wide-Grip_Lat_Pulldown,Wide-Grip_Lat_Pulldown,exact,100.0
+q085|s4|gold,Face_Pull,Pull-Up,Pullups,Pullups,exact,100.0
+q085|s4|gold,Face_Pull,Rows with a Rope,,,not in dataset (equipment),0.632
+q085|s4|end2end,Face_Pull,Resistance Band Face Pulls,,,not in dataset (equipment),0.579
+q085|s4|end2end,Face_Pull,Elastic Band Face Pulls,,,not in dataset (equipment),0.572
+q085|s4|end2end,Face_Pull,Bodyweight Face Pulls,,,not in dataset (equipment),0.394
+q086|s4|gold,Standing_Dumbbell_Upright_Row,Bent-Over Dumbbell Shoulder Press,Dumbbell_Shoulder_Press,,hand,100.0
+q086|s4|gold,Standing_Dumbbell_Upright_Row,Dumbbell Lateral Raise,Side_Lateral_Raise,Side_Lateral_Raise,exact,100.0
+q086|s4|gold,Standing_Dumbbell_Upright_Row,Dumbbell Front Raise,Front_Dumbbell_Raise,Front_Dumbbell_Raise,fuzzy,100.0
+q086|s4|end2end,Standing_Dumbbell_Upright_Row,Push Press,,,not found,0.632
+q086|s4|end2end,Standing_Dumbbell_Upright_Row,Dumbbell Shoulder Press,Dumbbell_Shoulder_Press,Dumbbell_Shoulder_Press,exact,100.0
+q086|s4|end2end,Standing_Dumbbell_Upright_Row,Bodyweight Overhead Press,,,not in dataset (equipment),0.473
+q087|s4|gold,Barbell_Hip_Thrust,Bodyweight Hip Thrust,,,not in dataset (equipment),0.508
+q087|s4|gold,Barbell_Hip_Thrust,Single-Leg Glute Bridge,Barbell_Glute_Bridge,Single_Leg_Glute_Bridge,hand,100.0
+q087|s4|gold,Barbell_Hip_Thrust,Banded Hip Thrust,,,not in dataset (equipment),0.51
+q087|s4|end2end,Barbell_Hip_Thrust,Bodyweight Squats,Bodyweight_Squat,Bodyweight_Squat,fuzzy,96.96969696969697
+q087|s4|end2end,Barbell_Hip_Thrust,Glute Bridges,Barbell_Glute_Bridge,Butt_Lift_Bridge,hand,100.0
+q087|s4|end2end,Barbell_Hip_Thrust,Donkey Kicks,,,not found,0.549
+q088|s4|gold,Dumbbell_Lunges,Bodyweight Squats,Bodyweight_Squat,Bodyweight_Squat,fuzzy,96.96969696969697
+q088|s4|gold,Dumbbell_Lunges,Step-Ups,Dumbbell_Step_Ups,Dumbbell_Step_Ups,exact,100.0
+q088|s4|gold,Dumbbell_Lunges,Wall Sit,,,not found,0.411
+q088|s4|end2end,Dumbbell_Lunges,Bodyweight Squats,Bodyweight_Squat,Bodyweight_Squat,fuzzy,96.96969696969697
+q088|s4|end2end,Dumbbell_Lunges,Wall Sit,,,not found,0.411
+q088|s4|end2end,Dumbbell_Lunges,Step-Ups,Dumbbell_Step_Ups,Dumbbell_Step_Ups,exact,100.0
+q089|s4|gold,Barbell_Lunge,Bodyweight Lunge,,,not in dataset (equipment),0.421
+q089|s4|gold,Barbell_Lunge,Step-Up,Dumbbell_Step_Ups,Dumbbell_Step_Ups,exact,100.0
+q089|s4|gold,Barbell_Lunge,Wall Sit,,,not found,0.411
+q089|s4|end2end,Barbell_Lunge,Bodyweight Squats,Bodyweight_Squat,Bodyweight_Squat,fuzzy,96.96969696969697
+q089|s4|end2end,Barbell_Lunge,Push-ups,Pushups,Pushups,exact,100.0
+q089|s4|end2end,Barbell_Lunge,Glute Bridges,Barbell_Glute_Bridge,Butt_Lift_Bridge,hand,100.0
+q090|s4|gold,Barbell_Glute_Bridge,Bodyweight Glute Bridge,,,not in dataset (equipment),0.642
+q090|s4|gold,Barbell_Glute_Bridge,Single-Leg Glute Bridge,Barbell_Glute_Bridge,Single_Leg_Glute_Bridge,hand,100.0
+q090|s4|gold,Barbell_Glute_Bridge,Hip Thrusts with Dumbbell,,,not in dataset (equipment),0.581
+q090|s4|end2end,Barbell_Glute_Bridge,Bodyweight Hip Thrusts,,,not in dataset (equipment),0.508
+q090|s4|end2end,Barbell_Glute_Bridge,Donkey Kicks,,,not found,0.549
+q090|s4|end2end,Barbell_Glute_Bridge,Fire Hydrants,,,not found,0.283
+q091|s4|gold,Butterfly,Dumbbell Chest Fly,Dumbbell_Flyes,Dumbbell_Flyes,exact,100.0
+q091|s4|gold,Butterfly,Dumbbell Fly with Elbow Flexion,Dumbbell_Flyes,Dumbbell_Flyes,exact,100.0
+q091|s4|gold,Butterfly,Dumbbell Prone Fly,Dumbbell_Flyes,Seated_Bent-Over_Rear_Delt_Raise,hand,0.712
+q091|s4|end2end,Butterfly,Dumbbell Fly,Dumbbell_Flyes,Dumbbell_Flyes,exact,100.0
+q091|s4|end2end,Butterfly,Push-Up,Pushups,Pushups,exact,100.0
+q091|s4|end2end,Butterfly,Dumbbell Chest Press,Close-Grip_Dumbbell_Press,Dumbbell_Bench_Press,hand,0.716
+q092|s4|gold,Split_Squat_with_Dumbbells,Band Step-Up,,,not in dataset (equipment),0.315
+q092|s4|gold,Split_Squat_with_Dumbbells,Banded Lunge,,,not in dataset (equipment),0.316
+q092|s4|gold,Split_Squat_with_Dumbbells,Banded Bulgarian Split Squat,,,not in dataset (equipment),0.45
+q092|s4|end2end,Split_Squat_with_Dumbbells,Walking lunges,Barbell_Lunge,Barbell_Lunge,exact,100.0
+q092|s4|end2end,Split_Squat_with_Dumbbells,Reverse lunges,Barbell_Lunge,,hand,100.0
+q092|s4|end2end,Split_Squat_with_Dumbbells,Step-ups,Dumbbell_Step_Ups,Dumbbell_Step_Ups,exact,100.0
+q093|s4|gold,Dumbbell_Shoulder_Press,Kettlebell Overhead Press,One-Arm_Kettlebell_Push_Press,One-Arm_Kettlebell_Push_Press,embedding+equipment,0.801
+q093|s4|gold,Dumbbell_Shoulder_Press,Kettlebell Front Raise,Kettlebell_Sumo_High_Pull,Kettlebell_Sumo_High_Pull,embedding,0.711
+q093|s4|gold,Dumbbell_Shoulder_Press,Kettlebell Lateral Raise,,,not in dataset (equipment),0.712
+q093|s4|end2end,Dumbbell_Shoulder_Press,KB Front Raise,,,not in dataset (equipment),0.286
+q093|s4|end2end,Dumbbell_Shoulder_Press,KB Overhead Press,,,not in dataset (equipment),0.374
+q093|s4|end2end,Dumbbell_Shoulder_Press,KB Lateral Raise,,,not in dataset (equipment),0.319
+q094|s4|gold,Triceps_Pushdown,Dumbbell Overhead Press,Dumbbell_Shoulder_Press,Dumbbell_Shoulder_Press,exact,100.0
+q094|s4|gold,Triceps_Pushdown,Dumbbell Triceps Extension,Standing_Dumbbell_Triceps_Extension,Standing_Dumbbell_Triceps_Extension,embedding,0.806
+q094|s4|gold,Triceps_Pushdown,Bench Dips,Bench_Dips,Bench_Dips,exact,100.0
+q094|s4|end2end,Triceps_Pushdown,Dumbbell Overhead Press,Dumbbell_Shoulder_Press,Dumbbell_Shoulder_Press,exact,100.0
+q094|s4|end2end,Triceps_Pushdown,Dumbbell Tricep Extension,Lying_Dumbbell_Tricep_Extension,Lying_Dumbbell_Tricep_Extension,fuzzy,89.28571428571429
+q094|s4|end2end,Triceps_Pushdown,Dumbbell Bench Press,Dumbbell_Bench_Press,Dumbbell_Bench_Press,exact,100.0
+q095|s4|gold,Cable_Crossover,Pull-Up,Pullups,Pullups,exact,100.0
+q095|s4|gold,Cable_Crossover,Assisted Pull-Up,Pullups,Pullups,exact,100.0
+q095|s4|gold,Cable_Crossover,Chin-Up,Chin-Up,Chin-Up,exact,100.0
+q095|s4|end2end,Cable_Crossover,Dumbbell Fly,Dumbbell_Flyes,Dumbbell_Flyes,exact,100.0
+q095|s4|end2end,Cable_Crossover,Resistance Band Fly,,,not in dataset (equipment),0.545
+q095|s4|end2end,Cable_Crossover,Bodyweight Fly,,,not in dataset (equipment),0.35
+q096|s4|gold,Lying_Leg_Curls,Banded Hamstring Curls,,,not in dataset (equipment),0.61
+q096|s4|gold,Lying_Leg_Curls,Dumbbell Romanian Deadlifts,,,not in dataset (equipment),0.603
+q096|s4|gold,Lying_Leg_Curls,Banded Hip Extensions,,,not in dataset (equipment),0.624
+q096|s4|end2end,Lying_Leg_Curls,Romanian Deadlift,Romanian_Deadlift,Romanian_Deadlift,exact,100.0
+q096|s4|end2end,Lying_Leg_Curls,Banded Hip Thrust,,,not in dataset (equipment),0.51
+q096|s4|end2end,Lying_Leg_Curls,Dumbbell Hip Flip,,,not in dataset (equipment),0.612
+q097|s4|gold,Decline_Barbell_Bench_Press,Dumbbell Bench Press,Dumbbell_Bench_Press,Dumbbell_Bench_Press,exact,100.0
+q097|s4|gold,Decline_Barbell_Bench_Press,Incline Barbell Bench Press,Decline_Barbell_Bench_Press,Barbell_Incline_Bench_Press_-_Medium_Grip,hand,92.5925925925926
+q097|s4|gold,Decline_Barbell_Bench_Press,Barbell Floor Press,Floor_Press,Floor_Press,exact,100.0
+q097|s4|end2end,Decline_Barbell_Bench_Press,Bodyweight Squat,Bodyweight_Squat,Bodyweight_Squat,exact,100.0
+q097|s4|end2end,Decline_Barbell_Bench_Press,Push-Up,Pushups,Pushups,exact,100.0
+q097|s4|end2end,Decline_Barbell_Bench_Press,Wall Sit,,,not found,0.411
+q098|s4|gold,Cable_Crunch,Crunch,Crunches,Crunches,exact,100.0
+q098|s4|gold,Cable_Crunch,Leg Raises,Standing_Calf_Raises,Hanging_Leg_Raise,hand,0.703
+q098|s4|gold,Cable_Crunch,Hanging Leg Raises,Hanging_Leg_Raise,Hanging_Leg_Raise,fuzzy,97.14285714285714
+q098|s4|end2end,Cable_Crunch,Hanging Leg Raise,Hanging_Leg_Raise,Hanging_Leg_Raise,exact,100.0
+q098|s4|end2end,Cable_Crunch,Dead Bug,Dead_Bug,Dead_Bug,exact,100.0
+q098|s4|end2end,Cable_Crunch,Plank with Shoulder Taps,Plank,Plank,exact,100.0
+q099|s4|gold,Butterfly,Bent-over Rows,Bent_Over_Barbell_Row,Bent_Over_Barbell_Row,fuzzy,96.2962962962963
+q099|s4|gold,Butterfly,Inchworms,,,not found,0.277
+q099|s4|gold,Butterfly,Chest Flys on the Floor,Dumbbell_Flyes,,hand,100.0
+q099|s4|end2end,Butterfly,Push-ups,Pushups,Pushups,exact,100.0
+q099|s4|end2end,Butterfly,Inchworms,,,not found,0.277
+q099|s4|end2end,Butterfly,Wall push-ups,Pushups,Pushups,exact,100.0
+q100|s4|gold,Leg_Press,Dumbbell Squat,Dumbbell_Squat,Dumbbell_Squat,exact,100.0
+q100|s4|gold,Leg_Press,Dumbbell Deadlift,,,not in dataset (equipment),0.717
+q100|s4|gold,Leg_Press,Dumbbell Lunges,Dumbbell_Lunges,Dumbbell_Lunges,exact,100.0
+q100|s4|end2end,Leg_Press,Bodyweight Squats,Bodyweight_Squat,Bodyweight_Squat,fuzzy,96.96969696969697
+q100|s4|end2end,Leg_Press,Wall Sit,,,not found,0.411
+q100|s4|end2end,Leg_Press,Step-Ups,Dumbbell_Step_Ups,Dumbbell_Step_Ups,exact,100.0
+q101|s4|gold,Goblet_Squat,Band Squat,,,not in dataset (equipment),0.736
+q101|s4|gold,Goblet_Squat,Band Deadlift,,,not in dataset (equipment),0.694
+q101|s4|gold,Goblet_Squat,Band Bulgarian Split Squat,,,not in dataset (equipment),0.519
+q101|s4|end2end,Goblet_Squat,Band Squat,,,not in dataset (equipment),0.736
+q101|s4|end2end,Goblet_Squat,Band Deadlift,,,not in dataset (equipment),0.694
+q101|s4|end2end,Goblet_Squat,Band Bulgarian Split Squat,,,not in dataset (equipment),0.519
+q102|s4|gold,Arnold_Dumbbell_Press,Kettlebell Overhead Press,One-Arm_Kettlebell_Push_Press,One-Arm_Kettlebell_Push_Press,embedding+equipment,0.801
+q102|s4|gold,Arnold_Dumbbell_Press,Kettlebell Front Raise,Kettlebell_Sumo_High_Pull,Kettlebell_Sumo_High_Pull,embedding,0.711
+q102|s4|gold,Arnold_Dumbbell_Press,Kettlebell Lateral Raise,,,not in dataset (equipment),0.712
+q102|s4|end2end,Arnold_Dumbbell_Press,Overhead Press,Standing_Military_Press,Standing_Military_Press,exact,100.0
+q102|s4|end2end,Arnold_Dumbbell_Press,Push Press,,,not found,0.632
+q102|s4|end2end,Arnold_Dumbbell_Press,Dumbbell Shoulder Press,Dumbbell_Shoulder_Press,Dumbbell_Shoulder_Press,exact,100.0
+q103|s4|gold,T-Bar_Row_with_Handle,Dumbbell Row,One-Arm_Dumbbell_Row,One-Arm_Dumbbell_Row,exact,100.0
+q103|s4|gold,T-Bar_Row_with_Handle,Bent-Over Dumbbell Row,One-Arm_Dumbbell_Row,One-Arm_Dumbbell_Row,exact,100.0
+q103|s4|gold,T-Bar_Row_with_Handle,Dumbbell Deadlift,,,not in dataset (equipment),0.717
+q103|s4|end2end,T-Bar_Row_with_Handle,Bent Over Row,Bent_Over_Barbell_Row,Bent_Over_Barbell_Row,exact,100.0
+q103|s4|end2end,T-Bar_Row_with_Handle,Reverse Fly,Reverse_Flyes,Reverse_Flyes,fuzzy,91.66666666666666
+q103|s4|end2end,T-Bar_Row_with_Handle,Chin-Up,Chin-Up,Chin-Up,exact,100.0
+q104|s4|gold,Dumbbell_Flyes,Pull-Up,Pullups,Pullups,exact,100.0
+q104|s4|gold,Dumbbell_Flyes,Assisted Pull-Up,Pullups,Pullups,exact,100.0
+q104|s4|gold,Dumbbell_Flyes,Barbell Chest Fly (using pull-up bar as substitute for barbell),,,not in dataset (equipment),0.439
+q104|s4|end2end,Dumbbell_Flyes,Inchworms,,,not found,0.277
+q104|s4|end2end,Dumbbell_Flyes,Push-ups,Pushups,Pushups,exact,100.0
+q104|s4|end2end,Dumbbell_Flyes,Wall push-ups,Pushups,Pushups,exact,100.0
+q105|s4|gold,Power_Clean,Banded Deadlift,,,not in dataset (equipment),0.627
+q105|s4|gold,Power_Clean,Dumbbell Snatch,,,not in dataset (equipment),0.629
+q105|s4|gold,Power_Clean,Banded Pull-Apart,,,not in dataset (equipment),0.57
+q105|s4|end2end,Power_Clean,Jump Squat,Barbell_Squat,Freehand_Jump_Squat,hand,100.0
+q105|s4|end2end,Power_Clean,Burpee,,,not found,0.252
+q105|s4|end2end,Power_Clean,Mountain Climbers,,,not found,0.322
+q106|s4|gold,Hammer_Curls,Barbell Curl,Barbell_Curl,Barbell_Curl,exact,100.0
+q106|s4|gold,Hammer_Curls,Concentration Curl,Concentration_Curls,Concentration_Curls,exact,100.0
+q106|s4|gold,Hammer_Curls,Standing Barbell Curl,Barbell_Curl,Barbell_Curl,exact,100.0
+q106|s4|end2end,Hammer_Curls,Barbell Curl,Barbell_Curl,Barbell_Curl,exact,100.0
+q106|s4|end2end,Hammer_Curls,Zottman Curl,Zottman_Curl,Zottman_Curl,exact,100.0
+q106|s4|end2end,Hammer_Curls,Concentration Curl,Concentration_Curls,Concentration_Curls,exact,100.0
+q107|s4|gold,Cable_Crossover,Push-ups,Pushups,Pushups,exact,100.0
+q107|s4|gold,Cable_Crossover,Dumbbell Flyes,Dumbbell_Flyes,Dumbbell_Flyes,exact,100.0
+q107|s4|gold,Cable_Crossover,Bent-over Reverse Flyes,Reverse_Flyes,Seated_Bent-Over_Rear_Delt_Raise,hand,100.0
+q107|s4|end2end,Cable_Crossover,Dumbbell Fly,Dumbbell_Flyes,Dumbbell_Flyes,exact,100.0
+q107|s4|end2end,Cable_Crossover,Resistance Band Fly,,,not in dataset (equipment),0.545
+q107|s4|end2end,Cable_Crossover,Bodyweight Fly,,,not in dataset (equipment),0.35
+q108|s4|gold,Cable_Crossover,Push-ups,Pushups,Pushups,exact,100.0
+q108|s4|gold,Cable_Crossover,Bent-over rows,Bent_Over_Barbell_Row,Bent_Over_Barbell_Row,fuzzy,96.2962962962963
+q108|s4|gold,Cable_Crossover,Tricep dips,Dips_-_Triceps_Version,Dips_-_Triceps_Version,exact,100.0
+q108|s4|end2end,Cable_Crossover,Bodyweight Flyes,,,not in dataset (equipment),0.297
+q108|s4|end2end,Cable_Crossover,Push-Ups with Arm Extensions,Pushups,Pushups,exact,100.0
+q108|s4|end2end,Cable_Crossover,Prone Arm Raises,Single-Arm_Push-Up,Single-Arm_Push-Up,embedding,0.663
+q109|s4|gold,Concentration_Curls,Dumbbell Hammer Curls,Hammer_Curls,Hammer_Curls,exact,100.0
+q109|s4|gold,Concentration_Curls,Dumbbell Reverse Curls,Dumbbell_Bicep_Curl,Dumbbell_Bicep_Curl,exact,100.0
+q109|s4|gold,Concentration_Curls,Dumbbell Bicep Curls,Dumbbell_Bicep_Curl,Dumbbell_Bicep_Curl,fuzzy,97.43589743589743
+q109|s4|end2end,Concentration_Curls,Dumbbell Curls,Dumbbell_Bicep_Curl,Dumbbell_Bicep_Curl,exact,100.0
+q109|s4|end2end,Concentration_Curls,Dumbbell Hammer Curls,Hammer_Curls,Hammer_Curls,exact,100.0
+q109|s4|end2end,Concentration_Curls,Dumbbell Reverse Curls,Dumbbell_Bicep_Curl,Dumbbell_Bicep_Curl,exact,100.0
+q110|s4|gold,Leg_Press,Band Squat,,,not in dataset (equipment),0.736
+q110|s4|gold,Leg_Press,Band Deadlift,,,not in dataset (equipment),0.694
+q110|s4|gold,Leg_Press,Band Lunges,,,not in dataset (equipment),0.436
+q110|s4|end2end,Leg_Press,Band Squats,,,not in dataset (equipment),0.764
+q110|s4|end2end,Leg_Press,Bulgarian Split Squats,Split_Squat_with_Dumbbells,,hand,97.67441860465115
+q110|s4|end2end,Leg_Press,Resistance Band Deadlifts,,,not in dataset (equipment),0.697

@@ -1,5 +1,6 @@
 """Step 4.6 - score the systems' answers by rule in the graph (D46, D55).
 
+Version 5 · 2026-12-28 · comments and docstrings added, no change in behaviour
 Version 4 · 2026-12-27 · McNemar headings say "official, test set" on --set test, "dry run on dev" only on dev (D64)
 Version 3 · 2026-12-23 · graph-v4; descriptive "same delt head" on the shoulder questions (D61)
 Version 2 · 2026-12-23 · adds the McNemar pair s5 vs s4 (D59)
@@ -32,7 +33,7 @@ Run from the project folder:
 Reads   results/<set>/<system>_<input>.jsonl, the question set, graph-v4 (data/graph/)
 Writes  results/<set>/scores.md
 """
-__version__ = "4"
+__version__ = "5"
 
 import argparse
 import json
@@ -46,11 +47,13 @@ sys.path.insert(0, str(ROOT / "dataset" / "equip"))
 from common import K, graph, questions  # noqa: E402
 from score_rules import wilson  # noqa: E402  the same 95% interval used since M1
 
-GROUPS = ["1", "2", "3", "only"]
+GROUPS = ["1", "2", "3", "only"]  # question groups: 1, 2, 3 missing items, and "only X"
 
 
 def judge(q: dict, suggestions: list[dict]) -> dict:
     """The D46 checks for one answer."""
+    # Example: q001 (Concentration Curls, no dumbbell), suggestions [Hammer Curls, Cable Curl, Barbell Curl]
+    # -> violates True (Hammer Curls needs a dumbbell), valid 2, same_pattern 3, n 3.
     g, t = graph(), q["exercise_id"]
     out = {"violates": False, "valid": 0, "missing_slots": max(0, K - len(suggestions)),
            "not_in_dataset": 0, "same_pattern": 0, "n": len(suggestions), "same_head": 0,
@@ -60,7 +63,7 @@ def judge(q: dict, suggestions: list[dict]) -> dict:
         if x not in g.ex:
             out["not_in_dataset"] += 1
             continue
-        bad = not g.allowed(x, q["missing"])
+        bad = not g.allowed(x, q["missing"])  # the D37 rule with the GOLD missing items
         out["violates"] |= bad
         same_muscle = bool(g.primary[x] & g.primary[t])
         out["valid"] += (not bad) and same_muscle and x != t
@@ -79,11 +82,13 @@ def mcnemar(a: list[bool], b: list[bool]) -> tuple[int, int, float]:
 
 
 def pct(k: int, n: int) -> str:
+    """A proportion with its 95% Wilson interval, e.g. pct(55, 110) -> "55/110 = 0.50 [0.41–0.59]"."""
     lo, hi = wilson(k, n)
     return f"{k}/{n} = {k / n:.2f} [{lo:.2f}–{hi:.2f}]" if n else "–"
 
 
 def main() -> None:
+    """Judge every results file of the set and write results/<set>/scores.md (also printed)."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--set", choices=["dev", "test"], default="dev")
     a = ap.parse_args()
@@ -96,7 +101,7 @@ def main() -> None:
 
     judged = {}                                    # (system, input) -> {question id: judgement}
     for path in files:
-        system, how = path.stem.split("_", 1)
+        system, how = path.stem.split("_", 1)  # "s4_end2end" -> ("s4", "end2end")
         rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
         judged[(system, how)] = {r["question_id"]: judge(qs[r["question_id"]], r["suggestions"]) for r in rows}
 
@@ -121,11 +126,11 @@ def main() -> None:
                   "| --- | --- | --- | --- | --- |"]
         for k in keys:
             j = judged[k].values()
-            slots = K * len(qs)
+            slots = K * len(qs)  # 3 slots per question
             lines.append(f"| {k[0]} | {pct(sum(x['valid'] for x in j), slots)} | "
                          f"{pct(sum(x['not_in_dataset'] for x in j), slots)} | "
                          f"{pct(sum(x['same_pattern'] for x in j), slots)} | {sum(x['missing_slots'] for x in j)} |")
-        heads = [i for i in qs if any(judged[k][i]["head_target"] for k in keys)]
+        heads = [i for i in qs if any(judged[k][i]["head_target"] for k in keys)]  # shoulder questions whose exercise has a clear head
         if heads:
             lines += ["", f"### Same deltoid head (descriptive, D61; the {len(heads)} shoulder questions with a clear head)",
                       "", "| system | same head |", "| --- | --- |"]

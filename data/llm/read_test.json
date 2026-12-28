@@ -1,0 +1,13 @@
+{
+ "s4.hit_token_limit": 0,
+ "s4.json": 220,
+ "s4.link.embedding": 16,
+ "s4.link.embedding+equipment": 7,
+ "s4.link.exact": 314,
+ "s4.link.fuzzy": 74,
+ "s4.link.hand": 52,
+ "s4.link.not found": 65,
+ "s4.link.not in dataset (equipment)": 132,
+ "s5.hit_token_limit": 0,
+ "s5.json": 220
+}
