@@ -1,5 +1,6 @@
 """Step 3 of the equipment extraction: decide, for every exercise, which equipment it needs.
 
+Version 5 · 2026-12-28 · comments and docstrings added, no change in behaviour
 Version 4 · 2026-12-04 · guideline v3 (D25): references to the Smith machine are now NOT_NEEDED,
                          so the Smith machine comes from a phrase naming it or from the exercise
                          name ("Smith Single-Leg Split Squat", "Decline Smith Press"); the name
@@ -60,7 +61,7 @@ How the decision is made
 
 Run from the project folder:  uv run python src/dataset/equip/enrich.py
 """
-__version__ = "4"
+__version__ = "5"
 
 import json
 import re
@@ -72,20 +73,21 @@ import pandas as pd
 from extract import GAZETTEER                   # same folder: the item names and their regexes
 from rules import label_mention, or_partners   # rules.py sits in the same folder as this file
 
-EXERCISES = Path("data/processed/exercises_filtered.json")
-MENTIONS = Path("data/processed/equipment_mentions.csv")
-OUT_MENTIONS = Path("data/processed/equipment_mentions_labelled.csv")
-OUT = Path("data/processed/exercises_enriched.json")
+EXERCISES = Path("data/processed/exercises_filtered.json")  # input: the 622 kept exercises
+MENTIONS = Path("data/processed/equipment_mentions.csv")  # input: one row per equipment word (all 876 exercises)
+OUT_MENTIONS = Path("data/processed/equipment_mentions_labelled.csv")  # output: the mentions with their role, for hand checks
+OUT = Path("data/processed/exercises_enriched.json")  # output: dataset-v1 (checked by freeze_check.py)
 
 PLATFORM = ("bench", "box")                     # D21: what a generic platform can be
 # D22: an anchor verb followed by a destination ("secured TO either band pegs, the rack, or dumbbells");
 # the group's items must come after the destination word, so "Secure a band or rope in place above
 # the box" (the band itself is anchored) is not an anchor group
 ANCHOR = re.compile(r"\b(?:secur\w*|attach\w*|anchor\w*|tie|tied|loop\w*)\b[^.]*?\b(?:to|onto|around|from)\b", re.I)
-ITEM_RX = {lab: re.compile(rx, re.I) for lab, rx in GAZETTEER}
+ITEM_RX = {lab: re.compile(rx, re.I) for lab, rx in GAZETTEER}  # item -> compiled regex, used by anchor_group()
 # a later sentence about the anchoring itself is the SAME job, not a new use of the item
 # ("ensure that the dumbbells you are using are heavy enough for the bands")
 SAME_JOB = re.compile(r"tension|heavy enough|secur\w*|anchor\w*|attach\w*", re.I)
+# "no" or "without" up to two words before an item named in the exercise name
 NEGATION = re.compile(r"\b(?:no|without)\s+(?:\w+\s+){0,2}$", re.I)                  # D16
 BARS = {"barbell", "e-z curl bar"}               # D16: bar types; the field wins over the name
 NAME_ITEMS = [(lab, re.compile(rx, re.I)) for lab, rx in GAZETTEER
@@ -99,6 +101,8 @@ def expand(group):
 
 def anchor_group(group, text):
     """True when the "or" sentence says WHERE something is anchored and the group lists those places."""
+    # Example: "Secure a band to the base of a rack or the bench" with group {rack, bench} -> True;
+    # "Place a bench or a box behind you" (no anchor verb) -> False.
     a = ANCHOR.search(text)
     if not a:
         return False
@@ -108,9 +112,10 @@ def anchor_group(group, text):
 
 def name_items(ex):
     """D16: equipment items named in the exercise name, minus the exceptions."""
+    # Example: "Smith Machine Bench Press" -> {"bench", "smith machine"}; "Machine Bench Press" -> set().
     name, field = ex["name"], ex["equipment"] or ""
     found = set()
-    taken = []
+    taken = []  # character spans already matched by a longer item
     for lab, rx in NAME_ITEMS:
         for m in rx.finditer(name):
             if any(a < m.end() and m.start() < b for a, b in taken):
@@ -132,8 +137,13 @@ def name_items(ex):
 
 
 def main():
+    """Label every mention, let the mentions vote per item, and write the four new equipment fields.
+
+    Example: Barbell Bench Press - Medium Grip (field "barbell"; "Lie back on a flat bench" is REQUIRED,
+    "inside a rack" is REQUIRED) -> equipment_required = ["barbell", "bench", "rack"].
+    """
     exercises = json.loads(EXERCISES.read_text(encoding="utf-8"))
-    m = pd.read_csv(MENTIONS).fillna({"field_equipment": ""})
+    m = pd.read_csv(MENTIONS).fillna({"field_equipment": ""})  # m: one row per mention, as written by extract.py
 
     # 1. role of every mention, and the "or" partners of the ALTERNATIVE ones
     m["role"] = [label_mention(r) for _, r in m.iterrows()]
@@ -142,8 +152,8 @@ def main():
     m.to_csv(OUT_MENTIONS, index=False)
 
     # 2. votes per exercise and item, and the sentences that made an item REQUIRED
-    votes = defaultdict(lambda: defaultdict(lambda: {"REQUIRED": 0, "OPTIONAL": 0}))
-    evidence = defaultdict(dict)
+    votes = defaultdict(lambda: defaultdict(lambda: {"REQUIRED": 0, "OPTIONAL": 0}))  # exercise -> item -> {"REQUIRED": n, "OPTIONAL": n}
+    evidence = defaultdict(dict)  # exercise -> item -> the first sentence that made it REQUIRED
     groups = defaultdict(dict)        # exercise -> {frozenset(items): (sent_idx, sentence)}
     req_sents = defaultdict(lambda: defaultdict(dict))  # exercise -> item -> {sentence index: sentence} with a REQUIRED mention
     decided = defaultdict(set)        # exercise -> items a mention decides: REQUIRED, OPTIONAL, ALTERNATIVE (D16)
@@ -156,19 +166,19 @@ def main():
             evidence[r.exercise_id].setdefault(r.label, r.sentence)
             req_sents[r.exercise_id][r.label][int(r.sent_idx)] = r.sentence
         if r.role == "ALTERNATIVE":
-            g = frozenset({r.label} | set(filter(None, r.partners.split(";"))))
+            g = frozenset({r.label} | set(filter(None, r.partners.split(";"))))  # the mentioned item plus its "or" partners, e.g. {box, bench}
             groups[r.exercise_id].setdefault(g, (int(r.sent_idx), r.sentence))
 
     # 3. new fields for each kept exercise (mentions of dropped exercises are simply not used)
-    added = defaultdict(int)
-    n_changed = n_one_of = n_name_only = 0
+    added = defaultdict(int)  # item -> how many exercises got it as an extra requirement (for the log)
+    n_changed = n_one_of = n_name_only = 0  # counters printed at the end
     for ex in exercises:
         eid = ex["id"]
         base = {ex["equipment"]} if ex["equipment"] else set()     # the original single value
-        v = votes[eid]
-        required = base | {item for item, c in v.items() if c["REQUIRED"] > c["OPTIONAL"]}
-        optional = {item for item, c in v.items() if c["OPTIONAL"]}
-        one_of, group_evidence = [], {}
+        v = votes[eid]  # this exercise's votes
+        required = base | {item for item, c in v.items() if c["REQUIRED"] > c["OPTIONAL"]}  # step 2: more REQUIRED than OPTIONAL mentions
+        optional = {item for item, c in v.items() if c["OPTIONAL"]}  # at least one OPTIONAL mention
+        one_of, group_evidence = [], {}  # the "or" groups that stay, and their sentences
 
         # "or" groups, with "platform" expanded to bench / box (D21); drop a group contained in a
         # bigger one ("box or bench" seen from both sides is one group)
@@ -176,7 +186,7 @@ def main():
         expanded = {}
         for g, (g_sent, g_text) in raw.items():
             expanded.setdefault(expand(g), (g_sent, g_text))
-        gs = [g for g in expanded if not any(g < h for h in expanded)]
+        gs = [g for g in expanded if not any(g < h for h in expanded)]  # "g < h" = g is a strict subset of h
         for g in gs:
             g_sent, g_text = expanded[g]
             anchor = anchor_group(g, g_text)
@@ -222,11 +232,12 @@ def main():
 
         if len(required) > 1 or one_of:
             required.discard("body only")
-        in_groups = {item for g in one_of for item in g}
+        in_groups = {item for g in one_of for item in g}  # an item inside an "or" group is never also required on its own
         required -= in_groups
         ex["equipment_required"] = sorted(required)
         ex["equipment_one_of"] = sorted(one_of)
         ex["equipment_optional"] = sorted(optional - required - in_groups)
+        # keep evidence only for items that were ADDED (the dataset's own value needs none)
         ex["equipment_evidence"] = {item: s for item, s in evidence[eid].items()
                                     if item not in base and item in required}
         ex["equipment_evidence"].update(group_evidence)

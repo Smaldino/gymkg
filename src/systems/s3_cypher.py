@@ -1,5 +1,6 @@
 """Step 4.5 - system 3 inside Neo4j: the D53 filter and score written in Cypher (D54).
 
+Version 3 · 2026-12-28 · comments and docstrings added, no change in behaviour
 Version 2 · 2026-12-23 · same deltoid head +2 (D61, graph-v4)
 Version 1 · 2026-12-20 · first version
 
@@ -18,12 +19,14 @@ would give no row at all when nothing is missing.
 Needs  Neo4j running with graph-v4 loaded (load_neo4j.py) and .env (NEO4J_URI, NEO4J_PASSWORD,
        optional NEO4J_USER, NEO4J_DATABASE)
 """
-__version__ = "2"
+__version__ = "3"
 
 from pathlib import Path
 
-ENV = Path(".env")
+ENV = Path(".env")  # Neo4j settings and password (gitignored)
 
+# Parameters: $target (exercise id), $missing (items), $w (the WEIGHTS of s3_graph.py).
+# Returns one row per allowed candidate: id and its D53 score. The // lines below are Cypher comments.
 CANDIDATES = """
 // missing items N: what the user lacks, plus anything that IS_A one of them (none since D52)
 MATCH (q:Equipment)
@@ -61,6 +64,7 @@ def connect():
     if not ENV.exists():
         return None, "no .env file"
     from neo4j import GraphDatabase
+    # read KEY=value lines of .env by hand, as check_graph.py does
     env = {}
     for line in ENV.read_text(encoding="utf-8").splitlines():
         if "=" in line and not line.strip().startswith("#"):
@@ -78,6 +82,7 @@ def connect():
 
 def candidates(driver, db: str, target: str, missing: list[str], weights: dict) -> dict[str, float]:
     """{candidate id: D53 score}, computed by Neo4j."""
+    # Example: target Barbell_Bench_Press_-_Medium_Grip, missing ["bench"] -> 34 ids, Machine Bench Press 6.5, ...
     result = driver.execute_query(CANDIDATES, target=target, missing=list(missing), w=weights,
                                   database_=db)
     return {rec["id"]: rec["score"] for rec in result.records}

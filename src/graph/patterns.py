@@ -1,5 +1,6 @@
 """Step 4.1 - the movement pattern of every exercise (D47, carrying out D44).
 
+Version 2 · 2026-12-28 · comments and docstrings added, no change in behaviour
 Version 1 · 2026-12-20 · first version (frozen before the 30-exercise check; not changed after it)
 
 What it gives
@@ -23,13 +24,14 @@ How, in three tries (the first that answers wins)
 Used by   build_graph.py v2 (property "pattern" on every Exercise node, graph-v2)
 Run       uv run python src/graph/patterns.py      prints the count of each pattern and of each try
 """
-__version__ = "1"
+__version__ = "2"
 
 import json
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
+# the 16 labels, in the order they are reported
 PATTERNS = ["press_flat", "press_incline", "press_decline", "fly", "press_overhead", "raise",
             "pull_horizontal", "pull_vertical", "shrug", "squat", "hinge", "lunge",
             "leg_isolation", "arm_isolation", "core", "other"]
@@ -85,17 +87,21 @@ MUSCLE_DEFAULT = {"abdominals": "core", "calves": "leg_isolation", "biceps": "ar
                   "triceps": "arm_isolation", "forearms": "arm_isolation", "traps": "shrug",
                   "abductors": "leg_isolation", "adductors": "leg_isolation"}
 
+# compiled once; the list order is kept, because the first match wins
 _NAME = [(p, re.compile(rx, re.I)) for p, rx in NAME_RULES]
 _INSTR = [(p, re.compile(rx, re.I)) for p, rx in INSTRUCTION_RULES]
 
 
 def pattern(name: str, instructions: list[str] | str, primary_muscles: list[str]) -> tuple[str, str]:
     """(pattern, which try decided: "name" | "instruction" | "muscle" | "none")."""
+    # Examples: "Incline Dumbbell Press" -> ("press_incline", "name");
+    # "Cuban Press" -> ("press_overhead", "name"); a name with no movement word -> instruction, then muscle.
     for p, rx in _NAME:
         if rx.search(name):
             if p == "press_any":                       # "Chain Press", "Kettlebell Seated Press"
                 p = "press_flat" if "chest" in primary_muscles else "press_overhead"
             return p, "name"
+    # the first instruction step (the dataset stores a list; a plain string is cut at the first ". ")
     first = instructions[0] if isinstance(instructions, list) and instructions else \
         (instructions.split(". ")[0] if isinstance(instructions, str) else "")
     for p, rx in _INSTR:
@@ -108,13 +114,14 @@ def pattern(name: str, instructions: list[str] | str, primary_muscles: list[str]
 
 
 def main() -> None:
+    """Print how many exercises get each pattern, how they were decided, and the patterns per main muscle."""
     data = json.loads(Path("data/processed/exercises_enriched.json").read_text(encoding="utf-8"))
-    counts, tries, by_muscle = Counter(), Counter(), defaultdict(Counter)
+    counts, tries, by_muscle = Counter(), Counter(), defaultdict(Counter)  # pattern -> n; try -> n; muscle -> pattern -> n
     for ex in data:
         p, how = pattern(ex["name"], ex["instructions"], ex["primaryMuscles"])
         counts[p] += 1
         tries[how] += 1
-        by_muscle[ex["primaryMuscles"][0]][p] += 1
+        by_muscle[ex["primaryMuscles"][0]][p] += 1  # grouped by the first primary muscle
     print("patterns:", dict(counts.most_common()))
     print("decided by:", dict(tries))
     for m in ("chest", "shoulders", "lats", "middle back", "quadriceps", "hamstrings", "glutes"):

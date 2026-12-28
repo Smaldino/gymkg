@@ -1,5 +1,6 @@
 """Step 5.6 - the deltoid head trained by every shoulder exercise (D61).
 
+Version 2 · 2026-12-28 · comments and docstrings added, no change in behaviour
 Version 1 · 2026-12-23 · first version (frozen before the blind check of all 106; not changed after it)
 
 Why
@@ -24,7 +25,7 @@ How, in three tries (the first that answers wins), like patterns.py (D47)
 Used by   build_graph.py v3 (property "delt_head" on shoulder Exercise nodes, graph-v4)
 Run       uv run python src/graph/delt_heads.py      prints the count of each head and of each try
 """
-__version__ = "1"
+__version__ = "2"
 
 import json
 import re
@@ -35,8 +36,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from patterns import pattern  # noqa: E402
 
-HEADS = ["front", "side", "rear", "rotator", "other"]
+HEADS = ["front", "side", "rear", "rotator", "other"]  # the five values of the "delt_head" property
 
+# try 1: (head, regex on the exercise name); the first rule that matches wins, so the order matters
 NAME_RULES = [
     ("rear",    r"rear[- ](?:delt|lateral)|reverse (?:machine )?fl(?:y|ye|yes|ys)\b|face pull|pull[- ]?apart|"
                 r"back fl(?:y|ye|yes)|bent[- ]over\b.*\b(?:lateral|raise|fl(?:y|ye|yes))|posterior|row to (?:the )?neck"),
@@ -47,6 +49,7 @@ NAME_RULES = [
     ("other",   r"snatch|clean\b|get-?up|thruster|battling rope|sled|pirate ship|halo|linear jammer"),
 ]
 
+# try 2: (head, regex on all instruction steps joined)
 INSTRUCTION_RULES = [
     ("rotator", r"\brotate (?:your )?(?:arm|forearm|hand)s?\b[^.]*\b(?:out|in|away|towards?)|external(?:ly)? rotat"),
     ("rear",    r"bent over|bend over|torso (?:is )?(?:nearly )?parallel to the floor|squeez\w* your shoulder blades|"
@@ -56,12 +59,15 @@ INSTRUCTION_RULES = [
                 r"over your head"),
 ]
 
+# compiled once, order kept
 _NAME = [(h, re.compile(rx, re.I)) for h, rx in NAME_RULES]
 _INSTR = [(h, re.compile(rx, re.I)) for h, rx in INSTRUCTION_RULES]
 
 
 def delt_head(name: str, instructions: list[str] | str, primary_muscles: list[str]) -> tuple[str, str]:
     """(head, which try decided: "name" | "instruction" | "pattern" | "none"); ("", "") if not a shoulder exercise."""
+    # Examples: "Side Lateral Raise" -> ("side", "name"); "Reverse Flyes" -> ("rear", "name");
+    # "Barbell Bench Press" (chest) -> ("", "").
     if "shoulders" not in primary_muscles:
         return "", ""
     for h, rx in _NAME:
@@ -77,9 +83,10 @@ def delt_head(name: str, instructions: list[str] | str, primary_muscles: list[st
 
 
 def main() -> None:
+    """Print the count of each head and of each try, then every shoulder exercise grouped by head."""
     data = json.loads(Path("data/processed/exercises_enriched.json").read_text(encoding="utf-8"))
     counts, tries = Counter(), Counter()
-    rows = []
+    rows = []  # (head, try, name) for every shoulder exercise
     for ex in data:
         h, how = delt_head(ex["name"], ex["instructions"], ex["primaryMuscles"])
         if h:

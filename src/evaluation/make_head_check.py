@@ -1,5 +1,6 @@
 """Step 5.6 - build the page for the blind hand labelling of deltoid heads (D61, part 3).
 
+Version 3 · 2026-12-28 · comments and docstrings added, no change in behaviour
 Version 2 · 2026-12-23 · --open: second pass on skipped cards with a movement help (D61)
 Version 1 · 2026-12-23 · first version (D61)
 
@@ -19,16 +20,21 @@ Reads   data/processed/exercises_enriched.json
 Writes  eval/head_check.html  (answers are downloaded as eval/head_check.json)
         eval/head_check_open.html  (with --open; answers as eval/head_check_open.json)
 """
-__version__ = "2"
+__version__ = "3"
 
 import json
 import random
 from pathlib import Path
 
+# the dataset's own pictures (free-exercise-db, public domain); an image path is appended to this address
 IMG = "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/"
 
 
 def main() -> None:
+    """Build eval/head_check.html: one card per shoulder exercise, in a seeded random order, for the blind D61 check.
+
+    With --open: only the skipped cards (plus --recheck ids), each with a help text (not blind).
+    """
     import argparse
     ap = argparse.ArgumentParser()
     ap.add_argument("--open", action="store_true",
@@ -36,6 +42,7 @@ def main() -> None:
     ap.add_argument("--recheck", nargs="*", default=[], help="ids to show again even if labelled")
     a = ap.parse_args()
     data = json.loads(Path("data/processed/exercises_enriched.json").read_text(encoding="utf-8"))
+    # one card per shoulder exercise: name, muscles, equipment, instructions, up to 2 pictures
     cards = [{"id": e["id"], "name": e["name"],
               "muscles": ", ".join(e["primaryMuscles"]) + ((" (also " + ", ".join(e["secondaryMuscles"]) + ")")
                                                            if e["secondaryMuscles"] else ""),
@@ -43,7 +50,7 @@ def main() -> None:
               "instructions": e["instructions"] if isinstance(e["instructions"], list) else [e["instructions"]],
               "images": [IMG + i for i in e.get("images", [])[:2]]}
              for e in data if "shoulders" in e["primaryMuscles"]]
-    random.Random(61).shuffle(cards)
+    random.Random(61).shuffle(cards)  # seed 61 (D61): a fixed order that hides any pattern in the file
     tag = "head_check"
     if a.open:                                        # second pass: NOT blind, the user asked for help
         saved = json.loads(Path("eval/head_check.json").read_text(encoding="utf-8"))
@@ -53,11 +60,14 @@ def main() -> None:
         tag = "head_check_open"
     out = Path("eval") / f"{tag}.html"
     out.parent.mkdir(exist_ok=True)
+    # the page is the PAGE template below with the cards inserted as JSON
     out.write_text(PAGE.replace("__DATA__", json.dumps(cards, ensure_ascii=False)).replace("__TAG__", tag),
                    encoding="utf-8")
     print(f"{len(cards)} shoulder exercises -> {out}")
 
 
+# The check page: HTML, CSS and JavaScript in one string. __DATA__ and __TAG__ are replaced in main().
+# The page keeps answers in the browser (localStorage) and downloads them as eval/<tag>.json.
 PAGE = r"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>gymkg · deltoid heads</title>

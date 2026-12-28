@@ -1,5 +1,6 @@
 """Pick the exercises for the extraction check (D28): does extract.py find every item?
 
+Version 3 · 2026-12-28 · comments and docstrings added, no change in behaviour
 Version 2 · 2026-12-18 · dev labels read from eval/dev_mentions.csv (renamed, D30); same sample
 Version 1 · 2026-12-17 · first version
 
@@ -21,21 +22,22 @@ Writes  eval/extraction_sample.csv   (exercise_id, name), sorted by name
 
 Run from the project folder:  uv run python src/dataset/equip/sample_extraction_check.py
 """
-__version__ = "2"
+__version__ = "3"
 
 import csv
 import json
 import random
 from pathlib import Path
 
-FILTERED = Path("data/processed/exercises_filtered.json")
-LABEL_FILES = [Path("eval/test_mentions.csv"), Path("eval/dev_mentions.csv")]
-OUT = Path("eval/extraction_sample.csv")
-SAMPLE_SIZE = 30
+FILTERED = Path("data/processed/exercises_filtered.json")  # the 622 kept exercises
+LABEL_FILES = [Path("eval/test_mentions.csv"), Path("eval/dev_mentions.csv")]  # exercises in these files are left out of the sample
+OUT = Path("eval/extraction_sample.csv")  # the sample, read by the check page and by score_extraction.py
+SAMPLE_SIZE = 30  # exercises shown to the user
 SEED = 28  # the decision number (D28): fixed so the sample never changes
 
 
 def main() -> None:
+    """Draw the 30 exercises of the extraction check and write them as a CSV."""
     exercises = json.loads(FILTERED.read_text(encoding="utf-8"))
 
     # Exercises already used to write or tune the rules.
@@ -44,9 +46,9 @@ def main() -> None:
         with path.open(encoding="utf-8", newline="") as f:
             seen.update(row["exercise_id"] for row in csv.DictReader(f))
 
-    pool = sorted((e for e in exercises if e["id"] not in seen), key=lambda e: e["id"])
+    pool = sorted((e for e in exercises if e["id"] not in seen), key=lambda e: e["id"])  # sorted by id so the seed always picks the same 30
     sample = random.Random(SEED).sample(pool, SAMPLE_SIZE)
-    sample.sort(key=lambda e: e["name"])
+    sample.sort(key=lambda e: e["name"])  # shown alphabetically on the page
 
     with OUT.open("w", encoding="utf-8", newline="") as f:
         writer = csv.writer(f)

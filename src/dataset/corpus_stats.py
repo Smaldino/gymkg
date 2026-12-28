@@ -1,5 +1,6 @@
 """Step 6.0 - descriptive statistics of the instruction corpus, for the Data section (D62).
 
+Version 2 · 2026-12-28 · comments and docstrings added, no change in behaviour
 Version 1 · 2026-12-26 · first version (D62)
 
 What it measures, on the instructions of the 622 exercises of dataset-v1 (course 1B, LAB1, LAB4)
@@ -23,7 +24,7 @@ Reads   data/processed/exercises_enriched.json (checked to be dataset-v1),
         data/processed/equipment_mentions_labelled.csv
 Writes  results/corpus/corpus_stats.md and results/corpus/zipf_heaps.png
 """
-__version__ = "1"
+__version__ = "2"
 
 import csv
 import json
@@ -40,10 +41,10 @@ from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from freeze_check import fingerprint  # noqa: E402  the dataset-v1 fingerprint (D31)
 
-DATA = Path("data/processed/exercises_enriched.json")
-MENTIONS = Path("data/processed/equipment_mentions_labelled.csv")
-OUT = Path("results/corpus")
-DATASET_V1 = "896b040559184be0"
+DATA = Path("data/processed/exercises_enriched.json")  # dataset-v1: the instructions are read from here
+MENTIONS = Path("data/processed/equipment_mentions_labelled.csv")  # the M1 equipment mentions, for the equipment counts
+OUT = Path("results/corpus")  # folder of the report and the figure
+DATASET_V1 = "896b040559184be0"  # must match freeze_check.FROZEN
 SENT = re.compile(r"(?<=[.!?])\s+")             # the M1 sentence rule (extract.py)
 TOKEN = r"[a-z]+(?:[-'][a-z]+)*"                # words, with inner hyphens or apostrophes
 MIN_BIGRAM = 5                                  # collocations seen at least 5 times
@@ -51,16 +52,18 @@ MIN_BIGRAM = 5                                  # collocations seen at least 5 t
 
 def fit_line(x, y) -> tuple[float, float]:
     """Least-squares line y = a + b x; returns (a, b)."""
+    # Example: x = [0, 1, 2], y = [1, 3, 5] -> (a, b) = (1.0, 2.0). polyfit returns the slope first.
     b, a = np.polyfit(x, y, 1)
     return float(a), float(b)
 
 
 def main() -> None:
+    """Compute the corpus statistics of D62 and write results/corpus/corpus_stats.md and zipf_heaps.png."""
     data = json.loads(DATA.read_text(encoding="utf-8"))
     if fingerprint(data) != DATASET_V1:
         sys.exit("the dataset is not dataset-v1: run src/dataset/freeze_check.py")
 
-    sentences, tokens, per_exercise = [], [], []
+    sentences, tokens, per_exercise = [], [], []  # all sentences, all tokens, tokens per exercise
     for ex in data:
         sents = [s for ins in ex["instructions"] for s in SENT.split(ins) if s.strip()]
         toks = nltk.regexp_tokenize(" ".join(ex["instructions"]).lower(), TOKEN)
@@ -68,36 +71,36 @@ def main() -> None:
         tokens += toks
         per_exercise.append(len(toks))
 
-    fd = nltk.FreqDist(tokens)
+    fd = nltk.FreqDist(tokens)  # word -> count over the whole corpus
     n_tokens, n_types = len(tokens), len(fd)
-    hapax = fd.hapaxes()
-    content = nltk.FreqDist(t for t in tokens if t not in ENGLISH_STOP_WORDS and len(t) > 1)
+    hapax = fd.hapaxes()  # words seen exactly once
+    content = nltk.FreqDist(t for t in tokens if t not in ENGLISH_STOP_WORDS and len(t) > 1)  # the same counts without stop words and one-letter words
 
     # Zipf: log f = a - s log r, fitted on the top 100 and 500 ranks and on all ranks (the tail of a
     # small, closed vocabulary falls faster than Zipf's line, so the three slopes are reported)
-    freqs = np.array(sorted(fd.values(), reverse=True), dtype=float)
-    ranks = np.arange(1, len(freqs) + 1)
-    fits = {k: fit_line(np.log10(ranks[:k]), np.log10(freqs[:k])) for k in (100, 500, len(freqs))}
+    freqs = np.array(sorted(fd.values(), reverse=True), dtype=float)  # frequencies from the most to the least frequent word
+    ranks = np.arange(1, len(freqs) + 1)  # rank 1 = the most frequent word
+    fits = {k: fit_line(np.log10(ranks[:k]), np.log10(freqs[:k])) for k in (100, 500, len(freqs))}  # k -> (intercept, slope) on the top k ranks
     slopes = {k: b for k, (_, b) in fits.items()}
-    zipf_a, zipf_slope = fits[500]
+    zipf_a, zipf_slope = fits[500]  # the line drawn in the figure
 
     # Heaps: V(N) along the corpus, in the dataset's order; fit log V = log K + beta log N
-    seen, curve = set(), []
+    seen, curve = set(), []  # types seen so far; (N, V) points every 200 tokens
     for i, t in enumerate(tokens, 1):
         seen.add(t)
         if i % 200 == 0 or i == n_tokens:
             curve.append((i, len(seen)))
-    hn, hv = np.array(curve, dtype=float).T
-    log_k, beta = fit_line(np.log10(hn), np.log10(hv))
+    hn, hv = np.array(curve, dtype=float).T  # N values and V values as two arrays
+    log_k, beta = fit_line(np.log10(hn), np.log10(hv))  # V = 10**log_k * N**beta
 
     # collocations (LAB1): bigrams seen at least MIN_BIGRAM times, no stop word on either side
     finder = BigramCollocationFinder.from_words(tokens)
     finder.apply_freq_filter(MIN_BIGRAM)
     finder.apply_word_filter(lambda w: w in ENGLISH_STOP_WORDS or len(w) < 2)
-    m = BigramAssocMeasures()
+    m = BigramAssocMeasures()  # the association scores: PMI and log-likelihood ratio
     by_pmi = finder.score_ngrams(m.pmi)[:15]
     by_llr = finder.score_ngrams(m.likelihood_ratio)[:15]
-    bigram_count = finder.ngram_fd
+    bigram_count = finder.ngram_fd  # bigram -> count, printed next to each score
 
     # equipment mentions of the 622 kept exercises (M1)
     kept = {ex["id"] for ex in data}
@@ -106,6 +109,7 @@ def main() -> None:
 
     # ---- figure: Zipf (log-log rank / frequency) and Heaps (V vs N)
     OUT.mkdir(parents=True, exist_ok=True)
+    # imported here, not at the top: only this part needs it, and "Agg" draws without a screen
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -121,6 +125,7 @@ def main() -> None:
 
     # ---- report
     def row(words):
+        """[("the", 5), ("bar", 3)] -> "the 5 · bar 3"."""
         return " · ".join(f"{w} {c}" for w, c in words)
 
     top_eq = eq.most_common()

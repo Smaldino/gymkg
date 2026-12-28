@@ -1,5 +1,6 @@
 """Score the rule labeller against the hand labels.
 
+Version 3 · 2026-12-28 · comments and docstrings added, no change in behaviour
 Version 2 · 2026-12-18 · 95% confidence interval (Wilson) on every accuracy; dev labels read from
                          eval/dev_mentions.csv (renamed from gold_mentions.csv, D30)
 Version 1 · 2026-12-02 · first version: reads the single label column `gold` (label files
@@ -22,7 +23,7 @@ match: it is listed as "to relabel", never scored against the wrong item.
 
 Run from the project folder:  uv run python src/dataset/equip/score_rules.py
 """
-__version__ = "2"
+__version__ = "3"
 
 import json
 from collections import Counter
@@ -31,16 +32,16 @@ from pathlib import Path
 
 import pandas as pd
 
-MENTIONS = Path("data/processed/equipment_mentions_labelled.csv")
-RAW = Path("data/raw/exercises.json")
-LABELS = {"test": Path("eval/test_mentions.csv"), "dev": Path("eval/dev_mentions.csv")}
-ROLES = ["REQUIRED", "ALTERNATIVE", "OPTIONAL", "NOT_NEEDED"]
-KEPT = {"strength", "powerlifting"}
+MENTIONS = Path("data/processed/equipment_mentions_labelled.csv")  # the rules' predictions (role column)
+RAW = Path("data/raw/exercises.json")  # only for each exercise's category
+LABELS = {"test": Path("eval/test_mentions.csv"), "dev": Path("eval/dev_mentions.csv")}  # the two hand-labelled sets (D30)
+ROLES = ["REQUIRED", "ALTERNATIVE", "OPTIONAL", "NOT_NEEDED"]  # the four roles, in the order of the confusion matrix
+KEPT = {"strength", "powerlifting"}  # the categories kept in the dataset (D10)
 
 
 def match(row, by_sentence):
     """Return the predicted role of the mention that covers this hand-labelled row, or None."""
-    a, b = int(row["start"]), int(row["start"]) + len(str(row["surface"]))
+    a, b = int(row["start"]), int(row["start"]) + len(str(row["surface"]))  # character span of the hand-labelled words
     for m in by_sentence.get((row["exercise_id"], int(row["sent_idx"])), []):
         s, e = int(m["start"]), int(m["start"]) + len(str(m["surface"]))
         if s < b and a < e and m["label"] == row["label"]:      # overlapping span, same item
@@ -58,6 +59,7 @@ def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
     if n == 0:
         return 0.0, 0.0
     p = k / n
+    # Worked example: k = 52, n = 60 -> p = 0.867, interval about 0.758-0.931.
     centre = (p + z * z / (2 * n)) / (1 + z * z / n)
     half = z * sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)
     return max(0.0, centre - half), min(1.0, centre + half)
@@ -71,19 +73,25 @@ def ci(k: int, n: int) -> str:
 
 def macro_f1(gold, pred):
     """Mean F1 over the roles present in gold or pred (F1 = 2PR / (P + R))."""
+    # Example: gold [R, R, O], pred [R, O, O] -> F1(REQUIRED) = 0.67, F1(OPTIONAL) = 0.67, macro = 0.67.
     f1s = []
     for r in ROLES:
-        tp = sum(g == r and p == r for g, p in zip(gold, pred))
-        fp = sum(g != r and p == r for g, p in zip(gold, pred))
-        fn = sum(g == r and p != r for g, p in zip(gold, pred))
+        tp = sum(g == r and p == r for g, p in zip(gold, pred))  # true positives of role r
+        fp = sum(g != r and p == r for g, p in zip(gold, pred))  # predicted r, gold is something else
+        fn = sum(g == r and p != r for g, p in zip(gold, pred))  # gold r, predicted something else
         if tp + fp + fn:
             f1s.append(0.0 if tp == 0 else 2 * tp / (2 * tp + fp + fn))
     return sum(f1s) / len(f1s)
 
 
 def report(name, path, by_sentence, category):
+    """Print accuracy (with interval), macro-F1, baseline, confusion matrix and errors for one label file.
+
+    name: "test" or "dev"; path: its CSV; by_sentence: mentions grouped by (exercise, sentence);
+    category: exercise id -> dataset category (to split kept / dropped exercises).
+    """
     labels = pd.read_csv(path)
-    rows, unmatched = [], []
+    rows, unmatched = [], []  # (hand row, predicted role, kept?) and rows no mention covers
     for _, r in labels.iterrows():
         pred = match(r, by_sentence)
         if pred is None:
@@ -95,7 +103,7 @@ def report(name, path, by_sentence, category):
         sel = [(r["gold"], p) for r, p, k in rows if keep(k)]
         g, p = [x for x, _ in sel], [y for _, y in sel]
         acc = sum(x == y for x, y in sel) / len(sel)
-        base = sum(x == "REQUIRED" for x in g) / len(g)
+        base = sum(x == "REQUIRED" for x in g) / len(g)  # baseline: call every mention REQUIRED
         right = sum(x == y for x, y in sel)
         print(f"  {subset:16s} n={len(sel):3d}  accuracy={acc:.3f} ({right}/{len(sel)}, {ci(right, len(sel))})"
               f"  macro-F1={macro_f1(g, p):.3f}  all-REQUIRED baseline={base:.3f}")
@@ -116,8 +124,9 @@ def report(name, path, by_sentence, category):
 
 
 def main():
+    """Load the labelled mentions once and score them against both hand-labelled files."""
     m = pd.read_csv(MENTIONS)
-    by_sentence = {}
+    by_sentence = {}  # (exercise id, sentence index) -> the mentions in that sentence
     for _, r in m.iterrows():
         by_sentence.setdefault((r["exercise_id"], int(r["sent_idx"])), []).append(r)
     category = {e["id"]: e["category"] for e in json.loads(RAW.read_text(encoding="utf-8"))}

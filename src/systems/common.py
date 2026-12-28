@@ -1,5 +1,6 @@
 """Step 4.3 - what every system shares (D48): questions in, 3 suggestions out.
 
+Version 2 · 2026-12-28 · comments and docstrings added, no change in behaviour
 Version 1 · 2026-12-20 · first version (D48, D49)
 
 What it gives the systems
@@ -20,14 +21,14 @@ Output line (D48)
     {"question_id", "system", "input", "suggestions": [{"id", "reason"}, ...]}
     fewer than 3 suggestions are written as they are; the scorer counts each missing one as invalid.
 """
-__version__ = "1"
+__version__ = "2"
 
 import argparse
 import json
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[1]  # the src/ folder
 sys.path.insert(0, str(ROOT / "graph"))
 from check_graph import PythonGraph  # noqa: E402  graph-v2 from the CSV files, the D37 rule
 
@@ -35,7 +36,7 @@ SETS = {"dev": Path("data/questions/questions_dev.jsonl"),     # D49: build and 
         "test": Path("data/questions/questions_v1.jsonl")}     # D45: run once, in M6
 K = 3                                                          # D48: exactly 3 suggestions
 
-_graph = None
+_graph = None  # the PythonGraph, created the first time graph() is called
 
 
 def graph() -> PythonGraph:
@@ -47,12 +48,15 @@ def graph() -> PythonGraph:
 
 
 def questions(set_name: str) -> list[dict]:
+    """All questions of the "dev" or "test" set, one dict per line of its JSONL file."""
     with SETS[set_name].open(encoding="utf-8") as f:
         return [json.loads(line) for line in f if line.strip()]
 
 
 def reading(q: dict, how: str) -> dict:
     """The input a system receives (D48): exercise_id, mode, missing, allowed, muscle."""
+    # Example, gold, for q001 ("...instead of concentration curls? I have no dumbbell."):
+    # {"exercise_id": "Concentration_Curls", "mode": "missing", "missing": ["dumbbell"], "allowed": [], "muscle": None}
     if how == "gold":
         return {"exercise_id": q.get("exercise_id"), "mode": q["mode"],
                 "missing": list(q.get("missing", [])), "allowed": list(q.get("allowed", [])),
@@ -72,6 +76,7 @@ def target_muscles(r: dict) -> set[str]:
 
 def finish(eid: str | None, picks: list[tuple[str, str]]) -> list[dict]:
     """D48 rules: never the exercise itself, no repeats, at most K, best first."""
+    # Example: eid "A", picks [("A", ..), ("B", ..), ("B", ..), ("C", ..), ("D", ..), ("E", ..)] -> B, C, D
     out, seen = [], {eid}
     for pid, reason in picks:
         if pid in seen:
@@ -84,6 +89,7 @@ def finish(eid: str | None, picks: list[tuple[str, str]]) -> list[dict]:
 
 
 def write(rows: list[dict], system: str, set_name: str, how: str) -> Path:
+    """Write a system's answers to results/<set>/<system>_<input>.jsonl and return that path."""
     path = Path("results") / set_name / f"{system}_{how}.jsonl"
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8") as f:
@@ -101,9 +107,9 @@ def run(system: str, answer) -> None:
     rows = []
     for q in questions(a.set):
         r = reading(q, a.input)
-        rows.append({"question_id": q["id"], "system": system, "input": a.input,
+        rows.append({"question_id": q["id"], "system": system, "input": a.input,  # one output line per question
                      "suggestions": answer(q, r)})
     path = write(rows, system, a.set, a.input)
-    short = sum(len(row["suggestions"]) < K for row in rows)
+    short = sum(len(row["suggestions"]) < K for row in rows)  # answers with fewer than 3 suggestions
     print(f"{system} · {a.set} · {a.input}: {len(rows)} questions -> {path}"
           f" ({short} with fewer than {K} suggestions)")

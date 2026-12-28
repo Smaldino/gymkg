@@ -1,5 +1,6 @@
 """Step 2.2 - turn dataset-v1 into the knowledge graph, written as CSV files.
 
+Version 5 · 2026-12-28 · comments and docstrings added, no change in behaviour
 Version 4 · 2026-12-23 · shoulder exercises get the deltoid head (D61, data/lexicon/delt_heads.csv): graph-v4
 Version 3 · 2026-12-20 · no IS_A edges (D52): "bench" no longer covers "preacher bench", "machine" no
                          longer covers "smith machine"; the IS_A mechanism stays, empty: graph-v3
@@ -39,7 +40,7 @@ Prints  the row count of every file and the graph fingerprint (graph-v3: frozen 
 
 Run from the project folder:  uv run python src/graph/build_graph.py
 """
-__version__ = "4"
+__version__ = "5"
 
 import csv
 import hashlib
@@ -53,9 +54,9 @@ from freeze_check import FROZEN, fingerprint  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from patterns import pattern  # noqa: E402  the movement pattern of an exercise (D47)
 
-ENRICHED = Path("data/processed/exercises_enriched.json")
+ENRICHED = Path("data/processed/exercises_enriched.json")  # dataset-v1 (input)
 HEADS = Path("data/lexicon/delt_heads.csv")              # D61: the 106 hand-checked labels
-OUT = Path("data/graph")
+OUT = Path("data/graph")  # folder of the 11 CSV files (output)
 
 NOT_ITEMS = {"body only", "other"}                       # D34: not equipment nodes
 # D52 replaces D36: users see a preacher bench and a smith machine as their own items, so "no bench"
@@ -66,11 +67,14 @@ IS_A: list[tuple[str, str]] = []
 
 def group_id(options) -> str:
     """The id of a one-of group: its options, sorted, joined by "|" (D33)."""
+    # Example: ["box", "bench"] -> "bench|box" (sorted, so the same group always gets the same id)
     return "|".join(sorted(options))
 
 
 def is_unknown(ex) -> bool:
     """D34: True when the exercise's equipment cannot be checked."""
+    # Examples: required ["other"] -> True; required [] with field None -> True;
+    # required [] with field "body only" (a push-up) -> False.
     required = set(ex["equipment_required"]) - {"body only"}
     if ex["equipment_one_of"]:
         return False                                      # a group is real equipment information
@@ -89,20 +93,23 @@ def write(name: str, header: list[str], rows: list[list]) -> int:
 
 
 def main() -> None:
+    """Check dataset-v1, build every node and edge row, write the 11 CSV files and print the graph fingerprint."""
     data = json.loads(ENRICHED.read_text(encoding="utf-8"))
     if fingerprint(data) != FROZEN["fingerprint"]:
         sys.exit("exercises_enriched.json is not dataset-v1: run src/dataset/freeze_check.py (D31).")
     OUT.mkdir(parents=True, exist_ok=True)
 
     with HEADS.open(encoding="utf-8", newline="") as f:
-        heads = {r["id"]: r["delt_head"] for r in csv.DictReader(f)}
+        heads = {r["id"]: r["delt_head"] for r in csv.DictReader(f)}  # exercise id -> front / side / rear / rotator / other
     shoulder_ids = {ex["id"] for ex in data if "shoulders" in ex["primaryMuscles"]}
     if set(heads) != shoulder_ids:
         sys.exit(f"{HEADS} must label exactly the {len(shoulder_ids)} shoulder exercises (D61).")
+    # one list of CSV rows per file; the node sets are filled from the edges
     exercises, primary, secondary, uses, may_use, needs, = [], [], [], [], [], []
     muscles, equipment, groups = set(), set(), {}
     for ex in data:
         eid = ex["id"]
+        # one Exercise row, in the column order of nodes_exercise.csv below
         exercises.append([eid, ex["name"], ex["level"], ex["force"] or "", ex["mechanic"] or "",
                           ex["category"], ex["equipment"] == "body only", is_unknown(ex),
                           " ".join(ex["instructions"]),
@@ -114,7 +121,7 @@ def main() -> None:
         for m in ex["secondaryMuscles"]:
             secondary.append([eid, m])
             muscles.add(m)
-        evidence = ex["equipment_evidence"]
+        evidence = ex["equipment_evidence"]  # item (or "a | b" group) -> the sentence that added it
         for item in ex["equipment_required"]:
             if item not in NOT_ITEMS:
                 uses.append([eid, item, evidence.get(item, "")])   # "" = the dataset field value
@@ -131,8 +138,8 @@ def main() -> None:
     for child, parent in IS_A:
         equipment.update((child, parent))
 
-    option = [[gid, item] for gid, opts in sorted(groups.items()) for item in opts]
-    counts = {
+    option = [[gid, item] for gid, opts in sorted(groups.items()) for item in opts]  # one OPTION edge per item of every group
+    counts = {  # file name -> rows written
         "nodes_exercise.csv": write("nodes_exercise.csv",
                                     ["id", "name", "level", "force", "mechanic", "category",
                                      "bodyweight", "equipment_unknown", "instructions", "pattern",
@@ -153,7 +160,7 @@ def main() -> None:
 
     for name, n in counts.items():
         print(f"  {name:24s} {n:5d}")
-    print(f"  equipment_unknown exercises: {sum(1 for row in exercises if row[7])}")
+    print(f"  equipment_unknown exercises: {sum(1 for row in exercises if row[7])}")  # row[7] is the equipment_unknown column
     # Graph fingerprint: SHA-256 of every file's rows in a fixed order (same idea as dataset-v1).
     canonical = json.dumps({name: (OUT / name).read_text(encoding="utf-8").splitlines()
                             for name in sorted(counts)}, ensure_ascii=False, separators=(",", ":"))

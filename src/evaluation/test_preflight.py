@@ -1,5 +1,6 @@
 """Step 6.1 - check that everything is frozen before the ONE run on the test set (D64).
 
+Version 2 · 2026-12-28 · comments and docstrings added, no change in behaviour
 Version 1 · 2026-12-26 · first version (D64)
 
 Why
@@ -19,7 +20,7 @@ What it checks (it stops at the first failure)
 Run from the project folder:
     uv run python src/evaluation/test_preflight.py
 """
-__version__ = "1"
+__version__ = "2"
 
 import hashlib
 import json
@@ -35,19 +36,21 @@ sys.path.insert(0, str(ROOT / "graph"))
 from freeze_check import fingerprint  # noqa: E402  (D31)
 from check_graph import graph_fingerprint  # noqa: E402  (D38, graph-v4 since D61)
 
-DATASET_V1 = "896b040559184be0"
+DATASET_V1 = "896b040559184be0"  # frozen fingerprints and the test file's SHA-256 (D31, D61, D45)
 GRAPH_V4 = "322072add9423fa1"
 QUESTIONS = Path("data/questions/questions_v1.jsonl")
 QUESTIONS_SHA = "941ac19f845d7db85924ebea9f6924b59c3f12b2a3d1e149df308a75c75cd1ee"
-GROUPS = {"1": 30, "2": 30, "3": 30, "only": 20}
-OUT = Path("results/test")
+GROUPS = {"1": 30, "2": 30, "3": 30, "only": 20}  # questions per group in the test set
+OUT = Path("results/test")  # must still be empty of system results
 
 
 def fail(msg: str) -> None:
+    """Stop the script with a STOP message (exit code 1)."""
     sys.exit(f"STOP: {msg}")
 
 
 def main() -> None:
+    """Run the four pre-flight checks, then write results/test/RUN.md with the commit and the fingerprints."""
     data = json.loads(Path("data/processed/exercises_enriched.json").read_text(encoding="utf-8"))
     fp = fingerprint(data)
     if fp != DATASET_V1:
@@ -59,7 +62,7 @@ def main() -> None:
         fail(f"graph fingerprint {gfp}, expected graph-v4 {GRAPH_V4}: run src/graph/build_graph.py")
     print(f"ok   graph-v4    {gfp}")
 
-    raw = QUESTIONS.read_bytes().replace(b"\r\n", b"\n")
+    raw = QUESTIONS.read_bytes().replace(b"\r\n", b"\n")  # Windows line endings made Unix, so the SHA is the same on every PC
     sha = hashlib.sha256(raw).hexdigest()
     if sha != QUESTIONS_SHA:
         fail(f"questions_v1.jsonl SHA-256 {sha[:8]}..., expected {QUESTIONS_SHA[:8]}...")
@@ -75,6 +78,7 @@ def main() -> None:
     print("ok   results/test holds no system output yet")
 
     try:
+        # the current git commit, written into RUN.md ("unknown" if git is not available)
         commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True,
                                 check=True).stdout.strip()
     except (OSError, subprocess.CalledProcessError):
