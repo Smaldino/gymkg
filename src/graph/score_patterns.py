@@ -1,5 +1,6 @@
 """Step 4.1 - check the movement patterns (D47) against your blind labels.
 
+Version 2 · 2026-12-28 · comments and docstrings added, no change in behaviour
 Version 1 · 2026-12-20 · first version
 
 The check
@@ -13,7 +14,7 @@ Reads   eval/pattern_check.json   (downloaded from the check page: exercise_id, 
         data/processed/exercises_enriched.json
 Run     uv run python src/graph/score_patterns.py
 """
-__version__ = "1"
+__version__ = "2"
 
 import json
 import random
@@ -26,9 +27,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "dataset" / "equip"
 from patterns import pattern      # noqa: E402
 from score_rules import ci        # noqa: E402
 
-ENRICHED = Path("data/processed/exercises_enriched.json")
-ANSWERS = Path("eval/pattern_check.json")
-SEED, SIZE = 47, 30
+ENRICHED = Path("data/processed/exercises_enriched.json")  # dataset-v1
+ANSWERS = Path("eval/pattern_check.json")  # the user's blind labels from the check page
+SEED, SIZE = 47, 30  # seed = the decision number (D47); 30 exercises
 
 
 def sample(data: list[dict]) -> list[dict]:
@@ -38,13 +39,14 @@ def sample(data: list[dict]) -> list[dict]:
 
 
 def main() -> None:
+    """Compare patterns.py with the user's 30 blind labels: accuracy with its interval, per try, and every disagreement."""
     data = json.loads(ENRICHED.read_text(encoding="utf-8"))
     chosen = sample(data)
     answers = {a["exercise_id"]: a for a in json.loads(ANSWERS.read_text(encoding="utf-8"))}
-    missing = [e["name"] for e in chosen if not answers.get(e["id"], {}).get("done")]
+    missing = [e["name"] for e in chosen if not answers.get(e["id"], {}).get("done")]  # exercises the user has not finished
     if missing:
         sys.exit(f"Not finished: {len(missing)} exercises not marked done, e.g. {missing[:3]}")
-    right, by_try, right_by_try, errors = 0, Counter(), Counter(), []
+    right, by_try, right_by_try, errors = 0, Counter(), Counter(), []  # agreements; cases and agreements per try; disagreements
     for e in chosen:
         p, how = pattern(e["name"], e["instructions"], e["primaryMuscles"])
         gold = answers[e["id"]]["pattern"]

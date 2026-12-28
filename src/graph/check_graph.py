@@ -1,5 +1,6 @@
 """Step 2.4 - check the graph: counts, no broken edges, and known answers (D37), twice.
 
+Version 5 · 2026-12-28 · comments and docstrings added, no change in behaviour
 Version 4 · 2026-12-23 · graph-v4: shoulder exercises have a deltoid head (D61); new fingerprint
                          322072add9423fa1; new check 1c: every shoulder exercise and only those has a head
 Version 3 · 2026-12-20 · graph-v3: no IS_A edges (D52); new fingerprint 8004d1a34f5e631b; the IS_A cases
@@ -31,7 +32,7 @@ Prints  one line per check, then "graph-v4: all checks passed" or the failures; 
 
 Run from the project folder:  uv run python src/graph/check_graph.py
 """
-__version__ = "4"
+__version__ = "5"
 
 import csv
 import hashlib
@@ -40,8 +41,8 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-GRAPH = Path("data/graph")
-ENV = Path(".env")
+GRAPH = Path("data/graph")  # the CSV files written by build_graph.py
+ENV = Path(".env")  # Neo4j address and password (never in git)
 
 FROZEN = {  # graph-v4, frozen 2026-12-23 (graph-v3 + deltoid heads, D61). Change only with a new decision.
     "fingerprint": "322072add9423fa1",
@@ -77,6 +78,10 @@ EXERCISE_CASES = [
     ("Ab Roller", [], True, "no constraint"),
 ]
 
+# The D37 rule as one Cypher query; it counts the allowed exercises.
+# $missing: the missing items; $muscle: a primary muscle or null (all); $name: one exercise or null.
+# Lines 2-4 collect the missing set n (with IS_A children, none since D52); the NOT EXISTS lines are D37
+# steps 2 (a USES item is missing) and 3 (every OPTION of a group is missing); the last is step 5.
 CYPHER = """
 MATCH (q:Equipment)
 WHERE q.name IN $missing OR EXISTS { MATCH (q)-[:IS_A*1..]->(p:Equipment) WHERE p.name IN $missing }
@@ -93,6 +98,7 @@ RETURN count(x) AS c
 
 
 def rows(name: str) -> list[dict]:
+    """All rows of one CSV file in data/graph/, each as a dict {column: text}."""
     with (GRAPH / name).open(encoding="utf-8", newline="") as f:
         return list(csv.DictReader(f))
 
@@ -108,21 +114,22 @@ class PythonGraph:
     """The graph read from the CSV files, with the D37 rule written in plain Python."""
 
     def __init__(self):
-        self.ex = {r["id"]: r for r in rows("nodes_exercise.csv")}
-        self.by_name = {r["name"]: r["id"] for r in self.ex.values()}
-        self.primary = defaultdict(set)
+        """Read the node and edge files once into the dictionaries the D37 rule needs."""
+        self.ex = {r["id"]: r for r in rows("nodes_exercise.csv")}  # exercise id -> its node row (all values are text)
+        self.by_name = {r["name"]: r["id"] for r in self.ex.values()}  # exercise name -> id
+        self.primary = defaultdict(set)  # exercise id -> its primary muscles
         for r in rows("edges_primary.csv"):
             self.primary[r["exercise_id"]].add(r["muscle"])
-        self.uses = defaultdict(set)
+        self.uses = defaultdict(set)  # exercise id -> its required items (USES)
         for r in rows("edges_uses.csv"):
             self.uses[r["exercise_id"]].add(r["equipment"])
-        options = defaultdict(set)
+        options = defaultdict(set)  # group id -> its items (OPTION)
         for r in rows("edges_option.csv"):
             options[r["group_id"]].add(r["equipment"])
-        self.groups = defaultdict(list)
+        self.groups = defaultdict(list)  # exercise id -> its one-of groups, each a set of items
         for r in rows("edges_needs_one_of.csv"):
             self.groups[r["exercise_id"]].append(options[r["group_id"]])
-        self.parent = {r["child"]: r["parent"] for r in rows("edges_is_a.csv")}
+        self.parent = {r["child"]: r["parent"] for r in rows("edges_is_a.csv")}  # IS_A: item -> its parent item (empty since D52)
 
     def expand(self, missing) -> set:
         """D37 step 1: the missing items plus every item that IS_A one of them (any depth)."""
@@ -138,9 +145,12 @@ class PythonGraph:
 
     def allowed(self, eid: str, missing) -> bool:
         """D37 steps 2-6 for one exercise."""
+        # Examples (graph-v4): allowed("Barbell_Bench_Press_-_Medium_Grip", ["bench"]) -> False (USES bench);
+        # Step-up with Knee Raise, ["bench"] -> True (group bench|box: the box is still there).
         n = self.expand(missing)
         if self.uses[eid] & n:                                   # step 2
             return False
+        # "g <= n": every item of the group is missing
         if any(g <= n for g in self.groups[eid]):                # step 3 (step 4: MAY_USE ignored)
             return False
         if n and self.ex[eid]["equipment_unknown"] == "True":    # step 5
@@ -148,6 +158,7 @@ class PythonGraph:
         return True                                              # step 6
 
     def count(self, muscle, missing) -> int:
+        """How many exercises (with this primary muscle, or all if None) are allowed with these items missing."""
         return sum(1 for eid in self.ex
                    if (muscle is None or muscle in self.primary[eid]) and self.allowed(eid, missing))
 
@@ -160,6 +171,7 @@ def neo4j_session():
         from neo4j import GraphDatabase
     except ImportError:
         return None, "neo4j driver not installed"
+    # read KEY=value lines of .env by hand (no extra package); quotes around values are removed
     env = {}
     for line in ENV.read_text(encoding="utf-8").splitlines():
         if "=" in line and not line.strip().startswith("#"):
@@ -172,9 +184,10 @@ def neo4j_session():
     except Exception as e:  # any connection problem: skip part B, never fail on it
         driver.close()
         return None, f"Neo4j not reachable ({type(e).__name__})"
-    db = env.get("NEO4J_DATABASE", "neo4j")
+    db = env.get("NEO4J_DATABASE", "neo4j")  # database name, "neo4j" by default
 
     def query(muscle=None, missing=(), name=None) -> int:
+        """Run CYPHER once and return its count."""
         result = driver.execute_query(CYPHER, muscle=muscle, missing=list(missing), name=name,
                                       database_=db)
         return result.records[0]["c"]
@@ -182,11 +195,13 @@ def neo4j_session():
 
 
 def main() -> None:
+    """Run checks 1-4 and exit with code 1 if any of them fails."""
     if not (GRAPH / "nodes_exercise.csv").exists():
         sys.exit("data/graph/ is empty: run src/graph/build_graph.py first.")
-    failures = []
+    failures = []  # the text of every failed check
 
     def check(ok: bool, text: str) -> None:
+        """Print one check line ("ok" or "FAIL") and remember a failure."""
         print(f"  {'ok  ' if ok else 'FAIL'} {text}")
         if not ok:
             failures.append(text)
@@ -216,6 +231,7 @@ def main() -> None:
     check(c == Counter(front=53, rear=18, side=15, other=14, rotator=6), f"head counts {dict(c)}")
 
     print("2. no broken edges")
+    # the ids of every node type, then, for each edge file, which column must point to which node type
     nodes = {"exercise": {r["id"] for r in rows("nodes_exercise.csv")},
              "muscle": {r["name"] for r in rows("nodes_muscle.csv")},
              "equipment": {r["name"] for r in rows("nodes_equipment.csv")},
@@ -228,7 +244,7 @@ def main() -> None:
             "edges_option.csv": [("group_id", "group"), ("equipment", "equipment")],
             "edges_is_a.csv": [("child", "equipment"), ("parent", "equipment")]}
     for name, cols in ends.items():
-        broken = sum(1 for r in rows(name) if any(r[c] not in nodes[t] for c, t in cols))
+        broken = sum(1 for r in rows(name) if any(r[c] not in nodes[t] for c, t in cols))  # edges with an end that is not a node
         check(broken == 0, f"{name:24s} {broken} broken")
 
     print("3. D37 in Python (from the CSV files)")
@@ -252,7 +268,7 @@ def main() -> None:
                 n = query(muscle=muscle, missing=missing)
                 check(n == expected, f"{text}: {n} (expected {expected})")
             for name, missing, expected, why in EXERCISE_CASES:
-                ok = query(missing=missing, name=name) == 1
+                ok = query(missing=missing, name=name) == 1  # the count is 1 if this one exercise is allowed
                 check(ok == expected, f"{name}, no {missing or 'constraint'}: "
                                       f"{'allowed' if ok else 'excluded'}")
 

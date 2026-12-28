@@ -1,5 +1,11 @@
 # System decisions — gymkg
 
+Version 24 · 2026-12-28 · D66: two cards re-judged as slips (s3, s5 1.00; blind first pass 0.94, 0.97 kept in the record)
+Version 23 · 2026-12-28 · D66 result (one judge): s5 0.97, s3 0.94, s1 0.56, s4 0.39, s2 0.08; next free number D67
+Version 22 · 2026-12-28 · future work: new equipment items (parallel bars, cable attachments, machine kinds); next free number D67
+Version 21 · 2026-12-28 · D63, D65, D66 amended to the lean versions actually run, with results; D64 done; next free number D67
+Version 20 · 2026-12-26 · M6 decisions D63–D66 (real questions, the test run, hand checks, human judgement); a stray D60 line moved back; next free number D67
+Version 19 · 2026-12-26 · D62 is in DATASET_DECISIONS.md (corpus statistics); next free number D63
 Version 18 · 2026-12-26 · D60 result on dev (second round, consistency review); D60 'Rejected' line completed;
                          future work: unilateral vs bilateral; next free number D62
 Version 17 · 2026-12-23 · D61 (deltoid heads); next free number D62
@@ -23,7 +29,7 @@ Version 1 · 2026-12-20 · D47 (movement patterns, checked blind: 27 of 30); gra
 Decisions about the systems that answer the questions (milestone 4), from D47 on.
 Dataset decisions (D2–D31) are in `DATASET_DECISIONS.md`, graph decisions (D32–D39) in
 `GRAPH_DECISIONS.md`, question decisions (D40–D46) in `QUESTION_DECISIONS.md`; the Notion
-decision log is the full record. Next free number: **D62**.
+decision log is the full record. Next free number: **D67** (D62, corpus statistics, is in `DATASET_DECISIONS.md`).
 
 | # | Decision | Status |
 | --- | --- | --- |
@@ -42,6 +48,10 @@ decision log is the full record. Next free number: **D62**.
 | D59 | System 4 links: equipment-aware linker for LLM names; every counted violation and 30 random other links checked by hand | ✅ |
 | D60 | Faithfulness check of GraphRAG reasons: 90 reasons (30 answers × 3, gold input), faithful / not faithful (invents · contradicts · equipment); dev = trial run, test = official (M6) | ✅ |
 | D61 | Deltoid heads (front · side · rear · rotator · other) for the 106 shoulder exercises: rules (name → instructions → pattern) agree with the blind hand labels on 69/75; hand labels used; same head +2 in ranking ("other" no bonus), never a filter; graph-v4; finer muscles elsewhere = future work | ✅ |
+| D63 | Real questions from friends: 19 collected, pre-labelled by the assistant and corrected by the author (11 in scope · 1 partly · 7 out); reader on the 12: exercise 7/12, constraints 2/12; s1–s3 on them (s4–s5 not re-run); lexicon not changed | ✅ |
+| D64 | The test set is run once: pre-flight (dataset-v1, graph-v4, questions SHA 941ac19f, no results yet), s1–s3 locally, s4–s5 on Kaggle (440 answers), nothing changed after | ✅ |
+| D65 | Hand checks on test (lean): system-4 links behind every counted violation (107 pairs; 16 identical names accepted automatically), no random sample; faithfulness on 20 GraphRAG answers (5 per group) × 3 = 60 cards: 47/60 = 0.78 | ✅ |
+| D66 | Human judgement of quality (lean): 12 test questions (3 per group, seed 66), 138 unique (question, suggestion) cards, blind and shuffled, one judge (the author): good substitutes s5 1.00 · s3 1.00 (blind first pass 0.97 · 0.94) · s1 0.56 · s4 0.39 · s2 0.08 | ✅ |
 
 ---
 
@@ -397,7 +407,7 @@ muscles supported by the facts given)" — but not what is judged, on which inpu
    in M6, run once, like every other test result.
 Tools: `src/evaluation/make_faith_check.py` → `eval/faith_check_<set>.html`; answers in `eval/faith_check_<set>.json`.
 Rejected: judging whole answers only (hides which sentence is wrong); judging both inputs (twice the work, same
-facts in the prompt).
+facts in the prompt); letting the LLM judge itself (an examiner would not trust it).
 **Result on dev (2026-12-26).**
 - **First round discarded.** The cards were not judged one by one (after the first ones looked right, the rest were
   marked faithful without checking). Kept, unused, as `eval/archive/faith_check_dev_round1.json`.
@@ -488,4 +498,104 @@ same pattern). A property `unilateral` (true / false), found like the deltoid he
 the same kind first; a rough search of the names finds about 90 candidates (unverified). Ranking only, never a filter.
 **Rejected.** Documenting it only as a limitation (the error is easy to see and the examiner could pick it);
 filtering by head (a rear-delt exercise is still a correct muscle match); doing all muscles now (time).
-facts); letting the LLM judge itself (an examiner would not trust it).
+
+---
+
+## Milestone 6 · the final evaluation (D63–D66, decided 2026-12-26)
+
+### D63 · The friends' questions (real language) — decided
+**What arrived.** 19 questions from friends (one cut off), written in their own words. A first reading shows that
+only about a third ask exactly the project's task (replace an exercise because an item is missing or busy); others
+mix in "only X", a goal (upper chest, quads), a variant choice, equipment swaps ("dumbbell instead of kettlebell"),
+technique (band thickness) or pain. That spread is itself a result about the scope of the task.
+**Decision.** (1) The user labels each question: **in scope** / **partly** / **out of scope**, and for in-scope and
+partly questions the expected reading (exercise, missing or allowed items), in `eval/friends_questions.jsonl`.
+(2) The question reader is scored on them (`score_reader.py`), the first test of the fuzzy and embedding tiers on real
+language. (3) The 5 systems run end-to-end on the in-scope questions as a small extra group, reported descriptively.
+(4) The lexicon and the reader are **not changed** after reading these questions (D42 rule); the cut-off question is
+kept only if the friend sends it whole.
+
+### D64 · The one run on the test set — decided
+**Decision.** `src/evaluation/test_preflight.py` first checks dataset-v1, graph-v4, the SHA-256 of
+`questions_v1.jsonl` (941ac19f…, line endings normalised), 110 questions in groups 30/30/30/20, and that
+`results/test/` holds no output; it writes `results/test/RUN.md` with the date and commit. Then: s1–s3 with gold and
+end-to-end input; `build_prompts.py --set test` (440 prompts); Kaggle (`generate.py` v2 now names the prompts file:
+`SET_NAME = "test"`); `read_answers.py --set test`; the hand checks of D65; `score_systems.py --set test`. Nothing in
+the systems is changed after the results are seen (D49).
+
+### D65 · Hand checks on the test set — decided
+**Links (as D59).** Every system-4 link behind a counted violation plus 30 random other links (seed 59), judged on the
+link page; hand verdicts override the automatic links before scoring.
+**Faithfulness (as D60, the official check).** 30 random GraphRAG answers (gold input) × 3 reasons = 90 cards, on the
+online page; the comparison rule found on dev ("a comparison that implies a fact absent from the prompt counts as
+invents") is written in the instructions from the start.
+
+### D66 · Human judgement of quality — decided
+**Decision.** 20 test questions (5 per group, random) × 5 systems. Every distinct (question, suggested exercise) pair is
+judged **once**, even when several systems give it, **blind** (no system names) and in **shuffled** order: "is this a
+good substitute for the exercise, with the equipment the user has?" yes / no. Each system's quality = its share of good
+suggestions, with Wilson intervals. One judge (the author): a stated limit.
+**Rejected.** Judging whole answers (one verdict for 3 exercises hides which one is bad).
+
+### M6 amendments (2026-12-28) · the lean versions actually run
+The author asked to cut slow hand work. These changes were made **before** any of the affected results were seen.
+
+**D63, as run.** The 19 friends' questions were pre-labelled by the assistant and every label was checked and corrected
+by the author on the full original sentences (`eval/friends_questions.jsonl`, 12 scored; `eval/friends_out_of_scope.jsonl`,
+7). Scope: 11 in · 1 partly · 7 out (only about 60% of real questions are this task, many with a goal or a preference the
+system cannot express). Reader on the 12: right exercise 7/12 = 0.58 [0.32–0.81], right constraint 2/12 = 0.17
+[0.05–0.45]: real users say "is busy / taken / broken", "can't do … today", "my gym doesn't have one", "multipower",
+none in the lexicon. Systems 1–3 on the 12 (`src/evaluation/run_friends.py`, `results/friends/scores.md`): with the gold
+reading s3 has 0/12 violations, end-to-end 8/12, because a constraint the reader misses is never filtered. Systems 4–5 were
+not re-run on them (another Kaggle session): a stated limit. The lexicon was not changed (D42).
+
+**D64, done.** Pre-flight passed (`results/test/RUN.md`); s1–s3 run locally; 440 prompts answered on Kaggle in one
+session, all valid JSON, none at the token limit.
+
+**D65, as run.** *Links:* only the 107 distinct (name → exercise) pairs behind a counted system-4 violation were judged
+(online page; 16 identical names accepted automatically): 73 right, 20 not in the dataset, 14 another exercise. No random
+sample of non-violating links: their accuracy is the dev estimate (D59). After the verdicts, s4 gold violations 57 → 55
+of 110, end-to-end 41 → 34. *Faithfulness:* 20 GraphRAG answers, 5 per group (seed 65), × 3 reasons = 60 cards, with the
+comparison rule stated on the page; a consistency review with the author fixed 10 cards. Result 47/60 = 0.78 [0.66–0.87]
+(dev 0.80); all 3 faithful in 14/20 answers; every one of the 13 unfaithful reasons goes wrong when comparing with the
+exercise to replace (4 invents, 8 contradicts, 1 equipment).
+
+**D66, as run.** 12 questions (3 per group, seed 66) instead of 20: 138 unique cards, judged once, blind, shuffled, on the
+offline judge page (the author's answers under the page name "fabbro"; the online page stayed empty, so no judge counts
+twice); `src/evaluation/make_quality_check.py` v2 adds pictures of the exercise to replace, same cards and order (`src/evaluation/make_quality_check.py`, `score_quality.py`). A system-4 slot with no linked exercise counts
+as not good. Friends with gym experience may judge the same 138 cards on an offline Italian page; if at least one does,
+agreement (Cohen's kappa) is reported and the "one judge" limit becomes "two judges". **Result (one judge, 36 slots
+per system, `results/test/quality.md`):** good substitutes s5 35/36 = 0.97 [0.86–1.00], s3 34/36 = 0.94 [0.82–0.98],
+s1 0.56, s4 14/36 = 0.39 [0.25–0.55] (14/27 = 0.52 among existing exercises), s2 0.08. In the blind pass the only
+graph-system suggestions judged not good were two cards of q094 (triceps pushdown, "only a bench and a dumbbell":
+Tricep Dumbbell Kickback, given by s3 and s5, and Seated Triceps Press, s3). Asked whether this was deliberate, the
+author re-judged both on a 2-card page and called them slips: final s3 36/36 = 1.00 [0.90–1.00], s5 36/36 = 1.00
+[0.90–1.00]. The review was not blind (the author knew the cards came from the graph systems), so the blind first-pass
+values are reported too; no other card was re-judged.
+Judging rule agreed during the check: when the user says "no machines", a cable station counts as a machine too.
+
+**Extra measure (automatic).** In 47 of the 82 violating system-4 suggestions (gold input) the LLM's own reason names the
+missing item as used, 16 times saying it "is available": system 4 ignores the constraint rather than being mislinked.
+
+**D63 extended: Google searches.** The author copied 80 Google autocomplete suggestions for 8 query starts ("bench press
+alternative", "squat without", ...); 2 near-duplicates dropped, 78 kept. Pre-labelled by the assistant with four stated
+rules, accepted by the author: a preferred item ("with dumbbells", "machine") is not a constraint (as F18); "without
+weights / no equipment" = only nothing; "bar" = barbell; in "cable fly without machine" the machine is the cable station.
+Scope 47 in · 18 partly (mostly "at home" with nothing named) · 13 out (`eval/google_queries.jsonl`,
+`eval/google_out_of_scope.jsonl`). Reader on the 65: exercise 60/65 = 0.92, constraint 58/65 = 0.89, both 56/65 = 0.86;
+7 of the 9 errors are about cables. Systems 1–3 (`run_friends.py --file eval/google_queries.jsonl --out results/google`):
+s3 0/65 violations with the hand reading, 7/65 end-to-end. Search text ("X without Y") is read well, chat text ("the
+bench is busy") is not. For 4 "no equipment" deadlift questions the dataset has no equipment-free exercise with the same
+primary muscle: system 3 returns nothing rather than a violating suggestion.
+
+**Future work (your note, 2026-12-28): new equipment items.** Some equipment users name is not an item of the
+gazetteer, so a constraint on it cannot be expressed or checked. **Parallel bars / dip station:** a friend asked what to
+use "instead of parallel bars for my L sit" (F08, out of scope for this reason); in the dataset the bars are recorded
+in three different wrong ways: Dips - Triceps Version needs "nothing" (so it is suggested to people with no bars),
+Dips - Chest Version is "other" (equipment unknown, so excluded as soon as anything is missing), and Parallel Bar Dip
+needs a barbell (the "bar" of "parallel bars" read as a barbell) plus "other". **Cable attachments** (V-bar, straight bar, handles;
+the rope already exists) and **machine kinds** (D52 future work) would make "the leg press is taken" or "no
+machines" precise; the quality check showed the gap: a user who says "I don't have any machine" usually means no cable
+station either, while the graph treats cable and machine as different items (D52). Adding items changes the extractor
+gazetteer and therefore dataset-v1, the graph and every result: a next version of the dataset, not a change now.
+

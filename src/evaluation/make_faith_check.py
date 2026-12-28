@@ -1,5 +1,8 @@
 """Step 5.5 - build the page for the faithfulness check of GraphRAG reasons (D41, D46, D60).
 
+Version 6 · 2026-12-28 · comments and docstrings added, no change in behaviour
+Version 5 · 2026-12-27 · --set test reads questions_v1.jsonl (the D45 test file); --per-group N: a seeded sample of
+                         N answers per group (seed 65), for the lean test check: 5 x 4 groups = 20 answers, 60 cards (D65)
 Version 4 · 2026-12-26 · second round: facts shown as a two-column table (to replace | chosen; rows muscles, movement,
                          type, force, needs), readable on a phone, a "what to check" line, fresh saved-answers key
                          (the first round was not judged card by card and is discarded, D60)
@@ -23,24 +26,30 @@ categories, with a first number; the official check is on the test set in M6 (D6
 
 Run from the project folder, after read_answers.py:
     uv run python src/evaluation/make_faith_check.py            # dev set
+    uv run python src/evaluation/make_faith_check.py --set test --per-group 5   # M6: 20 answers, 60 cards (D65)
 Reads   results/<set>/s5_gold.jsonl, data/llm/prompts_<set>.jsonl, data/questions/questions_<set>.jsonl
 Writes  eval/faith_check_<set>.html   (answers are downloaded as eval/faith_check_<set>.json,
         scored by src/evaluation/score_faith.py)
 """
-__version__ = "4"
+__version__ = "6"
 
 import argparse
 import html
 import json
+import random
 from pathlib import Path
 
+QFILE = {"dev": Path("data/questions/questions_dev.jsonl"), "test": Path("data/questions/questions_v1.jsonl")}  # the question file of each set
+SEED = 65    # the decision number (D65)
 
-FIELDS = ["muscles", "movement", "type", "force", "needs"]
+
+FIELDS = ["muscles", "movement", "type", "force", "needs"]  # the rows of the facts table on each card
 
 
 def split_facts(line: str) -> dict:
     """'Name · muscles · pattern · mechanic · force · needs: x' -> {name, muscles, movement, type, force, needs}."""
     parts = [x.strip() for x in line.split(" · ")]
+    # a line that is not a full facts line (e.g. "(not on the list)") becomes a row with only a name
     if len(parts) < 6:
         return {"name": line, **{k: "" for k in FIELDS}}
     name, muscles, pattern, mechanic, force = parts[:5]
@@ -49,33 +58,47 @@ def split_facts(line: str) -> dict:
 
 
 def main() -> None:
+    """Build eval/faith_check_<set>.html: one card per GraphRAG reason (gold input), with the facts it was given.
+
+    With --per-group N only a seeded sample of N answers per group is used (test: 5 x 4 = 20 answers, 60 cards).
+    """
     ap = argparse.ArgumentParser()
     ap.add_argument("--set", choices=["dev", "test"], default="dev")
+    ap.add_argument("--per-group", type=int, default=0, help="seeded sample of N answers per group (0 = all)")
     a = ap.parse_args()
 
-    questions = {}
-    with (Path("data/questions") / f"questions_{a.set}.jsonl").open(encoding="utf-8") as f:
+    questions = {}  # question id -> question
+    with QFILE[a.set].open(encoding="utf-8") as f:
         for line in f:
             q = json.loads(line)
             questions[q["id"]] = q
 
-    prompts = {}
+    prompts = {}  # question id -> its s5 gold prompt (holds the facts the LLM saw)
     with (Path("data/llm") / f"prompts_{a.set}.jsonl").open(encoding="utf-8") as f:
         for line in f:
             p = json.loads(line)
             if p["system"] == "s5" and p["input"] == "gold":
                 prompts[p["question_id"]] = p
 
+    keep = set(questions)
+    if a.per_group:                                   # D65: the same number of answers from every group
+        rnd = random.Random(SEED)
+        keep = set()
+        for g in sorted({q["group"] for q in questions.values()}):
+            ids = sorted(i for i, q in questions.items() if q["group"] == g)
+            keep |= set(rnd.sample(ids, min(a.per_group, len(ids))))
     cards = []
     with (Path("results") / a.set / "s5_gold.jsonl").open(encoding="utf-8") as f:
         for line in f:
             r = json.loads(line)
             qid = r["question_id"]
+            if qid not in keep:
+                continue
             p = prompts[qid]
             text = p["messages"][-1]["content"]
-            header = text.split("Candidates")[0].strip().splitlines()      # replace line + equipment line
-            facts = {}                                                     # candidate id -> its facts line
-            code_of = {v: k for k, v in p["candidates"].items()}
+            header = text.split("Candidates")[0].strip().splitlines()      # replace line + equipment line  # lines 0-1: "Exercise to replace: ..." and the equipment line
+            facts = {}                                                     # candidate id -> its facts line  # candidate exercise id -> its facts line in the prompt
+            code_of = {v: k for k, v in p["candidates"].items()}  # exercise id -> "C3"
             for row in text.splitlines():
                 code = row.split(" · ")[0].strip()
                 if code in p["candidates"]:
@@ -97,6 +120,9 @@ def main() -> None:
     print(f"{len(cards)} reasons from {len(cards) // 3} answers -> {out}")
 
 
+# The check page: HTML, CSS and JavaScript in one string; __DATA__ and __SET__ are replaced in main().
+# Answers are kept in the browser and downloaded as eval/faith_check_<set>.json (scored by score_faith.py).
+# (The M5 second round and the M6 test check used online copies of this page that sync between devices.)
 PAGE = r"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>gymkg · faithfulness check (__SET__)</title>

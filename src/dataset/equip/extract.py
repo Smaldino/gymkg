@@ -1,5 +1,6 @@
 """Step 1 - find every equipment mention in the instructions.
 
+Version 4 · 2026-12-28 · comments and docstrings added, no change in behaviour
 Version 3 · 2026-12-02 · new items smith machine (D18), preacher bench (D17), platform (D21),
                          suspension trainer and landmine (D24); cable machine / pulley machine /
                          lat pulldown machine / cable crossover are now "cable" (D20, D24);
@@ -30,7 +31,7 @@ Entity linking with context (the same word can name different items):
 
 Run from the project folder:  uv run python src/dataset/equip/extract.py
 """
-__version__ = "3"
+__version__ = "4"
 
 import csv, json, re
 from pathlib import Path
@@ -38,9 +39,9 @@ from pathlib import Path
 # Runs on ALL 876 exercises on purpose: the hand-labelled test sets in eval/ point at
 # mentions of all exercises, so this file must not shrink when the scope changes.
 # The category filter (src/dataset/filter_exercises.py, decision D10) is applied in enrich.py.
-RAW = Path("data/raw/exercises.json")
-OUT_CSV = Path("data/processed/equipment_mentions.csv")
-OUT_JSON = Path("data/processed/equipment_mentions.json")
+RAW = Path("data/raw/exercises.json")  # all 876 exercises of the original dataset
+OUT_CSV = Path("data/processed/equipment_mentions.csv")  # one row per mention: input of rules.py and enrich.py
+OUT_JSON = Path("data/processed/equipment_mentions.json")  # the same rows grouped by exercise, for reading by hand
 
 
 # canonical label -> regex. Order matters: the longest match wins (see "taken" in mentions()),
@@ -75,6 +76,13 @@ GAZETTEER = [
     ("sled",               r"\bsleds?\b|\bprowler\b"),
     ("machine",            r"\bmachine\b"),
 ]
+# Context cues for linking an ambiguous word (see the module docstring):
+# HANG / PULLUP_NAME   a "bar" you hang from is a pull-up bar
+# BARBELL_LIFT         ... unless the exercise is a barbell lift ("Hang Clean" also says "hang")
+# SENT                 a sentence ends after . ! or ? followed by a space
+# SMITH, SMITH_VARIANT the exercise is (or is only optionally) done on a Smith machine
+# SUSPENDED_NAME, STRAPS   "straps" of a suspended exercise are the suspension trainer
+# CABLE_MACHINE        the instructions name a cable / pulley machine
 HANG = re.compile(r"\bhang(?:ing)? (?:from|on)|chin over|chin above|pull-?up|chin-?up", re.I)
 PULLUP_NAME = re.compile(r"pull-?ups?\b|chin-?ups?\b|\bchins\b|hanging", re.I)
 BARBELL_LIFT = re.compile(r"clean|snatch|jerk|deadlift|row|squat|press|curl", re.I)
@@ -94,7 +102,7 @@ def smith_context(ex):
     A Smith machine named only as a variant ("You can also use a smith machine.") does not count:
     there "the bar" is still a barbell.
     """
-    text = " ".join(ex["instructions"])
+    text = " ".join(ex["instructions"])  # all instruction steps as one text
     if SMITH.search(ex["name"]):
         return True
     return bool(SMITH.search(text)) and not SMITH_VARIANT.search(text)
@@ -103,19 +111,20 @@ def smith_context(ex):
 def mentions(ex):
     # ex: one exercise dict from exercises.json
     """Yield (label, surface, sentence, sentence_index, char_start) for one exercise."""
-    sents = [s for ins in ex["instructions"] for s in SENT.split(ins) if s.strip()]
-    smith = smith_context(ex)
+    sents = [s for ins in ex["instructions"] for s in SENT.split(ins) if s.strip()]  # every instruction step split into sentences
+    smith = smith_context(ex)  # the three context flags are computed once per exercise
     suspended = bool(SUSPENDED_NAME.search(ex["name"]))
     cable = ex["equipment"] == "cable" or bool(CABLE_MACHINE.search(" ".join(ex["instructions"])))
     for i, s in enumerate(sents):
         taken = []                       # spans already used by a longer phrase
         found = []
+        # gazetteer order = priority: a longer item listed earlier takes its words first
         for label, rx in GAZETTEER:
             for m in re.finditer(rx, s, re.I):
                 if any(a < m.end() and m.start() < b for a, b in taken):
                     continue             # overlaps e.g. "bar" inside "pull-up bar"
                 taken.append((m.start(), m.end()))
-                lab, word = label, m.group().lower()
+                lab, word = label, m.group().lower()  # the label may still be changed by the linking rules below
                 if label == "machine" and cable and not smith:
                     lab = "cable"                # D20: the cable station of a cable exercise
                 elif smith and (label == "barbell" or (label == "rack" and word.startswith("rack"))):
@@ -126,7 +135,7 @@ def mentions(ex):
                         lab = "pull-up bar"      # "hold the bar" in a chin-up
                     elif ex["equipment"] == "e-z curl bar":
                         lab = "e-z curl bar"     # "grab the bar" in an EZ-bar skullcrusher
-                found.append((m.start(), lab, m.group()))
+                found.append((m.start(), lab, m.group()))  # (position, linked label, words as written)
         if suspended:                            # D24: "lean into the straps" in Suspended Row, ...
             for m in STRAPS.finditer(s):
                 if not any(a < m.end() and m.start() < b for a, b in taken):
@@ -137,6 +146,11 @@ def mentions(ex):
 
 
 def main():
+    """Find the mentions of every exercise and write them as a CSV (one row each) and a grouped JSON.
+
+    Example row: exercise_id=Barbell_Bench_Press_-_Medium_Grip, label=bench, surface="flat bench",
+    sent_idx=0, start=10, sentence="Lie back on a flat bench."
+    """
     data = json.loads(RAW.read_text(encoding="utf-8"))
     rows = []
     for ex in data:
@@ -147,6 +161,7 @@ def main():
                          "start": start, "sentence": s})
     OUT_CSV.parent.mkdir(parents=True, exist_ok=True)
     with open(OUT_CSV, "w", newline="", encoding="utf-8") as f:
+        # the column names are the keys of the first row
         w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
     print(f"{len(rows)} mentions in {len({r['exercise_id'] for r in rows})} exercises -> {OUT_CSV}")
 

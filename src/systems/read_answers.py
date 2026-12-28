@@ -1,5 +1,6 @@
 """Step 5.4 - read the LLM answers back into the D48 format (D57, D58).
 
+Version 4 · 2026-12-28 · comments and docstrings added, no change in behaviour
 Version 3 · 2026-12-23 · also reads eval/llm_link_check_<set>_open.json (cards finished later)
 Version 2 · 2026-12-23 · D59: system-4 names linked by llm_link (respects the equipment named);
                          hand-checked links in eval/llm_link_check_<set>.json override the automatic ones
@@ -32,7 +33,7 @@ How an answer is read
 Run from the project folder:
     uv run python src/systems/read_answers.py               # dev set
 """
-__version__ = "3"
+__version__ = "4"
 
 import argparse
 import csv
@@ -47,17 +48,19 @@ sys.path.insert(0, str(ROOT / "systems"))
 sys.path.insert(0, str(ROOT / "questions"))
 from common import finish, questions, reading, write  # noqa: E402
 
-LLM = Path("data/llm")
+LLM = Path("data/llm")  # prompts, answers, and the files this script writes
 LINE = re.compile(r"^\s*(?:\d+[.)]|[-*•])\s*(?P<item>.+?)\s*$")       # "1. ...", "2) ...", "- ..."
-CODE = re.compile(r"\bC\d{1,2}\b")
+CODE = re.compile(r"\bC\d{1,2}\b")  # a candidate code such as "C7"
 
 
 def parse(text: str | None) -> tuple[list[dict], str]:
     """The items of one answer, and how they were read: "json", "lines" or "failed"."""
+    # Examples: '[{"code": "C1", "reason": "..."}]' -> ([{...}], "json");
+    # "1. Goblet Squat - uses a kettlebell" -> ([{"name": "Goblet Squat", "reason": "uses a kettlebell", ...}], "lines").
     if not text:
         return [], "failed"
-    t = re.sub(r"```(?:json)?", "", text)
-    start, end = t.find("["), t.rfind("]")
+    t = re.sub(r"```(?:json)?", "", text)  # drop Markdown code fences
+    start, end = t.find("["), t.rfind("]")  # the outermost [...] in the text
     if start != -1 and end > start:
         try:
             items = json.loads(t[start:end + 1])
@@ -67,6 +70,7 @@ def parse(text: str | None) -> tuple[list[dict], str]:
                     return items, "json"
         except json.JSONDecodeError:
             pass
+    # fallback: one item per numbered or bulleted line
     items = []
     for line in t.splitlines():
         m = LINE.match(line)
@@ -74,32 +78,33 @@ def parse(text: str | None) -> tuple[list[dict], str]:
             continue
         item = m.group("item")
         code = CODE.search(item)
-        name, reason = (re.split(r"\s*:\s+|\s+[-–—]\s+", item, maxsplit=1) + [""])[:2]
+        name, reason = (re.split(r"\s*:\s+|\s+[-–—]\s+", item, maxsplit=1) + [""])[:2]  # "Name: reason" or "Name - reason"
         items.append({"code": code.group(0) if code else None, "name": name.strip("*\"' "),
                       "reason": reason.strip()})
     return (items, "lines") if items else ([], "failed")
 
 
 def main() -> None:
+    """Read every answer of the set, turn it into at most 3 exercise ids, and write the results and the link log."""
     from llm_link import link                          # D59: equipment-aware linker for LLM names
     from reader import normalise
 
     ap = argparse.ArgumentParser()
     ap.add_argument("--set", choices=["dev", "test"], default="dev")
     a = ap.parse_args()
-    prompts = {}
+    prompts = {}  # key ("q001|s5|gold") -> its prompt row
     with (LLM / f"prompts_{a.set}.jsonl").open(encoding="utf-8") as f:
         for line in f:
             if line.strip():
                 p = json.loads(line)
                 prompts[p["key"]] = p
-    answers = {}
+    answers = {}  # key -> its answer row from Kaggle
     with (LLM / f"answers_{a.set}.jsonl").open(encoding="utf-8") as f:
         for line in f:
             if line.strip():
                 r = json.loads(line)
                 answers[r["key"]] = r                   # the last line wins if a key was re-run
-    missing = sorted(set(prompts) - set(answers))
+    missing = sorted(set(prompts) - set(answers))  # prompts Kaggle has not answered
     if missing:
         sys.exit(f"{len(missing)} prompts have no answer yet (e.g. {missing[0]}): re-run kaggle/generate.py")
 
@@ -110,8 +115,8 @@ def main() -> None:
             if row.get("done"):
                 checked[(row["name_norm"], row["auto_id"] or "")] = row
     qs = {q["id"]: q for q in questions(a.set)}
-    stats = Counter()
-    links = []
+    stats = Counter()  # what is written to read_<set>.json: parse results, link methods, codes off the list
+    links = []  # one row per system-4 name, for links_<set>.csv
     out = {}                                            # (system, input) -> rows
     for key, p in prompts.items():
         q = qs[p["question_id"]]

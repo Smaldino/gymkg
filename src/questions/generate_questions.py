@@ -1,5 +1,6 @@
 """Steps 3.4 and 4.2 - generate the test questions (D45) and the dev questions (D49).
 
+Version 3 · 2026-12-28 · comments and docstrings added, no change in behaviour
 Version 2 · 2026-12-20 · --dev writes the dev set (D49): 30 questions (8/8/8 + 6 "only"), seed 49,
                          exercises NOT in the test set, each at most once, written with their
                          dataset name; the default run still writes questions_v1.jsonl unchanged
@@ -38,7 +39,7 @@ Prints  the counts per group, per muscle and per template, and the smallest numb
 
 Run from the project folder:  uv run python src/questions/generate_questions.py [--dev]
 """
-__version__ = "2"
+__version__ = "3"
 
 import csv
 import json
@@ -50,16 +51,17 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "graph"))
 from check_graph import PythonGraph  # noqa: E402  the D37 rule, the same code the graph checks use
 
-LEXICON = Path("data/lexicon/lexicon.csv")
-OUT = Path("data/questions/questions_v1.jsonl")
+LEXICON = Path("data/lexicon/lexicon.csv")  # the words people use for exercises and equipment
+OUT = Path("data/questions/questions_v1.jsonl")  # the test set (frozen, D45)
 SEED = 45                     # the decision number (D45)
-PER_GROUP = {1: 30, 2: 30, 3: 30}
-N_ONLY = 20
-MAX_PER_EXERCISE = 3
+PER_GROUP = {1: 30, 2: 30, 3: 30}  # questions with 1, 2 and 3 missing items
+N_ONLY = 20  # "only X" questions
+MAX_PER_EXERCISE = 3  # an exercise is the one to replace in at most 3 test questions
 # the dev set (D49): its own seed, size, file and id prefix
 DEV = {"seed": 49, "per_group": {1: 8, 2: 8, 3: 8}, "n_only": 6, "max_per_exercise": 1,
        "out": Path("data/questions/questions_dev.jsonl"), "prefix": "d"}
-MIN_SUBSTITUTES = 3
+MIN_SUBSTITUTES = 3  # a question must have at least 3 allowed substitutes, or it cannot be answered
+# items that may be added as extra missing items (things many gyms or homes lack)
 COMMON = ["barbell", "dumbbell", "bench", "rack", "cable", "machine", "kettlebells", "bands",
           "pull-up bar", "smith machine", "e-z curl bar", "plates", "box"]
 
@@ -90,11 +92,13 @@ NONE_TEMPLATES = [
     "I have no equipment at all, what can I do instead of {ex}?",
     "Bodyweight only: substitute for {ex}?",
 ]
+# the equipment of the "only X" questions, used in turn
 ONLY_SETUPS = [["dumbbell"], ["bands"], ["kettlebells"], ["bench", "dumbbell"], ["pull-up bar"],
                ["dumbbell", "bands"], ["barbell", "rack"], ["mat"], []]     # [] = no equipment
 
 
 def lexicon():
+    """Read the lexicon: (exercise id -> phrases, item -> phrases); every item's plain name is a phrase too."""
     with LEXICON.open(encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
     ex_words = defaultdict(list)                  # exercise id -> phrases people use for it
@@ -113,6 +117,7 @@ def lexicon():
 def items_text(words, joiner):
     """["bench", "rack"] -> "a bench or a rack" (joiner "or") / "a bench and a rack" ("and")."""
     def art(w):
+        """Add "a" / "an" unless the word is plural, already has a determiner, or the list is bare."""
         if joiner == "bare" or w.endswith("s") or w.split()[0] in {"any", "my", "the", "some"}:
             return w
         return ("an " if w[0] in "aeiou" else "a ") + w
@@ -124,10 +129,15 @@ def items_text(words, joiner):
 
 
 def main(dev: bool = False) -> None:
+    """Draw the questions (test set, or the dev set with dev=True) and write them as JSON lines.
+
+    Example line: {"id": "q001", "group": "1", "question": "What can I do instead of concentration curls?
+    I have no dumbbell.", "exercise_id": "Concentration_Curls", "mode": "missing", "missing": ["dumbbell"], ...}
+    """
     seed, per_group, n_only, max_per_ex, out, prefix = (
         (DEV["seed"], DEV["per_group"], DEV["n_only"], DEV["max_per_exercise"], DEV["out"], DEV["prefix"])
         if dev else (SEED, PER_GROUP, N_ONLY, MAX_PER_EXERCISE, OUT, "q"))
-    rnd = random.Random(seed)
+    rnd = random.Random(seed)  # one seeded generator for every random choice
     g = PythonGraph()
     ex_words, eq_words = lexicon()
     if dev:
@@ -136,11 +146,12 @@ def main(dev: bool = False) -> None:
             test_ids = {json.loads(line)["exercise_id"] for line in f}
         ex_words = defaultdict(list, {eid: [g.ex[eid]["name"].lower()] for eid in g.ex
                                       if eid not in test_ids})
-    targets = sorted(ex_words)
-    used = Counter()
+    targets = sorted(ex_words)  # the exercises that can be the one to replace
+    used = Counter()  # exercise id -> questions it is already in
     questions = []
 
     def substitutes(eid, missing):
+        """Allowed exercises with a primary muscle in common with eid (the D37 rule): the possible answers."""
         muscles = g.primary[eid]
         return [x for x in g.ex if x != eid and g.primary[x] & muscles and g.allowed(x, missing)]
 
@@ -152,6 +163,7 @@ def main(dev: bool = False) -> None:
         return sorted(own)
 
     def draw_target(require_items=True):
+        """A random exercise not yet used too often (and, by default, that needs some equipment)."""
         for _ in range(1000):
             eid = rnd.choice(targets)
             if used[eid] < max_per_ex and (needs(eid) or not require_items):
@@ -164,8 +176,8 @@ def main(dev: bool = False) -> None:
         while made < count:
             eid = draw_target()
             own = needs(eid)
-            first = rnd.choice(own)
-            pool = [i for i in own if i != first] + [i for i in COMMON if i not in own]
+            first = rnd.choice(own)  # the first missing item is always one the exercise needs
+            pool = [i for i in own if i != first] + [i for i in COMMON if i not in own]  # the others: more of its own items first, then common ones
             rnd.shuffle(pool)
             missing = [first] + [i for i in pool if i != first][: n - 1]
             if len(missing) < n:
@@ -173,7 +185,7 @@ def main(dev: bool = False) -> None:
             subs = substitutes(eid, missing)
             if len(subs) < MIN_SUBSTITUTES:
                 continue
-            words = [rnd.choice(eq_words[i]) for i in missing]
+            words = [rnd.choice(eq_words[i]) for i in missing]  # how each missing item is written ("db", "dumbbells", ...)
             ex = rnd.choice(ex_words[eid])
             templates = MISSING_TEMPLATES + (ONE_ITEM_TEMPLATES if n == 1 else [])
             t = rnd.choice(templates)
@@ -194,8 +206,8 @@ def main(dev: bool = False) -> None:
         items_all = sorted(r["name"] for r in csv.DictReader(f))   # all 26 equipment nodes
     while made < n_only:
         eid = draw_target()
-        allowed = ONLY_SETUPS[made % len(ONLY_SETUPS)]
-        missing = [i for i in items_all if i not in allowed]
+        allowed = ONLY_SETUPS[made % len(ONLY_SETUPS)]  # the setups in turn
+        missing = [i for i in items_all if i not in allowed]  # "only X": everything else is missing
         subs = substitutes(eid, missing)
         if len(subs) < MIN_SUBSTITUTES or set(needs(eid)) <= set(allowed):
             continue                              # unanswerable, or the exercise itself is allowed

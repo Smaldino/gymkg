@@ -1,5 +1,6 @@
 """Step 3.5 - measure the question reader (D43) on a labelled question file.
 
+Version 2 · 2026-12-28 · comments and docstrings added, no change in behaviour
 Version 1 · 2026-12-19 · first version
 
 What is measured, per question
@@ -21,7 +22,7 @@ Prints  the three accuracies with intervals, the accuracy per link method, every
 
 Run from the project folder:  uv run python src/questions/score_reader.py eval/reader_dev.jsonl
 """
-__version__ = "1"
+__version__ = "2"
 
 import json
 import sys
@@ -35,6 +36,11 @@ from score_rules import ci   # noqa: E402  the same 95% interval as every other 
 
 
 def constraints_ok(expected: dict, got: dict) -> bool:
+    """True when the reader found the same mode and exactly the same items as the label.
+
+    For "only" the allowed items are compared; for "missing" the missing items. Example: expected
+    missing ["bench"], got missing ["bench", "rack"] -> False (one extra item is already an error).
+    """
     if expected["mode"] != got["mode"]:
         return False
     if expected["mode"] == "only":
@@ -43,16 +49,17 @@ def constraints_ok(expected: dict, got: dict) -> bool:
 
 
 def main() -> None:
+    """Score the reader on every labelled file given on the command line (default: the dev file)."""
     paths = sys.argv[1:] or ["eval/reader_dev.jsonl"]
     for path in paths:
         rows = [json.loads(line) for line in Path(path).read_text(encoding="utf-8").splitlines() if line.strip()]
         n = len(rows)
-        ok = Counter()
-        by_method, right_by_method = Counter(), Counter()
+        ok = Counter()  # "exercise" / "constraints" / "both" -> questions right
+        by_method, right_by_method = Counter(), Counter()  # link method -> questions; -> right exercise
         errors = []
         for q in rows:
             r = read(q["question"])
-            ex = r["exercise_id"] == q.get("exercise_id") and r["muscle"] == q.get("muscle")
+            ex = r["exercise_id"] == q.get("exercise_id") and r["muscle"] == q.get("muscle")  # right exercise AND right muscle (both None for an exercise question)
             co = constraints_ok(q, r)
             ok["exercise"] += ex
             ok["constraints"] += co

@@ -1,5 +1,6 @@
 """Step 2.3 - load the graph files (data/graph/*.csv) into Neo4j.
 
+Version 4 · 2026-12-28 · comments and docstrings added, no change in behaviour
 Version 3 · 2026-12-23 · stores the deltoid head of shoulder exercises (D61, graph-v4)
 Version 2 · 2026-12-20 · stores the movement pattern of each exercise (D47, graph-v2)
 Version 1 · 2026-12-18 · first version (D39: Neo4j Desktop, Python driver, password in .env)
@@ -25,7 +26,7 @@ Prints  nodes and edges per type, read back from Neo4j, next to the file counts
 
 Run from the project folder (Neo4j Desktop running):  uv run python src/graph/load_neo4j.py
 """
-__version__ = "3"
+__version__ = "4"
 
 import csv
 import sys
@@ -34,9 +35,9 @@ from pathlib import Path
 from neo4j import GraphDatabase
 from neo4j.exceptions import AuthError, ServiceUnavailable
 
-ENV = Path(".env")
-GRAPH = Path("data/graph")
-BATCH = 500
+ENV = Path(".env")  # connection settings and password (gitignored)
+GRAPH = Path("data/graph")  # the CSV files of build_graph.py
+BATCH = 500  # rows sent to Neo4j per query, so no single request is huge
 
 # label, key property, file. The key is what makes a node unique (constraint below).
 NODES = [
@@ -78,6 +79,7 @@ EDGES = {
         MATCH (c:Equipment {name: r.child}) MATCH (p:Equipment {name: r.parent})
         MERGE (c)-[:IS_A]->(p)""",
 }
+# file -> relationship type, used to count the edges back in step 6
 EDGE_TYPE = {"edges_primary.csv": "PRIMARY", "edges_secondary.csv": "SECONDARY",
              "edges_uses.csv": "USES", "edges_may_use.csv": "MAY_USE",
              "edges_needs_one_of.csv": "NEEDS_ONE_OF", "edges_option.csv": "OPTION",
@@ -101,6 +103,7 @@ def read_env() -> dict[str, str]:
 
 
 def read_csv(name: str) -> list[dict]:
+    """All rows of one CSV file in data/graph/, each as a dict {column: text}."""
     with (GRAPH / name).open(encoding="utf-8", newline="") as f:
         return list(csv.DictReader(f))
 
@@ -118,10 +121,11 @@ def exercise_row(r: dict) -> dict:
 def run(driver, db: str, query: str, rows: list[dict]) -> None:
     """Run a query once per batch of rows."""
     for i in range(0, len(rows), BATCH):
-        driver.execute_query(query, rows=rows[i:i + BATCH], database_=db)
+        driver.execute_query(query, rows=rows[i:i + BATCH], database_=db)  # $rows in the query = this slice
 
 
 def main() -> None:
+    """Steps 1-6 of the module docstring: connect, empty the database, load nodes and edges, count them back."""
     if not (GRAPH / "nodes_exercise.csv").exists():
         sys.exit("data/graph/ is empty: run src/graph/build_graph.py first.")
     env = read_env()
@@ -145,14 +149,14 @@ def main() -> None:
                 f"FOR (n:{label}) REQUIRE n.{key} IS UNIQUE", database_=db)
 
         # 5a. nodes
-        expected = {}
+        expected = {}  # node label or edge type -> rows in the files
         for label, key, name in NODES:
             rows = read_csv(name)
             if label == "Exercise":
                 rows = [exercise_row(r) for r in rows]
-                query = "UNWIND $rows AS r MERGE (n:Exercise {id: r.id}) SET n += r"
+                query = "UNWIND $rows AS r MERGE (n:Exercise {id: r.id}) SET n += r"  # every column becomes a property
             else:
-                query = f"UNWIND $rows AS r MERGE (n:{label} {{{key}: r.{key}}})"
+                query = f"UNWIND $rows AS r MERGE (n:{label} {{{key}: r.{key}}})"  # e.g. MERGE (n:Muscle {name: r.name})
             run(driver, db, query, rows)
             expected[label] = len(rows)
         # 5b. edges
@@ -162,7 +166,7 @@ def main() -> None:
             expected[EDGE_TYPE[name]] = len(rows)
 
         # 6. read back
-        ok = True
+        ok = True  # stays True only if every count matches
         print(f"  {'type':16s} {'in Neo4j':>9s} {'in files':>9s}")
         for label, _, _ in NODES:
             n = driver.execute_query(f"MATCH (n:{label}) RETURN count(n) AS c",

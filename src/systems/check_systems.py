@@ -1,5 +1,6 @@
 """Step 4.5 - check system 3 twice (D54): Python on the CSV files vs Cypher in Neo4j.
 
+Version 2 · 2026-12-28 · comments and docstrings added, no change in behaviour
 Version 1 · 2026-12-20 · first version
 
 For every question of the dev set (gold reading) it compares:
@@ -11,7 +12,7 @@ Expected (D54): 30/30 questions equal. Any difference is a bug to fix before sco
 Run from the project folder, with Neo4j running and graph-v3 loaded:
     uv run python src/systems/check_systems.py
 """
-__version__ = "1"
+__version__ = "2"
 
 import sys
 from pathlib import Path
@@ -21,28 +22,29 @@ import s3_graph as py  # noqa: E402  the Python version (D53)
 from common import K, questions, reading  # noqa: E402
 from s3_cypher import candidates as cypher_candidates, connect  # noqa: E402
 
-TOLERANCE = 1e-9
+TOLERANCE = 1e-9  # two scores closer than this count as equal (float arithmetic)
 
 
 def top(scores: dict[str, float], target: str) -> list[str]:
     """The D53 order: score, then cosine, then id; the first K."""
-    q = py.VECS[py.ROW[target]]
+    q = py.VECS[py.ROW[target]]  # the vector of the exercise to replace, for the cosine tie-break
     return sorted(scores, key=lambda x: (-round(scores[x], 6), -round(float(py.VECS[py.ROW[x]] @ q), 6), x))[:K]
 
 
 def main() -> None:
+    """Run system 3 in Python and in Cypher on the 30 dev questions and compare candidates, scores and top 3."""
     driver, db = connect()
     if driver is None:
         sys.exit(f"Cannot run the check: {db}. Start Neo4j and load graph-v3 (load_neo4j.py).")
-    equal, problems = 0, []
+    equal, problems = 0, []  # questions with identical results; (question id, what differs)
     with driver:
         qs = questions("dev")
         for q in qs:
             r = reading(q, "gold")
             t = r["exercise_id"]
             p_cands = py.candidates(r)
-            p_scores = {x: py.score(x, t)[0] for x in p_cands}
-            c_scores = cypher_candidates(driver, db, t, r["missing"], py.WEIGHTS)
+            p_scores = {x: py.score(x, t)[0] for x in p_cands}  # Python: candidate -> score
+            c_scores = cypher_candidates(driver, db, t, r["missing"], py.WEIGHTS)  # Cypher: candidate -> score
             issues = []
             if set(p_scores) != set(c_scores):
                 only_p = sorted(set(p_scores) - set(c_scores))[:3]

@@ -1,0 +1,5003 @@
+[
+ {
+  "key": "q075|Weighted_Ball_Hyperextension",
+  "question_id": "q075",
+  "group": "3",
+  "question": "Substitute for deadlifts with no olympic bar, cable machine or pull-up bar?",
+  "constraint": "Missing: barbell, cable, pull-up bar",
+  "replace": {
+   "id": "Barbell_Deadlift",
+   "name": "Barbell Deadlift",
+   "muscles": "lower back",
+   "movement": "hinge",
+   "type": "compound",
+   "force": "pull",
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Deadlift/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Deadlift/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Weighted_Ball_Hyperextension",
+   "name": "Weighted Ball Hyperextension",
+   "muscles": "lower back",
+   "movement": "hinge",
+   "type": "compound",
+   "force": "pull",
+   "needs": "exercise ball, plates",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Weighted_Ball_Hyperextension/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Weighted_Ball_Hyperextension/1.jpg"
+   ]
+  },
+  "systems": [
+   "s3",
+   "s5"
+  ]
+ },
+ {
+  "key": "q094|Triceps_Pushdown_-_V-Bar_Attachment",
+  "question_id": "q094",
+  "group": "only",
+  "question": "All I have is an adjustable bench and a dumbell. Alternative to tricep pushdown?",
+  "constraint": "Only: bench, dumbbell",
+  "replace": {
+   "id": "Triceps_Pushdown",
+   "name": "Triceps Pushdown",
+   "muscles": "triceps",
+   "movement": "arm_isolation",
+   "type": "isolation",
+   "force": "push",
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Triceps_Pushdown_-_V-Bar_Attachment",
+   "name": "Triceps Pushdown - V-Bar Attachment",
+   "muscles": "triceps",
+   "movement": "arm_isolation",
+   "type": "isolation",
+   "force": "push",
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown_-_V-Bar_Attachment/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown_-_V-Bar_Attachment/1.jpg"
+   ]
+  },
+  "systems": [
+   "s2"
+  ]
+ },
+ {
+  "key": "q014|Single-Arm_Cable_Crossover",
+  "question_id": "q014",
+  "group": "1",
+  "question": "The incline bench is taken, any alternative to db flyes?",
+  "constraint": "Missing: bench",
+  "replace": {
+   "id": "Dumbbell_Flyes",
+   "name": "Dumbbell Flyes",
+   "muscles": "chest",
+   "movement": "fly",
+   "type": "isolation",
+   "force": "push",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Flyes/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Flyes/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Single-Arm_Cable_Crossover",
+   "name": "Single-Arm Cable Crossover",
+   "muscles": "chest",
+   "movement": "fly",
+   "type": "isolation",
+   "force": "push",
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Single-Arm_Cable_Crossover/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Single-Arm_Cable_Crossover/1.jpg"
+   ]
+  },
+  "systems": [
+   "s3",
+   "s5"
+  ]
+ },
+ {
+  "key": "q070|One-Arm_Flat_Bench_Dumbbell_Flye",
+  "question_id": "q070",
+  "group": "3",
+  "question": "Can't use dumbells, a barbell or a weight bench today. What should I do instead of db press?",
+  "constraint": "Missing: barbell, bench, dumbbell",
+  "replace": {
+   "id": "Dumbbell_Bench_Press",
+   "name": "Dumbbell Bench Press",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "One-Arm_Flat_Bench_Dumbbell_Flye",
+   "name": "One-Arm Flat Bench Dumbbell Flye",
+   "muscles": "chest",
+   "movement": "fly",
+   "type": "isolation",
+   "force": "push",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Flat_Bench_Dumbbell_Flye/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Flat_Bench_Dumbbell_Flye/1.jpg"
+   ]
+  },
+  "systems": [
+   "s1"
+  ]
+ },
+ {
+  "key": "q060|Pushups_Close_and_Wide_Hand_Positions",
+  "question_id": "q060",
+  "group": "2",
+  "question": "My gym doesn't have a bench or a curl bar. What can replace dumbbell bench press?",
+  "constraint": "Missing: bench, e-z curl bar",
+  "replace": {
+   "id": "Dumbbell_Bench_Press",
+   "name": "Dumbbell Bench Press",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Pushups_Close_and_Wide_Hand_Positions",
+   "name": "Pushups (Close and Wide Hand Positions)",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "nothing",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups_Close_and_Wide_Hand_Positions/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups_Close_and_Wide_Hand_Positions/1.jpg"
+   ]
+  },
+  "systems": [
+   "s3",
+   "s5"
+  ]
+ },
+ {
+  "key": "q014|Low_Cable_Crossover",
+  "question_id": "q014",
+  "group": "1",
+  "question": "The incline bench is taken, any alternative to db flyes?",
+  "constraint": "Missing: bench",
+  "replace": {
+   "id": "Dumbbell_Flyes",
+   "name": "Dumbbell Flyes",
+   "muscles": "chest",
+   "movement": "fly",
+   "type": "isolation",
+   "force": "push",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Flyes/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Flyes/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Low_Cable_Crossover",
+   "name": "Low Cable Crossover",
+   "muscles": "chest",
+   "movement": "fly",
+   "type": "isolation",
+   "force": "push",
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Low_Cable_Crossover/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Low_Cable_Crossover/1.jpg"
+   ]
+  },
+  "systems": [
+   "s3",
+   "s5"
+  ]
+ },
+ {
+  "key": "q069|Lying_Machine_Squat",
+  "question_id": "q069",
+  "group": "3",
+  "question": "No machines and no resistance band and no adjustable bench: alternative to hack squat?",
+  "constraint": "Missing: bands, bench, machine",
+  "replace": {
+   "id": "Hack_Squat",
+   "name": "Hack Squat",
+   "muscles": "quadriceps",
+   "movement": "squat",
+   "type": "compound",
+   "force": "push",
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hack_Squat/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hack_Squat/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Lying_Machine_Squat",
+   "name": "Lying Machine Squat",
+   "muscles": "quadriceps",
+   "movement": "squat",
+   "type": "compound",
+   "force": "push",
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lying_Machine_Squat/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lying_Machine_Squat/1.jpg"
+   ]
+  },
+  "systems": [
+   "s1",
+   "s2"
+  ]
+ },
+ {
+  "key": "q056|Bent_Over_Two-Dumbbell_Row",
+  "question_id": "q056",
+  "group": "2",
+  "question": "Can't use a bb or resistance bands today. What should I do instead of barbell row?",
+  "constraint": "Missing: bands, barbell",
+  "replace": {
+   "id": "Bent_Over_Barbell_Row",
+   "name": "Bent Over Barbell Row",
+   "muscles": "middle back",
+   "movement": "pull_horizontal",
+   "type": "compound",
+   "force": "pull",
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Bent_Over_Two-Dumbbell_Row",
+   "name": "Bent Over Two-Dumbbell Row",
+   "muscles": "middle back",
+   "movement": "pull_horizontal",
+   "type": "compound",
+   "force": "pull",
+   "needs": "dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Two-Dumbbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Two-Dumbbell_Row/1.jpg"
+   ]
+  },
+  "systems": [
+   "s2",
+   "s3",
+   "s5"
+  ]
+ },
+ {
+  "key": "q056|Upright_Barbell_Row",
+  "question_id": "q056",
+  "group": "2",
+  "question": "Can't use a bb or resistance bands today. What should I do instead of barbell row?",
+  "constraint": "Missing: bands, barbell",
+  "replace": {
+   "id": "Bent_Over_Barbell_Row",
+   "name": "Bent Over Barbell Row",
+   "muscles": "middle back",
+   "movement": "pull_horizontal",
+   "type": "compound",
+   "force": "pull",
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Upright_Barbell_Row",
+   "name": "Upright Barbell Row",
+   "muscles": "shoulders",
+   "movement": "raise",
+   "type": "compound",
+   "force": "pull",
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Upright_Barbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Upright_Barbell_Row/1.jpg"
+   ]
+  },
+  "systems": [
+   "s2"
+  ]
+ },
+ {
+  "key": "q014|Leverage_Chest_Press",
+  "question_id": "q014",
+  "group": "1",
+  "question": "The incline bench is taken, any alternative to db flyes?",
+  "constraint": "Missing: bench",
+  "replace": {
+   "id": "Dumbbell_Flyes",
+   "name": "Dumbbell Flyes",
+   "muscles": "chest",
+   "movement": "fly",
+   "type": "isolation",
+   "force": "push",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Flyes/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Flyes/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Leverage_Chest_Press",
+   "name": "Leverage Chest Press",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leverage_Chest_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leverage_Chest_Press/1.jpg"
+   ]
+  },
+  "systems": [
+   "s1"
+  ]
+ },
+ {
+  "key": "q010|Bodyweight_Mid_Row",
+  "question_id": "q010",
+  "group": "1",
+  "question": "The incline bench is taken, any alternative to single arm row?",
+  "constraint": "Missing: bench",
+  "replace": {
+   "id": "One-Arm_Dumbbell_Row",
+   "name": "One-Arm Dumbbell Row",
+   "muscles": "middle back",
+   "movement": "pull_horizontal",
+   "type": "compound",
+   "force": "pull",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Bodyweight_Mid_Row",
+   "name": "Bodyweight Mid Row",
+   "muscles": "middle back",
+   "movement": "pull_horizontal",
+   "type": "compound",
+   "force": "pull",
+   "needs": "nothing",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bodyweight_Mid_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bodyweight_Mid_Row/1.jpg"
+   ]
+  },
+  "systems": [
+   "s1"
+  ]
+ },
+ {
+  "key": "q010|One_Arm_Dumbbell_Bench_Press",
+  "question_id": "q010",
+  "group": "1",
+  "question": "The incline bench is taken, any alternative to single arm row?",
+  "constraint": "Missing: bench",
+  "replace": {
+   "id": "One-Arm_Dumbbell_Row",
+   "name": "One-Arm Dumbbell Row",
+   "muscles": "middle back",
+   "movement": "pull_horizontal",
+   "type": "compound",
+   "force": "pull",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "One_Arm_Dumbbell_Bench_Press",
+   "name": "One Arm Dumbbell Bench Press",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One_Arm_Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One_Arm_Dumbbell_Bench_Press/1.jpg"
+   ]
+  },
+  "systems": [
+   "s2"
+  ]
+ },
+ {
+  "key": "q070|Dumbbell_Floor_Press",
+  "question_id": "q070",
+  "group": "3",
+  "question": "Can't use dumbells, a barbell or a weight bench today. What should I do instead of db press?",
+  "constraint": "Missing: barbell, bench, dumbbell",
+  "replace": {
+   "id": "Dumbbell_Bench_Press",
+   "name": "Dumbbell Bench Press",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Dumbbell_Floor_Press",
+   "name": "Dumbbell Floor Press",
+   "muscles": "triceps",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Floor_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Floor_Press/1.jpg"
+   ]
+  },
+  "systems": [
+   "s4"
+  ]
+ },
+ {
+  "key": "q070|Low_Cable_Crossover",
+  "question_id": "q070",
+  "group": "3",
+  "question": "Can't use dumbells, a barbell or a weight bench today. What should I do instead of db press?",
+  "constraint": "Missing: barbell, bench, dumbbell",
+  "replace": {
+   "id": "Dumbbell_Bench_Press",
+   "name": "Dumbbell Bench Press",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Low_Cable_Crossover",
+   "name": "Low Cable Crossover",
+   "muscles": "chest",
+   "movement": "fly",
+   "type": "isolation",
+   "force": "push",
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Low_Cable_Crossover/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Low_Cable_Crossover/1.jpg"
+   ]
+  },
+  "systems": [
+   "s1"
+  ]
+ },
+ {
+  "key": "q069|Leg_Press",
+  "question_id": "q069",
+  "group": "3",
+  "question": "No machines and no resistance band and no adjustable bench: alternative to hack squat?",
+  "constraint": "Missing: bands, bench, machine",
+  "replace": {
+   "id": "Hack_Squat",
+   "name": "Hack Squat",
+   "muscles": "quadriceps",
+   "movement": "squat",
+   "type": "compound",
+   "force": "push",
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hack_Squat/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hack_Squat/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Leg_Press",
+   "name": "Leg Press",
+   "muscles": "quadriceps",
+   "movement": "squat",
+   "type": "compound",
+   "force": "push",
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leg_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leg_Press/1.jpg"
+   ]
+  },
+  "systems": [
+   "s4"
+  ]
+ },
+ {
+  "key": "q108|Clock_Push-Up",
+  "question_id": "q108",
+  "group": "only",
+  "question": "I have no equipment at all, what can I do instead of cable flyes?",
+  "constraint": "Only: ",
+  "replace": {
+   "id": "Cable_Crossover",
+   "name": "Cable Crossover",
+   "muscles": "chest",
+   "movement": "fly",
+   "type": "isolation",
+   "force": "push",
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Clock_Push-Up",
+   "name": "Clock Push-Up",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "nothing",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Clock_Push-Up/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Clock_Push-Up/1.jpg"
+   ]
+  },
+  "systems": [
+   "s5"
+  ]
+ },
+ {
+  "key": "q060|Incline_Push-Up",
+  "question_id": "q060",
+  "group": "2",
+  "question": "My gym doesn't have a bench or a curl bar. What can replace dumbbell bench press?",
+  "constraint": "Missing: bench, e-z curl bar",
+  "replace": {
+   "id": "Dumbbell_Bench_Press",
+   "name": "Dumbbell Bench Press",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Incline_Push-Up",
+   "name": "Incline Push-Up",
+   "muscles": "chest",
+   "movement": "press_incline",
+   "type": "compound",
+   "force": "push",
+   "needs": "bench or box",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Push-Up/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Push-Up/1.jpg"
+   ]
+  },
+  "systems": [
+   "s4"
+  ]
+ },
+ {
+  "key": "q010|Seated_Cable_Rows",
+  "question_id": "q010",
+  "group": "1",
+  "question": "The incline bench is taken, any alternative to single arm row?",
+  "constraint": "Missing: bench",
+  "replace": {
+   "id": "One-Arm_Dumbbell_Row",
+   "name": "One-Arm Dumbbell Row",
+   "muscles": "middle back",
+   "movement": "pull_horizontal",
+   "type": "compound",
+   "force": "pull",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Seated_Cable_Rows",
+   "name": "Seated Cable Rows",
+   "muscles": "middle back",
+   "movement": "pull_horizontal",
+   "type": "compound",
+   "force": "pull",
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Cable_Rows/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Cable_Rows/1.jpg"
+   ]
+  },
+  "systems": [
+   "s3"
+  ]
+ },
+ {
+  "key": "q069|Squats_-_With_Bands",
+  "question_id": "q069",
+  "group": "3",
+  "question": "No machines and no resistance band and no adjustable bench: alternative to hack squat?",
+  "constraint": "Missing: bands, bench, machine",
+  "replace": {
+   "id": "Hack_Squat",
+   "name": "Hack Squat",
+   "muscles": "quadriceps",
+   "movement": "squat",
+   "type": "compound",
+   "force": "push",
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hack_Squat/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hack_Squat/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Squats_-_With_Bands",
+   "name": "Squats - With Bands",
+   "muscles": "quadriceps",
+   "movement": "squat",
+   "type": "compound",
+   "force": "push",
+   "needs": "bands",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Squats_-_With_Bands/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Squats_-_With_Bands/1.jpg"
+   ]
+  },
+  "systems": [
+   "s1"
+  ]
+ },
+ {
+  "key": "q003|Reverse_Triceps_Bench_Press",
+  "question_id": "q003",
+  "group": "1",
+  "question": "What can I do instead of cgbp? I have no weight bench.",
+  "constraint": "Missing: bench",
+  "replace": {
+   "id": "Close-Grip_Barbell_Bench_Press",
+   "name": "Close-Grip Barbell Bench Press",
+   "muscles": "triceps",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "barbell, bench, rack",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Reverse_Triceps_Bench_Press",
+   "name": "Reverse Triceps Bench Press",
+   "muscles": "triceps",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "barbell, bench, rack",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Triceps_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Triceps_Bench_Press/1.jpg"
+   ]
+  },
+  "systems": [
+   "s2"
+  ]
+ },
+ {
+  "key": "q094|Floor_Press",
+  "question_id": "q094",
+  "group": "only",
+  "question": "All I have is an adjustable bench and a dumbell. Alternative to tricep pushdown?",
+  "constraint": "Only: bench, dumbbell",
+  "replace": {
+   "id": "Triceps_Pushdown",
+   "name": "Triceps Pushdown",
+   "muscles": "triceps",
+   "movement": "arm_isolation",
+   "type": "isolation",
+   "force": "push",
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Floor_Press",
+   "name": "Floor Press",
+   "muscles": "triceps",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "barbell, rack",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Floor_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Floor_Press/1.jpg"
+   ]
+  },
+  "systems": [
+   "s1"
+  ]
+ },
+ {
+  "key": "q108|Push_Up_to_Side_Plank",
+  "question_id": "q108",
+  "group": "only",
+  "question": "I have no equipment at all, what can I do instead of cable flyes?",
+  "constraint": "Only: ",
+  "replace": {
+   "id": "Cable_Crossover",
+   "name": "Cable Crossover",
+   "muscles": "chest",
+   "movement": "fly",
+   "type": "isolation",
+   "force": "push",
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Push_Up_to_Side_Plank",
+   "name": "Push Up to Side Plank",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "nothing",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Push_Up_to_Side_Plank/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Push_Up_to_Side_Plank/1.jpg"
+   ]
+  },
+  "systems": [
+   "s3"
+  ]
+ },
+ {
+  "key": "q060|Incline_Dumbbell_Press",
+  "question_id": "q060",
+  "group": "2",
+  "question": "My gym doesn't have a bench or a curl bar. What can replace dumbbell bench press?",
+  "constraint": "Missing: bench, e-z curl bar",
+  "replace": {
+   "id": "Dumbbell_Bench_Press",
+   "name": "Dumbbell Bench Press",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Incline_Dumbbell_Press",
+   "name": "Incline Dumbbell Press",
+   "muscles": "chest",
+   "movement": "press_incline",
+   "type": "compound",
+   "force": "push",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Dumbbell_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Dumbbell_Press/1.jpg"
+   ]
+  },
+  "systems": [
+   "s2"
+  ]
+ },
+ {
+  "key": "q108|Chin-Up",
+  "question_id": "q108",
+  "group": "only",
+  "question": "I have no equipment at all, what can I do instead of cable flyes?",
+  "constraint": "Only: ",
+  "replace": {
+   "id": "Cable_Crossover",
+   "name": "Cable Crossover",
+   "muscles": "chest",
+   "movement": "fly",
+   "type": "isolation",
+   "force": "push",
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Chin-Up",
+   "name": "Chin-Up",
+   "muscles": "lats",
+   "movement": "pull_vertical",
+   "type": "compound",
+   "force": "pull",
+   "needs": "pull-up bar",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Chin-Up/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Chin-Up/1.jpg"
+   ]
+  },
+  "systems": [
+   "s2"
+  ]
+ },
+ {
+  "key": "q070|Floor_Press",
+  "question_id": "q070",
+  "group": "3",
+  "question": "Can't use dumbells, a barbell or a weight bench today. What should I do instead of db press?",
+  "constraint": "Missing: barbell, bench, dumbbell",
+  "replace": {
+   "id": "Dumbbell_Bench_Press",
+   "name": "Dumbbell Bench Press",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Floor_Press",
+   "name": "Floor Press",
+   "muscles": "triceps",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "barbell, rack",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Floor_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Floor_Press/1.jpg"
+   ]
+  },
+  "systems": [
+   "s4"
+  ]
+ },
+ {
+  "key": "q075|Deficit_Deadlift",
+  "question_id": "q075",
+  "group": "3",
+  "question": "Substitute for deadlifts with no olympic bar, cable machine or pull-up bar?",
+  "constraint": "Missing: barbell, cable, pull-up bar",
+  "replace": {
+   "id": "Barbell_Deadlift",
+   "name": "Barbell Deadlift",
+   "muscles": "lower back",
+   "movement": "hinge",
+   "type": "compound",
+   "force": "pull",
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Deadlift/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Deadlift/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Deficit_Deadlift",
+   "name": "Deficit Deadlift",
+   "muscles": "lower back",
+   "movement": "hinge",
+   "type": "compound",
+   "force": "pull",
+   "needs": "barbell, bench or box or plates",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Deficit_Deadlift/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Deficit_Deadlift/1.jpg"
+   ]
+  },
+  "systems": [
+   "s1"
+  ]
+ },
+ {
+  "key": "q106|Zottman_Curl",
+  "question_id": "q106",
+  "group": "only",
+  "question": "Just a bar and a squat rack: what can I do instead of hammer curl?",
+  "constraint": "Only: barbell, rack",
+  "replace": {
+   "id": "Hammer_Curls",
+   "name": "Hammer Curls",
+   "muscles": "biceps",
+   "movement": "arm_isolation",
+   "type": "isolation",
+   "force": "pull",
+   "needs": "dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Zottman_Curl",
+   "name": "Zottman Curl",
+   "muscles": "biceps",
+   "movement": "arm_isolation",
+   "type": "isolation",
+   "force": "pull",
+   "needs": "dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Zottman_Curl/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Zottman_Curl/1.jpg"
+   ]
+  },
+  "systems": [
+   "s1"
+  ]
+ },
+ {
+  "key": "q003|Incline_Push-Up",
+  "question_id": "q003",
+  "group": "1",
+  "question": "What can I do instead of cgbp? I have no weight bench.",
+  "constraint": "Missing: bench",
+  "replace": {
+   "id": "Close-Grip_Barbell_Bench_Press",
+   "name": "Close-Grip Barbell Bench Press",
+   "muscles": "triceps",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "barbell, bench, rack",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Incline_Push-Up",
+   "name": "Incline Push-Up",
+   "muscles": "chest",
+   "movement": "press_incline",
+   "type": "compound",
+   "force": "push",
+   "needs": "bench or box",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Push-Up/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Push-Up/1.jpg"
+   ]
+  },
+  "systems": [
+   "s4"
+  ]
+ },
+ {
+  "key": "q075|Hyperextensions_With_No_Hyperextension_Bench",
+  "question_id": "q075",
+  "group": "3",
+  "question": "Substitute for deadlifts with no olympic bar, cable machine or pull-up bar?",
+  "constraint": "Missing: barbell, cable, pull-up bar",
+  "replace": {
+   "id": "Barbell_Deadlift",
+   "name": "Barbell Deadlift",
+   "muscles": "lower back",
+   "movement": "hinge",
+   "type": "compound",
+   "force": "pull",
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Deadlift/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Deadlift/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Hyperextensions_With_No_Hyperextension_Bench",
+   "name": "Hyperextensions With No Hyperextension Bench",
+   "muscles": "lower back",
+   "movement": "hinge",
+   "type": "compound",
+   "force": "pull",
+   "needs": "bench, plates",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hyperextensions_With_No_Hyperextension_Bench/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hyperextensions_With_No_Hyperextension_Bench/1.jpg"
+   ]
+  },
+  "systems": [
+   "s3",
+   "s5"
+  ]
+ },
+ {
+  "key": "q106|Barbell_Curl",
+  "question_id": "q106",
+  "group": "only",
+  "question": "Just a bar and a squat rack: what can I do instead of hammer curl?",
+  "constraint": "Only: barbell, rack",
+  "replace": {
+   "id": "Hammer_Curls",
+   "name": "Hammer Curls",
+   "muscles": "biceps",
+   "movement": "arm_isolation",
+   "type": "isolation",
+   "force": "pull",
+   "needs": "dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Barbell_Curl",
+   "name": "Barbell Curl",
+   "muscles": "biceps",
+   "movement": "arm_isolation",
+   "type": "isolation",
+   "force": "pull",
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Curl/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Curl/1.jpg"
+   ]
+  },
+  "systems": [
+   "s3",
+   "s4",
+   "s5"
+  ]
+ },
+ {
+  "key": "q038|Dumbbell_Flyes",
+  "question_id": "q038",
+  "group": "2",
+  "question": "I don't have any machine or a mini band, what's a good substitute for pec fly machine?",
+  "constraint": "Missing: bands, machine",
+  "replace": {
+   "id": "Butterfly",
+   "name": "Butterfly",
+   "muscles": "chest",
+   "movement": "fly",
+   "type": "isolation",
+   "force": "pull",
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Dumbbell_Flyes",
+   "name": "Dumbbell Flyes",
+   "muscles": "chest",
+   "movement": "fly",
+   "type": "isolation",
+   "force": "push",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Flyes/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Flyes/1.jpg"
+   ]
+  },
+  "systems": [
+   "s3",
+   "s4"
+  ]
+ },
+ {
+  "key": "q014|One-Arm_Flat_Bench_Dumbbell_Flye",
+  "question_id": "q014",
+  "group": "1",
+  "question": "The incline bench is taken, any alternative to db flyes?",
+  "constraint": "Missing: bench",
+  "replace": {
+   "id": "Dumbbell_Flyes",
+   "name": "Dumbbell Flyes",
+   "muscles": "chest",
+   "movement": "fly",
+   "type": "isolation",
+   "force": "push",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Flyes/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Flyes/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "One-Arm_Flat_Bench_Dumbbell_Flye",
+   "name": "One-Arm Flat Bench Dumbbell Flye",
+   "muscles": "chest",
+   "movement": "fly",
+   "type": "isolation",
+   "force": "push",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Flat_Bench_Dumbbell_Flye/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Flat_Bench_Dumbbell_Flye/1.jpg"
+   ]
+  },
+  "systems": [
+   "s2"
+  ]
+ },
+ {
+  "key": "q060|Pushups",
+  "question_id": "q060",
+  "group": "2",
+  "question": "My gym doesn't have a bench or a curl bar. What can replace dumbbell bench press?",
+  "constraint": "Missing: bench, e-z curl bar",
+  "replace": {
+   "id": "Dumbbell_Bench_Press",
+   "name": "Dumbbell Bench Press",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Pushups",
+   "name": "Pushups",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "nothing",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups/1.jpg"
+   ]
+  },
+  "systems": [
+   "s3",
+   "s4",
+   "s5"
+  ]
+ },
+ {
+  "key": "q060|Machine_Bench_Press",
+  "question_id": "q060",
+  "group": "2",
+  "question": "My gym doesn't have a bench or a curl bar. What can replace dumbbell bench press?",
+  "constraint": "Missing: bench, e-z curl bar",
+  "replace": {
+   "id": "Dumbbell_Bench_Press",
+   "name": "Dumbbell Bench Press",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Machine_Bench_Press",
+   "name": "Machine Bench Press",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Machine_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Machine_Bench_Press/1.jpg"
+   ]
+  },
+  "systems": [
+   "s3"
+  ]
+ },
+ {
+  "key": "q010|Bent_Over_Barbell_Row",
+  "question_id": "q010",
+  "group": "1",
+  "question": "The incline bench is taken, any alternative to single arm row?",
+  "constraint": "Missing: bench",
+  "replace": {
+   "id": "One-Arm_Dumbbell_Row",
+   "name": "One-Arm Dumbbell Row",
+   "muscles": "middle back",
+   "movement": "pull_horizontal",
+   "type": "compound",
+   "force": "pull",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Bent_Over_Barbell_Row",
+   "name": "Bent Over Barbell Row",
+   "muscles": "middle back",
+   "movement": "pull_horizontal",
+   "type": "compound",
+   "force": "pull",
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/1.jpg"
+   ]
+  },
+  "systems": [
+   "s3",
+   "s5"
+  ]
+ },
+ {
+  "key": "q014|Cable_Crossover",
+  "question_id": "q014",
+  "group": "1",
+  "question": "The incline bench is taken, any alternative to db flyes?",
+  "constraint": "Missing: bench",
+  "replace": {
+   "id": "Dumbbell_Flyes",
+   "name": "Dumbbell Flyes",
+   "muscles": "chest",
+   "movement": "fly",
+   "type": "isolation",
+   "force": "push",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Flyes/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Flyes/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Cable_Crossover",
+   "name": "Cable Crossover",
+   "muscles": "chest",
+   "movement": "fly",
+   "type": "isolation",
+   "force": "push",
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/1.jpg"
+   ]
+  },
+  "systems": [
+   "s3",
+   "s5"
+  ]
+ },
+ {
+  "key": "q010|Reverse_Flyes",
+  "question_id": "q010",
+  "group": "1",
+  "question": "The incline bench is taken, any alternative to single arm row?",
+  "constraint": "Missing: bench",
+  "replace": {
+   "id": "One-Arm_Dumbbell_Row",
+   "name": "One-Arm Dumbbell Row",
+   "muscles": "middle back",
+   "movement": "pull_horizontal",
+   "type": "compound",
+   "force": "pull",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Reverse_Flyes",
+   "name": "Reverse Flyes",
+   "muscles": "shoulders",
+   "movement": "raise",
+   "type": "isolation",
+   "force": "pull",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Flyes/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Flyes/1.jpg"
+   ]
+  },
+  "systems": [
+   "s4"
+  ]
+ },
+ {
+  "key": "q069|Goblet_Squat",
+  "question_id": "q069",
+  "group": "3",
+  "question": "No machines and no resistance band and no adjustable bench: alternative to hack squat?",
+  "constraint": "Missing: bands, bench, machine",
+  "replace": {
+   "id": "Hack_Squat",
+   "name": "Hack Squat",
+   "muscles": "quadriceps",
+   "movement": "squat",
+   "type": "compound",
+   "force": "push",
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hack_Squat/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hack_Squat/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Goblet_Squat",
+   "name": "Goblet Squat",
+   "muscles": "quadriceps",
+   "movement": "squat",
+   "type": "compound",
+   "force": "push",
+   "needs": "kettlebells",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Goblet_Squat/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Goblet_Squat/1.jpg"
+   ]
+  },
+  "systems": [
+   "s5"
+  ]
+ },
+ {
+  "key": "q108|Leverage_Decline_Chest_Press",
+  "question_id": "q108",
+  "group": "only",
+  "question": "I have no equipment at all, what can I do instead of cable flyes?",
+  "constraint": "Only: ",
+  "replace": {
+   "id": "Cable_Crossover",
+   "name": "Cable Crossover",
+   "muscles": "chest",
+   "movement": "fly",
+   "type": "isolation",
+   "force": "push",
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Leverage_Decline_Chest_Press",
+   "name": "Leverage Decline Chest Press",
+   "muscles": "chest",
+   "movement": "press_decline",
+   "type": "compound",
+   "force": "push",
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leverage_Decline_Chest_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leverage_Decline_Chest_Press/1.jpg"
+   ]
+  },
+  "systems": [
+   "s1"
+  ]
+ },
+ {
+  "key": "q075|Stiff-Legged_Barbell_Deadlift",
+  "question_id": "q075",
+  "group": "3",
+  "question": "Substitute for deadlifts with no olympic bar, cable machine or pull-up bar?",
+  "constraint": "Missing: barbell, cable, pull-up bar",
+  "replace": {
+   "id": "Barbell_Deadlift",
+   "name": "Barbell Deadlift",
+   "muscles": "lower back",
+   "movement": "hinge",
+   "type": "compound",
+   "force": "pull",
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Deadlift/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Deadlift/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Stiff-Legged_Barbell_Deadlift",
+   "name": "Stiff-Legged Barbell Deadlift",
+   "muscles": "hamstrings",
+   "movement": "hinge",
+   "type": "compound",
+   "force": "pull",
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Stiff-Legged_Barbell_Deadlift/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Stiff-Legged_Barbell_Deadlift/1.jpg"
+   ]
+  },
+  "systems": [
+   "s2"
+  ]
+ },
+ {
+  "key": "q069|Plie_Dumbbell_Squat",
+  "question_id": "q069",
+  "group": "3",
+  "question": "No machines and no resistance band and no adjustable bench: alternative to hack squat?",
+  "constraint": "Missing: bands, bench, machine",
+  "replace": {
+   "id": "Hack_Squat",
+   "name": "Hack Squat",
+   "muscles": "quadriceps",
+   "movement": "squat",
+   "type": "compound",
+   "force": "push",
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hack_Squat/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hack_Squat/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Plie_Dumbbell_Squat",
+   "name": "Plie Dumbbell Squat",
+   "muscles": "quadriceps",
+   "movement": "squat",
+   "type": "compound",
+   "force": "push",
+   "needs": "dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plie_Dumbbell_Squat/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plie_Dumbbell_Squat/1.jpg"
+   ]
+  },
+  "systems": [
+   "s3"
+  ]
+ },
+ {
+  "key": "q075|One-Arm_Side_Deadlift",
+  "question_id": "q075",
+  "group": "3",
+  "question": "Substitute for deadlifts with no olympic bar, cable machine or pull-up bar?",
+  "constraint": "Missing: barbell, cable, pull-up bar",
+  "replace": {
+   "id": "Barbell_Deadlift",
+   "name": "Barbell Deadlift",
+   "muscles": "lower back",
+   "movement": "hinge",
+   "type": "compound",
+   "force": "pull",
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Deadlift/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Deadlift/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "One-Arm_Side_Deadlift",
+   "name": "One-Arm Side Deadlift",
+   "muscles": "quadriceps",
+   "movement": "hinge",
+   "type": "compound",
+   "force": "pull",
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Side_Deadlift/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Side_Deadlift/1.jpg"
+   ]
+  },
+  "systems": [
+   "s2"
+  ]
+ },
+ {
+  "key": "q069|Barbell_Bench_Press_-_Medium_Grip",
+  "question_id": "q069",
+  "group": "3",
+  "question": "No machines and no resistance band and no adjustable bench: alternative to hack squat?",
+  "constraint": "Missing: bands, bench, machine",
+  "replace": {
+   "id": "Hack_Squat",
+   "name": "Hack Squat",
+   "muscles": "quadriceps",
+   "movement": "squat",
+   "type": "compound",
+   "force": "push",
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hack_Squat/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hack_Squat/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Barbell_Bench_Press_-_Medium_Grip",
+   "name": "Barbell Bench Press - Medium Grip",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "barbell, bench, rack",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Bench_Press_-_Medium_Grip/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Bench_Press_-_Medium_Grip/1.jpg"
+   ]
+  },
+  "systems": [
+   "s4"
+  ]
+ },
+ {
+  "key": "q075|Rack_Pulls",
+  "question_id": "q075",
+  "group": "3",
+  "question": "Substitute for deadlifts with no olympic bar, cable machine or pull-up bar?",
+  "constraint": "Missing: barbell, cable, pull-up bar",
+  "replace": {
+   "id": "Barbell_Deadlift",
+   "name": "Barbell Deadlift",
+   "muscles": "lower back",
+   "movement": "hinge",
+   "type": "compound",
+   "force": "pull",
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Deadlift/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Deadlift/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Rack_Pulls",
+   "name": "Rack Pulls",
+   "muscles": "lower back",
+   "movement": "other",
+   "type": "compound",
+   "force": "pull",
+   "needs": "barbell, rack",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Rack_Pulls/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Rack_Pulls/1.jpg"
+   ]
+  },
+  "systems": [
+   "s1"
+  ]
+ },
+ {
+  "key": "q070|Pushups_Close_and_Wide_Hand_Positions",
+  "question_id": "q070",
+  "group": "3",
+  "question": "Can't use dumbells, a barbell or a weight bench today. What should I do instead of db press?",
+  "constraint": "Missing: barbell, bench, dumbbell",
+  "replace": {
+   "id": "Dumbbell_Bench_Press",
+   "name": "Dumbbell Bench Press",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Pushups_Close_and_Wide_Hand_Positions",
+   "name": "Pushups (Close and Wide Hand Positions)",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "nothing",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups_Close_and_Wide_Hand_Positions/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups_Close_and_Wide_Hand_Positions/1.jpg"
+   ]
+  },
+  "systems": [
+   "s3",
+   "s5"
+  ]
+ },
+ {
+  "key": "q108|Incline_Cable_Flye",
+  "question_id": "q108",
+  "group": "only",
+  "question": "I have no equipment at all, what can I do instead of cable flyes?",
+  "constraint": "Only: ",
+  "replace": {
+   "id": "Cable_Crossover",
+   "name": "Cable Crossover",
+   "muscles": "chest",
+   "movement": "fly",
+   "type": "isolation",
+   "force": "push",
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Incline_Cable_Flye",
+   "name": "Incline Cable Flye",
+   "muscles": "chest",
+   "movement": "fly",
+   "type": "isolation",
+   "force": "push",
+   "needs": "bench, cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Cable_Flye/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Cable_Flye/1.jpg"
+   ]
+  },
+  "systems": [
+   "s2"
+  ]
+ },
+ {
+  "key": "q060|Push_Up_to_Side_Plank",
+  "question_id": "q060",
+  "group": "2",
+  "question": "My gym doesn't have a bench or a curl bar. What can replace dumbbell bench press?",
+  "constraint": "Missing: bench, e-z curl bar",
+  "replace": {
+   "id": "Dumbbell_Bench_Press",
+   "name": "Dumbbell Bench Press",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Push_Up_to_Side_Plank",
+   "name": "Push Up to Side Plank",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "nothing",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Push_Up_to_Side_Plank/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Push_Up_to_Side_Plank/1.jpg"
+   ]
+  },
+  "systems": [
+   "s5"
+  ]
+ },
+ {
+  "key": "q038|Bent_Over_Barbell_Row",
+  "question_id": "q038",
+  "group": "2",
+  "question": "I don't have any machine or a mini band, what's a good substitute for pec fly machine?",
+  "constraint": "Missing: bands, machine",
+  "replace": {
+   "id": "Butterfly",
+   "name": "Butterfly",
+   "muscles": "chest",
+   "movement": "fly",
+   "type": "isolation",
+   "force": "pull",
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Bent_Over_Barbell_Row",
+   "name": "Bent Over Barbell Row",
+   "muscles": "middle back",
+   "movement": "pull_horizontal",
+   "type": "compound",
+   "force": "pull",
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/1.jpg"
+   ]
+  },
+  "systems": [
+   "s4"
+  ]
+ },
+ {
+  "key": "q075|Seated_Cable_Rows",
+  "question_id": "q075",
+  "group": "3",
+  "question": "Substitute for deadlifts with no olympic bar, cable machine or pull-up bar?",
+  "constraint": "Missing: barbell, cable, pull-up bar",
+  "replace": {
+   "id": "Barbell_Deadlift",
+   "name": "Barbell Deadlift",
+   "muscles": "lower back",
+   "movement": "hinge",
+   "type": "compound",
+   "force": "pull",
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Deadlift/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Deadlift/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Seated_Cable_Rows",
+   "name": "Seated Cable Rows",
+   "muscles": "middle back",
+   "movement": "pull_horizontal",
+   "type": "compound",
+   "force": "pull",
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Cable_Rows/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Cable_Rows/1.jpg"
+   ]
+  },
+  "systems": [
+   "s4"
+  ]
+ },
+ {
+  "key": "q003|Parallel_Bar_Dip",
+  "question_id": "q003",
+  "group": "1",
+  "question": "What can I do instead of cgbp? I have no weight bench.",
+  "constraint": "Missing: bench",
+  "replace": {
+   "id": "Close-Grip_Barbell_Bench_Press",
+   "name": "Close-Grip Barbell Bench Press",
+   "muscles": "triceps",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "barbell, bench, rack",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Parallel_Bar_Dip",
+   "name": "Parallel Bar Dip",
+   "muscles": "triceps",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Parallel_Bar_Dip/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Parallel_Bar_Dip/1.jpg"
+   ]
+  },
+  "systems": [
+   "s3"
+  ]
+ },
+ {
+  "key": "q060|Bench_Press_-_With_Bands",
+  "question_id": "q060",
+  "group": "2",
+  "question": "My gym doesn't have a bench or a curl bar. What can replace dumbbell bench press?",
+  "constraint": "Missing: bench, e-z curl bar",
+  "replace": {
+   "id": "Dumbbell_Bench_Press",
+   "name": "Dumbbell Bench Press",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Bench_Press_-_With_Bands",
+   "name": "Bench Press - With Bands",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "bands, bench",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bench_Press_-_With_Bands/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bench_Press_-_With_Bands/1.jpg"
+   ]
+  },
+  "systems": [
+   "s1"
+  ]
+ },
+ {
+  "key": "q094|Dumbbell_Shoulder_Press",
+  "question_id": "q094",
+  "group": "only",
+  "question": "All I have is an adjustable bench and a dumbell. Alternative to tricep pushdown?",
+  "constraint": "Only: bench, dumbbell",
+  "replace": {
+   "id": "Triceps_Pushdown",
+   "name": "Triceps Pushdown",
+   "muscles": "triceps",
+   "movement": "arm_isolation",
+   "type": "isolation",
+   "force": "push",
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Dumbbell_Shoulder_Press",
+   "name": "Dumbbell Shoulder Press",
+   "muscles": "shoulders",
+   "movement": "press_overhead",
+   "type": "compound",
+   "force": "push",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Shoulder_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Shoulder_Press/1.jpg"
+   ]
+  },
+  "systems": [
+   "s4"
+  ]
+ },
+ {
+  "key": "q070|Incline_Dumbbell_Press",
+  "question_id": "q070",
+  "group": "3",
+  "question": "Can't use dumbells, a barbell or a weight bench today. What should I do instead of db press?",
+  "constraint": "Missing: barbell, bench, dumbbell",
+  "replace": {
+   "id": "Dumbbell_Bench_Press",
+   "name": "Dumbbell Bench Press",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Incline_Dumbbell_Press",
+   "name": "Incline Dumbbell Press",
+   "muscles": "chest",
+   "movement": "press_incline",
+   "type": "compound",
+   "force": "push",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Dumbbell_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Dumbbell_Press/1.jpg"
+   ]
+  },
+  "systems": [
+   "s2"
+  ]
+ },
+ {
+  "key": "q070|Machine_Bench_Press",
+  "question_id": "q070",
+  "group": "3",
+  "question": "Can't use dumbells, a barbell or a weight bench today. What should I do instead of db press?",
+  "constraint": "Missing: barbell, bench, dumbbell",
+  "replace": {
+   "id": "Dumbbell_Bench_Press",
+   "name": "Dumbbell Bench Press",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Machine_Bench_Press",
+   "name": "Machine Bench Press",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Machine_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Machine_Bench_Press/1.jpg"
+   ]
+  },
+  "systems": [
+   "s3"
+  ]
+ },
+ {
+  "key": "q108|Front_Raise_And_Pullover",
+  "question_id": "q108",
+  "group": "only",
+  "question": "I have no equipment at all, what can I do instead of cable flyes?",
+  "constraint": "Only: ",
+  "replace": {
+   "id": "Cable_Crossover",
+   "name": "Cable Crossover",
+   "muscles": "chest",
+   "movement": "fly",
+   "type": "isolation",
+   "force": "push",
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Front_Raise_And_Pullover",
+   "name": "Front Raise And Pullover",
+   "muscles": "chest",
+   "movement": "raise",
+   "type": "compound",
+   "force": "pull",
+   "needs": "barbell, bench",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Front_Raise_And_Pullover/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Front_Raise_And_Pullover/1.jpg"
+   ]
+  },
+  "systems": [
+   "s1"
+  ]
+ },
+ {
+  "key": "q069|Narrow_Stance_Hack_Squats",
+  "question_id": "q069",
+  "group": "3",
+  "question": "No machines and no resistance band and no adjustable bench: alternative to hack squat?",
+  "constraint": "Missing: bands, bench, machine",
+  "replace": {
+   "id": "Hack_Squat",
+   "name": "Hack Squat",
+   "muscles": "quadriceps",
+   "movement": "squat",
+   "type": "compound",
+   "force": "push",
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hack_Squat/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hack_Squat/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Narrow_Stance_Hack_Squats",
+   "name": "Narrow Stance Hack Squats",
+   "muscles": "quadriceps",
+   "movement": "squat",
+   "type": "compound",
+   "force": "push",
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Narrow_Stance_Hack_Squats/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Narrow_Stance_Hack_Squats/1.jpg"
+   ]
+  },
+  "systems": [
+   "s2"
+  ]
+ },
+ {
+  "key": "q108|Bent_Over_Barbell_Row",
+  "question_id": "q108",
+  "group": "only",
+  "question": "I have no equipment at all, what can I do instead of cable flyes?",
+  "constraint": "Only: ",
+  "replace": {
+   "id": "Cable_Crossover",
+   "name": "Cable Crossover",
+   "muscles": "chest",
+   "movement": "fly",
+   "type": "isolation",
+   "force": "push",
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Bent_Over_Barbell_Row",
+   "name": "Bent Over Barbell Row",
+   "muscles": "middle back",
+   "movement": "pull_horizontal",
+   "type": "compound",
+   "force": "pull",
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/1.jpg"
+   ]
+  },
+  "systems": [
+   "s4"
+  ]
+ },
+ {
+  "key": "q056|Lying_T-Bar_Row",
+  "question_id": "q056",
+  "group": "2",
+  "question": "Can't use a bb or resistance bands today. What should I do instead of barbell row?",
+  "constraint": "Missing: bands, barbell",
+  "replace": {
+   "id": "Bent_Over_Barbell_Row",
+   "name": "Bent Over Barbell Row",
+   "muscles": "middle back",
+   "movement": "pull_horizontal",
+   "type": "compound",
+   "force": "pull",
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Lying_T-Bar_Row",
+   "name": "Lying T-Bar Row",
+   "muscles": "middle back",
+   "movement": "pull_horizontal",
+   "type": "compound",
+   "force": "pull",
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lying_T-Bar_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lying_T-Bar_Row/1.jpg"
+   ]
+  },
+  "systems": [
+   "s1"
+  ]
+ },
+ {
+  "key": "q106|Seated_Dumbbell_Inner_Biceps_Curl",
+  "question_id": "q106",
+  "group": "only",
+  "question": "Just a bar and a squat rack: what can I do instead of hammer curl?",
+  "constraint": "Only: barbell, rack",
+  "replace": {
+   "id": "Hammer_Curls",
+   "name": "Hammer Curls",
+   "muscles": "biceps",
+   "movement": "arm_isolation",
+   "type": "isolation",
+   "force": "pull",
+   "needs": "dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Seated_Dumbbell_Inner_Biceps_Curl",
+   "name": "Seated Dumbbell Inner Biceps Curl",
+   "muscles": "biceps",
+   "movement": "arm_isolation",
+   "type": "isolation",
+   "force": "pull",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Dumbbell_Inner_Biceps_Curl/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Dumbbell_Inner_Biceps_Curl/1.jpg"
+   ]
+  },
+  "systems": [
+   "s2"
+  ]
+ },
+ {
+  "key": "q060|Incline_Dumbbell_Bench_With_Palms_Facing_In",
+  "question_id": "q060",
+  "group": "2",
+  "question": "My gym doesn't have a bench or a curl bar. What can replace dumbbell bench press?",
+  "constraint": "Missing: bench, e-z curl bar",
+  "replace": {
+   "id": "Dumbbell_Bench_Press",
+   "name": "Dumbbell Bench Press",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Incline_Dumbbell_Bench_With_Palms_Facing_In",
+   "name": "Incline Dumbbell Bench With Palms Facing In",
+   "muscles": "chest",
+   "movement": "press_incline",
+   "type": "compound",
+   "force": "push",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Dumbbell_Bench_With_Palms_Facing_In/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Dumbbell_Bench_With_Palms_Facing_In/1.jpg"
+   ]
+  },
+  "systems": [
+   "s2"
+  ]
+ },
+ {
+  "key": "q003|Incline_Push-Up_Close-Grip",
+  "question_id": "q003",
+  "group": "1",
+  "question": "What can I do instead of cgbp? I have no weight bench.",
+  "constraint": "Missing: bench",
+  "replace": {
+   "id": "Close-Grip_Barbell_Bench_Press",
+   "name": "Close-Grip Barbell Bench Press",
+   "muscles": "triceps",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "barbell, bench, rack",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Incline_Push-Up_Close-Grip",
+   "name": "Incline Push-Up Close-Grip",
+   "muscles": "triceps",
+   "movement": "press_incline",
+   "type": "compound",
+   "force": "push",
+   "needs": "bench or box or smith machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Push-Up_Close-Grip/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Push-Up_Close-Grip/1.jpg"
+   ]
+  },
+  "systems": [
+   "s5"
+  ]
+ },
+ {
+  "key": "q056|Smith_Machine_Bent_Over_Row",
+  "question_id": "q056",
+  "group": "2",
+  "question": "Can't use a bb or resistance bands today. What should I do instead of barbell row?",
+  "constraint": "Missing: bands, barbell",
+  "replace": {
+   "id": "Bent_Over_Barbell_Row",
+   "name": "Bent Over Barbell Row",
+   "muscles": "middle back",
+   "movement": "pull_horizontal",
+   "type": "compound",
+   "force": "pull",
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Smith_Machine_Bent_Over_Row",
+   "name": "Smith Machine Bent Over Row",
+   "muscles": "middle back",
+   "movement": "pull_horizontal",
+   "type": "compound",
+   "force": "pull",
+   "needs": "smith machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Smith_Machine_Bent_Over_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Smith_Machine_Bent_Over_Row/1.jpg"
+   ]
+  },
+  "systems": [
+   "s3"
+  ]
+ },
+ {
+  "key": "q010|Sled_Row",
+  "question_id": "q010",
+  "group": "1",
+  "question": "The incline bench is taken, any alternative to single arm row?",
+  "constraint": "Missing: bench",
+  "replace": {
+   "id": "One-Arm_Dumbbell_Row",
+   "name": "One-Arm Dumbbell Row",
+   "muscles": "middle back",
+   "movement": "pull_horizontal",
+   "type": "compound",
+   "force": "pull",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Sled_Row",
+   "name": "Sled Row",
+   "muscles": "middle back",
+   "movement": "pull_horizontal",
+   "type": "compound",
+   "force": "pull",
+   "needs": "sled, chains or rope",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Sled_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Sled_Row/1.jpg"
+   ]
+  },
+  "systems": [
+   "s1"
+  ]
+ },
+ {
+  "key": "q069|Dumbbell_Squat",
+  "question_id": "q069",
+  "group": "3",
+  "question": "No machines and no resistance band and no adjustable bench: alternative to hack squat?",
+  "constraint": "Missing: bands, bench, machine",
+  "replace": {
+   "id": "Hack_Squat",
+   "name": "Hack Squat",
+   "muscles": "quadriceps",
+   "movement": "squat",
+   "type": "compound",
+   "force": "push",
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hack_Squat/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hack_Squat/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Dumbbell_Squat",
+   "name": "Dumbbell Squat",
+   "muscles": "quadriceps",
+   "movement": "squat",
+   "type": "compound",
+   "force": "push",
+   "needs": "dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Squat/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Squat/1.jpg"
+   ]
+  },
+  "systems": [
+   "s3"
+  ]
+ },
+ {
+  "key": "q010|Smith_Machine_Bent_Over_Row",
+  "question_id": "q010",
+  "group": "1",
+  "question": "The incline bench is taken, any alternative to single arm row?",
+  "constraint": "Missing: bench",
+  "replace": {
+   "id": "One-Arm_Dumbbell_Row",
+   "name": "One-Arm Dumbbell Row",
+   "muscles": "middle back",
+   "movement": "pull_horizontal",
+   "type": "compound",
+   "force": "pull",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Smith_Machine_Bent_Over_Row",
+   "name": "Smith Machine Bent Over Row",
+   "muscles": "middle back",
+   "movement": "pull_horizontal",
+   "type": "compound",
+   "force": "pull",
+   "needs": "smith machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Smith_Machine_Bent_Over_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Smith_Machine_Bent_Over_Row/1.jpg"
+   ]
+  },
+  "systems": [
+   "s5"
+  ]
+ },
+ {
+  "key": "q003|Dumbbell_Bench_Press",
+  "question_id": "q003",
+  "group": "1",
+  "question": "What can I do instead of cgbp? I have no weight bench.",
+  "constraint": "Missing: bench",
+  "replace": {
+   "id": "Close-Grip_Barbell_Bench_Press",
+   "name": "Close-Grip Barbell Bench Press",
+   "muscles": "triceps",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "barbell, bench, rack",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Dumbbell_Bench_Press",
+   "name": "Dumbbell Bench Press",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+   ]
+  },
+  "systems": [
+   "s4"
+  ]
+ },
+ {
+  "key": "q038|Machine_Bench_Press",
+  "question_id": "q038",
+  "group": "2",
+  "question": "I don't have any machine or a mini band, what's a good substitute for pec fly machine?",
+  "constraint": "Missing: bands, machine",
+  "replace": {
+   "id": "Butterfly",
+   "name": "Butterfly",
+   "muscles": "chest",
+   "movement": "fly",
+   "type": "isolation",
+   "force": "pull",
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Machine_Bench_Press",
+   "name": "Machine Bench Press",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Machine_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Machine_Bench_Press/1.jpg"
+   ]
+  },
+  "systems": [
+   "s2"
+  ]
+ },
+ {
+  "key": "q060|Cable_Crossover",
+  "question_id": "q060",
+  "group": "2",
+  "question": "My gym doesn't have a bench or a curl bar. What can replace dumbbell bench press?",
+  "constraint": "Missing: bench, e-z curl bar",
+  "replace": {
+   "id": "Dumbbell_Bench_Press",
+   "name": "Dumbbell Bench Press",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Cable_Crossover",
+   "name": "Cable Crossover",
+   "muscles": "chest",
+   "movement": "fly",
+   "type": "isolation",
+   "force": "push",
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/1.jpg"
+   ]
+  },
+  "systems": [
+   "s1"
+  ]
+ },
+ {
+  "key": "q094|Bench_Dips",
+  "question_id": "q094",
+  "group": "only",
+  "question": "All I have is an adjustable bench and a dumbell. Alternative to tricep pushdown?",
+  "constraint": "Only: bench, dumbbell",
+  "replace": {
+   "id": "Triceps_Pushdown",
+   "name": "Triceps Pushdown",
+   "muscles": "triceps",
+   "movement": "arm_isolation",
+   "type": "isolation",
+   "force": "push",
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Bench_Dips",
+   "name": "Bench Dips",
+   "muscles": "triceps",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "bench",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bench_Dips/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bench_Dips/1.jpg"
+   ]
+  },
+  "systems": [
+   "s4"
+  ]
+ },
+ {
+  "key": "q108|Pushups_Close_and_Wide_Hand_Positions",
+  "question_id": "q108",
+  "group": "only",
+  "question": "I have no equipment at all, what can I do instead of cable flyes?",
+  "constraint": "Only: ",
+  "replace": {
+   "id": "Cable_Crossover",
+   "name": "Cable Crossover",
+   "muscles": "chest",
+   "movement": "fly",
+   "type": "isolation",
+   "force": "push",
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Pushups_Close_and_Wide_Hand_Positions",
+   "name": "Pushups (Close and Wide Hand Positions)",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "nothing",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups_Close_and_Wide_Hand_Positions/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups_Close_and_Wide_Hand_Positions/1.jpg"
+   ]
+  },
+  "systems": [
+   "s3",
+   "s5"
+  ]
+ },
+ {
+  "key": "q038|Cable_Crossover",
+  "question_id": "q038",
+  "group": "2",
+  "question": "I don't have any machine or a mini band, what's a good substitute for pec fly machine?",
+  "constraint": "Missing: bands, machine",
+  "replace": {
+   "id": "Butterfly",
+   "name": "Butterfly",
+   "muscles": "chest",
+   "movement": "fly",
+   "type": "isolation",
+   "force": "pull",
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Cable_Crossover",
+   "name": "Cable Crossover",
+   "muscles": "chest",
+   "movement": "fly",
+   "type": "isolation",
+   "force": "push",
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/1.jpg"
+   ]
+  },
+  "systems": [
+   "s3"
+  ]
+ },
+ {
+  "key": "q106|Reverse_Barbell_Curl",
+  "question_id": "q106",
+  "group": "only",
+  "question": "Just a bar and a squat rack: what can I do instead of hammer curl?",
+  "constraint": "Only: barbell, rack",
+  "replace": {
+   "id": "Hammer_Curls",
+   "name": "Hammer Curls",
+   "muscles": "biceps",
+   "movement": "arm_isolation",
+   "type": "isolation",
+   "force": "pull",
+   "needs": "dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Reverse_Barbell_Curl",
+   "name": "Reverse Barbell Curl",
+   "muscles": "biceps",
+   "movement": "arm_isolation",
+   "type": "isolation",
+   "force": "pull",
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Barbell_Curl/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Barbell_Curl/1.jpg"
+   ]
+  },
+  "systems": [
+   "s1",
+   "s5"
+  ]
+ },
+ {
+  "key": "q075|Reverse_Band_Deadlift",
+  "question_id": "q075",
+  "group": "3",
+  "question": "Substitute for deadlifts with no olympic bar, cable machine or pull-up bar?",
+  "constraint": "Missing: barbell, cable, pull-up bar",
+  "replace": {
+   "id": "Barbell_Deadlift",
+   "name": "Barbell Deadlift",
+   "muscles": "lower back",
+   "movement": "hinge",
+   "type": "compound",
+   "force": "pull",
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Deadlift/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Deadlift/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Reverse_Band_Deadlift",
+   "name": "Reverse Band Deadlift",
+   "muscles": "lower back",
+   "movement": "hinge",
+   "type": "compound",
+   "force": "pull",
+   "needs": "bands, barbell, rack",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Band_Deadlift/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Band_Deadlift/1.jpg"
+   ]
+  },
+  "systems": [
+   "s1"
+  ]
+ },
+ {
+  "key": "q070|Decline_Dumbbell_Bench_Press",
+  "question_id": "q070",
+  "group": "3",
+  "question": "Can't use dumbells, a barbell or a weight bench today. What should I do instead of db press?",
+  "constraint": "Missing: barbell, bench, dumbbell",
+  "replace": {
+   "id": "Dumbbell_Bench_Press",
+   "name": "Dumbbell Bench Press",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Decline_Dumbbell_Bench_Press",
+   "name": "Decline Dumbbell Bench Press",
+   "muscles": "chest",
+   "movement": "press_decline",
+   "type": "compound",
+   "force": "push",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Decline_Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Decline_Dumbbell_Bench_Press/1.jpg"
+   ]
+  },
+  "systems": [
+   "s2"
+  ]
+ },
+ {
+  "key": "q003|Body-Up",
+  "question_id": "q003",
+  "group": "1",
+  "question": "What can I do instead of cgbp? I have no weight bench.",
+  "constraint": "Missing: bench",
+  "replace": {
+   "id": "Close-Grip_Barbell_Bench_Press",
+   "name": "Close-Grip Barbell Bench Press",
+   "muscles": "triceps",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "barbell, bench, rack",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Body-Up",
+   "name": "Body-Up",
+   "muscles": "triceps",
+   "movement": "arm_isolation",
+   "type": "isolation",
+   "force": "push",
+   "needs": "nothing",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Body-Up/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Body-Up/1.jpg"
+   ]
+  },
+  "systems": [
+   "s1"
+  ]
+ },
+ {
+  "key": "q010|Straight-Arm_Dumbbell_Pullover",
+  "question_id": "q010",
+  "group": "1",
+  "question": "The incline bench is taken, any alternative to single arm row?",
+  "constraint": "Missing: bench",
+  "replace": {
+   "id": "One-Arm_Dumbbell_Row",
+   "name": "One-Arm Dumbbell Row",
+   "muscles": "middle back",
+   "movement": "pull_horizontal",
+   "type": "compound",
+   "force": "pull",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Straight-Arm_Dumbbell_Pullover",
+   "name": "Straight-Arm Dumbbell Pullover",
+   "muscles": "chest",
+   "movement": "other",
+   "type": "compound",
+   "force": "pull",
+   "needs": "bench, dumbbell, plates",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Straight-Arm_Dumbbell_Pullover/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Straight-Arm_Dumbbell_Pullover/1.jpg"
+   ]
+  },
+  "systems": [
+   "s2"
+  ]
+ },
+ {
+  "key": "q014|Dips_-_Chest_Version",
+  "question_id": "q014",
+  "group": "1",
+  "question": "The incline bench is taken, any alternative to db flyes?",
+  "constraint": "Missing: bench",
+  "replace": {
+   "id": "Dumbbell_Flyes",
+   "name": "Dumbbell Flyes",
+   "muscles": "chest",
+   "movement": "fly",
+   "type": "isolation",
+   "force": "push",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Flyes/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Flyes/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Dips_-_Chest_Version",
+   "name": "Dips - Chest Version",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "nothing",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dips_-_Chest_Version/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dips_-_Chest_Version/1.jpg"
+   ]
+  },
+  "systems": [
+   "s1"
+  ]
+ },
+ {
+  "key": "q056|Band_Pull_Apart",
+  "question_id": "q056",
+  "group": "2",
+  "question": "Can't use a bb or resistance bands today. What should I do instead of barbell row?",
+  "constraint": "Missing: bands, barbell",
+  "replace": {
+   "id": "Bent_Over_Barbell_Row",
+   "name": "Bent Over Barbell Row",
+   "muscles": "middle back",
+   "movement": "pull_horizontal",
+   "type": "compound",
+   "force": "pull",
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Band_Pull_Apart",
+   "name": "Band Pull Apart",
+   "muscles": "shoulders",
+   "movement": "raise",
+   "type": "isolation",
+   "force": "pull",
+   "needs": "bands",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Band_Pull_Apart/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Band_Pull_Apart/1.jpg"
+   ]
+  },
+  "systems": [
+   "s4"
+  ]
+ },
+ {
+  "key": "q106|Wide-Grip_Standing_Barbell_Curl",
+  "question_id": "q106",
+  "group": "only",
+  "question": "Just a bar and a squat rack: what can I do instead of hammer curl?",
+  "constraint": "Only: barbell, rack",
+  "replace": {
+   "id": "Hammer_Curls",
+   "name": "Hammer Curls",
+   "muscles": "biceps",
+   "movement": "arm_isolation",
+   "type": "isolation",
+   "force": "pull",
+   "needs": "dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Wide-Grip_Standing_Barbell_Curl",
+   "name": "Wide-Grip Standing Barbell Curl",
+   "muscles": "biceps",
+   "movement": "arm_isolation",
+   "type": "isolation",
+   "force": "pull",
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Wide-Grip_Standing_Barbell_Curl/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Wide-Grip_Standing_Barbell_Curl/1.jpg"
+   ]
+  },
+  "systems": [
+   "s3"
+  ]
+ },
+ {
+  "key": "q094|Standing_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension",
+  "question_id": "q094",
+  "group": "only",
+  "question": "All I have is an adjustable bench and a dumbell. Alternative to tricep pushdown?",
+  "constraint": "Only: bench, dumbbell",
+  "replace": {
+   "id": "Triceps_Pushdown",
+   "name": "Triceps Pushdown",
+   "muscles": "triceps",
+   "movement": "arm_isolation",
+   "type": "isolation",
+   "force": "push",
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Standing_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension",
+   "name": "Standing Bent-Over Two-Arm Dumbbell Triceps Extension",
+   "muscles": "triceps",
+   "movement": "arm_isolation",
+   "type": "isolation",
+   "force": "push",
+   "needs": "dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension/1.jpg"
+   ]
+  },
+  "systems": [
+   "s3",
+   "s5"
+  ]
+ },
+ {
+  "key": "q106|Seated_Dumbbell_Curl",
+  "question_id": "q106",
+  "group": "only",
+  "question": "Just a bar and a squat rack: what can I do instead of hammer curl?",
+  "constraint": "Only: barbell, rack",
+  "replace": {
+   "id": "Hammer_Curls",
+   "name": "Hammer Curls",
+   "muscles": "biceps",
+   "movement": "arm_isolation",
+   "type": "isolation",
+   "force": "pull",
+   "needs": "dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Seated_Dumbbell_Curl",
+   "name": "Seated Dumbbell Curl",
+   "muscles": "biceps",
+   "movement": "arm_isolation",
+   "type": "isolation",
+   "force": "pull",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Dumbbell_Curl/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Dumbbell_Curl/1.jpg"
+   ]
+  },
+  "systems": [
+   "s2"
+  ]
+ },
+ {
+  "key": "q056|Reverse_Grip_Bent-Over_Rows",
+  "question_id": "q056",
+  "group": "2",
+  "question": "Can't use a bb or resistance bands today. What should I do instead of barbell row?",
+  "constraint": "Missing: bands, barbell",
+  "replace": {
+   "id": "Bent_Over_Barbell_Row",
+   "name": "Bent Over Barbell Row",
+   "muscles": "middle back",
+   "movement": "pull_horizontal",
+   "type": "compound",
+   "force": "pull",
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Reverse_Grip_Bent-Over_Rows",
+   "name": "Reverse Grip Bent-Over Rows",
+   "muscles": "middle back",
+   "movement": "pull_horizontal",
+   "type": "compound",
+   "force": "pull",
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Grip_Bent-Over_Rows/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Grip_Bent-Over_Rows/1.jpg"
+   ]
+  },
+  "systems": [
+   "s2"
+  ]
+ },
+ {
+  "key": "q108|Dumbbell_Bench_Press_with_Neutral_Grip",
+  "question_id": "q108",
+  "group": "only",
+  "question": "I have no equipment at all, what can I do instead of cable flyes?",
+  "constraint": "Only: ",
+  "replace": {
+   "id": "Cable_Crossover",
+   "name": "Cable Crossover",
+   "muscles": "chest",
+   "movement": "fly",
+   "type": "isolation",
+   "force": "push",
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Dumbbell_Bench_Press_with_Neutral_Grip",
+   "name": "Dumbbell Bench Press with Neutral Grip",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press_with_Neutral_Grip/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press_with_Neutral_Grip/1.jpg"
+   ]
+  },
+  "systems": [
+   "s1"
+  ]
+ },
+ {
+  "key": "q003|Pushups",
+  "question_id": "q003",
+  "group": "1",
+  "question": "What can I do instead of cgbp? I have no weight bench.",
+  "constraint": "Missing: bench",
+  "replace": {
+   "id": "Close-Grip_Barbell_Bench_Press",
+   "name": "Close-Grip Barbell Bench Press",
+   "muscles": "triceps",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "barbell, bench, rack",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Pushups",
+   "name": "Pushups",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "nothing",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups/1.jpg"
+   ]
+  },
+  "systems": [
+   "s4"
+  ]
+ },
+ {
+  "key": "q069|Dumbbell_Step_Ups",
+  "question_id": "q069",
+  "group": "3",
+  "question": "No machines and no resistance band and no adjustable bench: alternative to hack squat?",
+  "constraint": "Missing: bands, bench, machine",
+  "replace": {
+   "id": "Hack_Squat",
+   "name": "Hack Squat",
+   "muscles": "quadriceps",
+   "movement": "squat",
+   "type": "compound",
+   "force": "push",
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hack_Squat/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hack_Squat/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Dumbbell_Step_Ups",
+   "name": "Dumbbell Step Ups",
+   "muscles": "quadriceps",
+   "movement": "lunge",
+   "type": "compound",
+   "force": "push",
+   "needs": "dumbbell, bench or box",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Step_Ups/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Step_Ups/1.jpg"
+   ]
+  },
+  "systems": [
+   "s1"
+  ]
+ },
+ {
+  "key": "q056|Dumbbell_Incline_Row",
+  "question_id": "q056",
+  "group": "2",
+  "question": "Can't use a bb or resistance bands today. What should I do instead of barbell row?",
+  "constraint": "Missing: bands, barbell",
+  "replace": {
+   "id": "Bent_Over_Barbell_Row",
+   "name": "Bent Over Barbell Row",
+   "muscles": "middle back",
+   "movement": "pull_horizontal",
+   "type": "compound",
+   "force": "pull",
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Dumbbell_Incline_Row",
+   "name": "Dumbbell Incline Row",
+   "muscles": "middle back",
+   "movement": "pull_horizontal",
+   "type": "compound",
+   "force": "pull",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Incline_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Incline_Row/1.jpg"
+   ]
+  },
+  "systems": [
+   "s5"
+  ]
+ },
+ {
+  "key": "q070|Incline_Dumbbell_Bench_With_Palms_Facing_In",
+  "question_id": "q070",
+  "group": "3",
+  "question": "Can't use dumbells, a barbell or a weight bench today. What should I do instead of db press?",
+  "constraint": "Missing: barbell, bench, dumbbell",
+  "replace": {
+   "id": "Dumbbell_Bench_Press",
+   "name": "Dumbbell Bench Press",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Incline_Dumbbell_Bench_With_Palms_Facing_In",
+   "name": "Incline Dumbbell Bench With Palms Facing In",
+   "muscles": "chest",
+   "movement": "press_incline",
+   "type": "compound",
+   "force": "push",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Dumbbell_Bench_With_Palms_Facing_In/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Dumbbell_Bench_With_Palms_Facing_In/1.jpg"
+   ]
+  },
+  "systems": [
+   "s2"
+  ]
+ },
+ {
+  "key": "q108|Dips_-_Triceps_Version",
+  "question_id": "q108",
+  "group": "only",
+  "question": "I have no equipment at all, what can I do instead of cable flyes?",
+  "constraint": "Only: ",
+  "replace": {
+   "id": "Cable_Crossover",
+   "name": "Cable Crossover",
+   "muscles": "chest",
+   "movement": "fly",
+   "type": "isolation",
+   "force": "push",
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Dips_-_Triceps_Version",
+   "name": "Dips - Triceps Version",
+   "muscles": "triceps",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "nothing",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dips_-_Triceps_Version/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dips_-_Triceps_Version/1.jpg"
+   ]
+  },
+  "systems": [
+   "s4"
+  ]
+ },
+ {
+  "key": "q056|One-Arm_Dumbbell_Row",
+  "question_id": "q056",
+  "group": "2",
+  "question": "Can't use a bb or resistance bands today. What should I do instead of barbell row?",
+  "constraint": "Missing: bands, barbell",
+  "replace": {
+   "id": "Bent_Over_Barbell_Row",
+   "name": "Bent Over Barbell Row",
+   "muscles": "middle back",
+   "movement": "pull_horizontal",
+   "type": "compound",
+   "force": "pull",
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "One-Arm_Dumbbell_Row",
+   "name": "One-Arm Dumbbell Row",
+   "muscles": "middle back",
+   "movement": "pull_horizontal",
+   "type": "compound",
+   "force": "pull",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/1.jpg"
+   ]
+  },
+  "systems": [
+   "s3",
+   "s4"
+  ]
+ },
+ {
+  "key": "q094|Standing_Dumbbell_Triceps_Extension",
+  "question_id": "q094",
+  "group": "only",
+  "question": "All I have is an adjustable bench and a dumbell. Alternative to tricep pushdown?",
+  "constraint": "Only: bench, dumbbell",
+  "replace": {
+   "id": "Triceps_Pushdown",
+   "name": "Triceps Pushdown",
+   "muscles": "triceps",
+   "movement": "arm_isolation",
+   "type": "isolation",
+   "force": "push",
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Standing_Dumbbell_Triceps_Extension",
+   "name": "Standing Dumbbell Triceps Extension",
+   "muscles": "triceps",
+   "movement": "arm_isolation",
+   "type": "isolation",
+   "force": "push",
+   "needs": "dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Dumbbell_Triceps_Extension/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Dumbbell_Triceps_Extension/1.jpg"
+   ]
+  },
+  "systems": [
+   "s4",
+   "s5"
+  ]
+ },
+ {
+  "key": "q060|Decline_Dumbbell_Bench_Press",
+  "question_id": "q060",
+  "group": "2",
+  "question": "My gym doesn't have a bench or a curl bar. What can replace dumbbell bench press?",
+  "constraint": "Missing: bench, e-z curl bar",
+  "replace": {
+   "id": "Dumbbell_Bench_Press",
+   "name": "Dumbbell Bench Press",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Decline_Dumbbell_Bench_Press",
+   "name": "Decline Dumbbell Bench Press",
+   "muscles": "chest",
+   "movement": "press_decline",
+   "type": "compound",
+   "force": "push",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Decline_Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Decline_Dumbbell_Bench_Press/1.jpg"
+   ]
+  },
+  "systems": [
+   "s2"
+  ]
+ },
+ {
+  "key": "q038|Plyo_Kettlebell_Pushups",
+  "question_id": "q038",
+  "group": "2",
+  "question": "I don't have any machine or a mini band, what's a good substitute for pec fly machine?",
+  "constraint": "Missing: bands, machine",
+  "replace": {
+   "id": "Butterfly",
+   "name": "Butterfly",
+   "muscles": "chest",
+   "movement": "fly",
+   "type": "isolation",
+   "force": "pull",
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Plyo_Kettlebell_Pushups",
+   "name": "Plyo Kettlebell Pushups",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "kettlebells",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plyo_Kettlebell_Pushups/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plyo_Kettlebell_Pushups/1.jpg"
+   ]
+  },
+  "systems": [
+   "s1"
+  ]
+ },
+ {
+  "key": "q010|Bent_Over_Two-Dumbbell_Row",
+  "question_id": "q010",
+  "group": "1",
+  "question": "The incline bench is taken, any alternative to single arm row?",
+  "constraint": "Missing: bench",
+  "replace": {
+   "id": "One-Arm_Dumbbell_Row",
+   "name": "One-Arm Dumbbell Row",
+   "muscles": "middle back",
+   "movement": "pull_horizontal",
+   "type": "compound",
+   "force": "pull",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Bent_Over_Two-Dumbbell_Row",
+   "name": "Bent Over Two-Dumbbell Row",
+   "muscles": "middle back",
+   "movement": "pull_horizontal",
+   "type": "compound",
+   "force": "pull",
+   "needs": "dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Two-Dumbbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Two-Dumbbell_Row/1.jpg"
+   ]
+  },
+  "systems": [
+   "s1",
+   "s3",
+   "s5"
+  ]
+ },
+ {
+  "key": "q106|Alternate_Hammer_Curl",
+  "question_id": "q106",
+  "group": "only",
+  "question": "Just a bar and a squat rack: what can I do instead of hammer curl?",
+  "constraint": "Only: barbell, rack",
+  "replace": {
+   "id": "Hammer_Curls",
+   "name": "Hammer Curls",
+   "muscles": "biceps",
+   "movement": "arm_isolation",
+   "type": "isolation",
+   "force": "pull",
+   "needs": "dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Alternate_Hammer_Curl",
+   "name": "Alternate Hammer Curl",
+   "muscles": "biceps",
+   "movement": "arm_isolation",
+   "type": "isolation",
+   "force": "pull",
+   "needs": "dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Alternate_Hammer_Curl/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Alternate_Hammer_Curl/1.jpg"
+   ]
+  },
+  "systems": [
+   "s2"
+  ]
+ },
+ {
+  "key": "q003|Dip_Machine",
+  "question_id": "q003",
+  "group": "1",
+  "question": "What can I do instead of cgbp? I have no weight bench.",
+  "constraint": "Missing: bench",
+  "replace": {
+   "id": "Close-Grip_Barbell_Bench_Press",
+   "name": "Close-Grip Barbell Bench Press",
+   "muscles": "triceps",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "barbell, bench, rack",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Dip_Machine",
+   "name": "Dip Machine",
+   "muscles": "triceps",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dip_Machine/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dip_Machine/1.jpg"
+   ]
+  },
+  "systems": [
+   "s3"
+  ]
+ },
+ {
+  "key": "q038|Bench_Press_-_With_Bands",
+  "question_id": "q038",
+  "group": "2",
+  "question": "I don't have any machine or a mini band, what's a good substitute for pec fly machine?",
+  "constraint": "Missing: bands, machine",
+  "replace": {
+   "id": "Butterfly",
+   "name": "Butterfly",
+   "muscles": "chest",
+   "movement": "fly",
+   "type": "isolation",
+   "force": "pull",
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Bench_Press_-_With_Bands",
+   "name": "Bench Press - With Bands",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "bands, bench",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bench_Press_-_With_Bands/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bench_Press_-_With_Bands/1.jpg"
+   ]
+  },
+  "systems": [
+   "s1"
+  ]
+ },
+ {
+  "key": "q075|Standing_Military_Press",
+  "question_id": "q075",
+  "group": "3",
+  "question": "Substitute for deadlifts with no olympic bar, cable machine or pull-up bar?",
+  "constraint": "Missing: barbell, cable, pull-up bar",
+  "replace": {
+   "id": "Barbell_Deadlift",
+   "name": "Barbell Deadlift",
+   "muscles": "lower back",
+   "movement": "hinge",
+   "type": "compound",
+   "force": "pull",
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Deadlift/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Deadlift/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Standing_Military_Press",
+   "name": "Standing Military Press",
+   "muscles": "shoulders",
+   "movement": "press_overhead",
+   "type": "compound",
+   "force": "push",
+   "needs": "barbell, rack",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Military_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Military_Press/1.jpg"
+   ]
+  },
+  "systems": [
+   "s2"
+  ]
+ },
+ {
+  "key": "q003|Push-Ups_-_Close_Triceps_Position",
+  "question_id": "q003",
+  "group": "1",
+  "question": "What can I do instead of cgbp? I have no weight bench.",
+  "constraint": "Missing: bench",
+  "replace": {
+   "id": "Close-Grip_Barbell_Bench_Press",
+   "name": "Close-Grip Barbell Bench Press",
+   "muscles": "triceps",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "barbell, bench, rack",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Push-Ups_-_Close_Triceps_Position",
+   "name": "Push-Ups - Close Triceps Position",
+   "muscles": "triceps",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "nothing",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Push-Ups_-_Close_Triceps_Position/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Push-Ups_-_Close_Triceps_Position/1.jpg"
+   ]
+  },
+  "systems": [
+   "s5"
+  ]
+ },
+ {
+  "key": "q094|Seated_Triceps_Press",
+  "question_id": "q094",
+  "group": "only",
+  "question": "All I have is an adjustable bench and a dumbell. Alternative to tricep pushdown?",
+  "constraint": "Only: bench, dumbbell",
+  "replace": {
+   "id": "Triceps_Pushdown",
+   "name": "Triceps Pushdown",
+   "muscles": "triceps",
+   "movement": "arm_isolation",
+   "type": "isolation",
+   "force": "push",
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Seated_Triceps_Press",
+   "name": "Seated Triceps Press",
+   "muscles": "triceps",
+   "movement": "arm_isolation",
+   "type": "isolation",
+   "force": "push",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Triceps_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Triceps_Press/1.jpg"
+   ]
+  },
+  "systems": [
+   "s3"
+  ]
+ },
+ {
+  "key": "q003|Lying_Close-Grip_Barbell_Triceps_Press_To_Chin",
+  "question_id": "q003",
+  "group": "1",
+  "question": "What can I do instead of cgbp? I have no weight bench.",
+  "constraint": "Missing: bench",
+  "replace": {
+   "id": "Close-Grip_Barbell_Bench_Press",
+   "name": "Close-Grip Barbell Bench Press",
+   "muscles": "triceps",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "barbell, bench, rack",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Lying_Close-Grip_Barbell_Triceps_Press_To_Chin",
+   "name": "Lying Close-Grip Barbell Triceps Press To Chin",
+   "muscles": "triceps",
+   "movement": "arm_isolation",
+   "type": "isolation",
+   "force": "push",
+   "needs": "bench, e-z curl bar",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lying_Close-Grip_Barbell_Triceps_Press_To_Chin/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lying_Close-Grip_Barbell_Triceps_Press_To_Chin/1.jpg"
+   ]
+  },
+  "systems": [
+   "s2"
+  ]
+ },
+ {
+  "key": "q056|Inverted_Row_with_Straps",
+  "question_id": "q056",
+  "group": "2",
+  "question": "Can't use a bb or resistance bands today. What should I do instead of barbell row?",
+  "constraint": "Missing: bands, barbell",
+  "replace": {
+   "id": "Bent_Over_Barbell_Row",
+   "name": "Bent Over Barbell Row",
+   "muscles": "middle back",
+   "movement": "pull_horizontal",
+   "type": "compound",
+   "force": "pull",
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Inverted_Row_with_Straps",
+   "name": "Inverted Row with Straps",
+   "muscles": "middle back",
+   "movement": "pull_horizontal",
+   "type": "compound",
+   "force": "pull",
+   "needs": "rope or suspension trainer",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Inverted_Row_with_Straps/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Inverted_Row_with_Straps/1.jpg"
+   ]
+  },
+  "systems": [
+   "s5"
+  ]
+ },
+ {
+  "key": "q038|Single-Arm_Cable_Crossover",
+  "question_id": "q038",
+  "group": "2",
+  "question": "I don't have any machine or a mini band, what's a good substitute for pec fly machine?",
+  "constraint": "Missing: bands, machine",
+  "replace": {
+   "id": "Butterfly",
+   "name": "Butterfly",
+   "muscles": "chest",
+   "movement": "fly",
+   "type": "isolation",
+   "force": "pull",
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Single-Arm_Cable_Crossover",
+   "name": "Single-Arm Cable Crossover",
+   "muscles": "chest",
+   "movement": "fly",
+   "type": "isolation",
+   "force": "push",
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Single-Arm_Cable_Crossover/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Single-Arm_Cable_Crossover/1.jpg"
+   ]
+  },
+  "systems": [
+   "s3",
+   "s5"
+  ]
+ },
+ {
+  "key": "q094|Triceps_Pushdown_-_Rope_Attachment",
+  "question_id": "q094",
+  "group": "only",
+  "question": "All I have is an adjustable bench and a dumbell. Alternative to tricep pushdown?",
+  "constraint": "Only: bench, dumbbell",
+  "replace": {
+   "id": "Triceps_Pushdown",
+   "name": "Triceps Pushdown",
+   "muscles": "triceps",
+   "movement": "arm_isolation",
+   "type": "isolation",
+   "force": "push",
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Triceps_Pushdown_-_Rope_Attachment",
+   "name": "Triceps Pushdown - Rope Attachment",
+   "muscles": "triceps",
+   "movement": "arm_isolation",
+   "type": "isolation",
+   "force": "push",
+   "needs": "cable, rope",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown_-_Rope_Attachment/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown_-_Rope_Attachment/1.jpg"
+   ]
+  },
+  "systems": [
+   "s2"
+  ]
+ },
+ {
+  "key": "q038|Leg-Over_Floor_Press",
+  "question_id": "q038",
+  "group": "2",
+  "question": "I don't have any machine or a mini band, what's a good substitute for pec fly machine?",
+  "constraint": "Missing: bands, machine",
+  "replace": {
+   "id": "Butterfly",
+   "name": "Butterfly",
+   "muscles": "chest",
+   "movement": "fly",
+   "type": "isolation",
+   "force": "pull",
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Leg-Over_Floor_Press",
+   "name": "Leg-Over Floor Press",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "kettlebells",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leg-Over_Floor_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leg-Over_Floor_Press/1.jpg"
+   ]
+  },
+  "systems": [
+   "s1"
+  ]
+ },
+ {
+  "key": "q075|Pullups",
+  "question_id": "q075",
+  "group": "3",
+  "question": "Substitute for deadlifts with no olympic bar, cable machine or pull-up bar?",
+  "constraint": "Missing: barbell, cable, pull-up bar",
+  "replace": {
+   "id": "Barbell_Deadlift",
+   "name": "Barbell Deadlift",
+   "muscles": "lower back",
+   "movement": "hinge",
+   "type": "compound",
+   "force": "pull",
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Deadlift/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Deadlift/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Pullups",
+   "name": "Pullups",
+   "muscles": "lats",
+   "movement": "pull_vertical",
+   "type": "compound",
+   "force": "pull",
+   "needs": "pull-up bar",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pullups/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pullups/1.jpg"
+   ]
+  },
+  "systems": [
+   "s4"
+  ]
+ },
+ {
+  "key": "q094|Reverse_Grip_Triceps_Pushdown",
+  "question_id": "q094",
+  "group": "only",
+  "question": "All I have is an adjustable bench and a dumbell. Alternative to tricep pushdown?",
+  "constraint": "Only: bench, dumbbell",
+  "replace": {
+   "id": "Triceps_Pushdown",
+   "name": "Triceps Pushdown",
+   "muscles": "triceps",
+   "movement": "arm_isolation",
+   "type": "isolation",
+   "force": "push",
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Reverse_Grip_Triceps_Pushdown",
+   "name": "Reverse Grip Triceps Pushdown",
+   "muscles": "triceps",
+   "movement": "arm_isolation",
+   "type": "isolation",
+   "force": "push",
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Grip_Triceps_Pushdown/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Grip_Triceps_Pushdown/1.jpg"
+   ]
+  },
+  "systems": [
+   "s2"
+  ]
+ },
+ {
+  "key": "q003|Lying_Close-Grip_Barbell_Triceps_Extension_Behind_The_Head",
+  "question_id": "q003",
+  "group": "1",
+  "question": "What can I do instead of cgbp? I have no weight bench.",
+  "constraint": "Missing: bench",
+  "replace": {
+   "id": "Close-Grip_Barbell_Bench_Press",
+   "name": "Close-Grip Barbell Bench Press",
+   "muscles": "triceps",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "barbell, bench, rack",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Lying_Close-Grip_Barbell_Triceps_Extension_Behind_The_Head",
+   "name": "Lying Close-Grip Barbell Triceps Extension Behind The Head",
+   "muscles": "triceps",
+   "movement": "arm_isolation",
+   "type": "isolation",
+   "force": "push",
+   "needs": "barbell, bench",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lying_Close-Grip_Barbell_Triceps_Extension_Behind_The_Head/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lying_Close-Grip_Barbell_Triceps_Extension_Behind_The_Head/1.jpg"
+   ]
+  },
+  "systems": [
+   "s2"
+  ]
+ },
+ {
+  "key": "q038|Cross_Over_-_With_Bands",
+  "question_id": "q038",
+  "group": "2",
+  "question": "I don't have any machine or a mini band, what's a good substitute for pec fly machine?",
+  "constraint": "Missing: bands, machine",
+  "replace": {
+   "id": "Butterfly",
+   "name": "Butterfly",
+   "muscles": "chest",
+   "movement": "fly",
+   "type": "isolation",
+   "force": "pull",
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Cross_Over_-_With_Bands",
+   "name": "Cross Over - With Bands",
+   "muscles": "chest",
+   "movement": "fly",
+   "type": "compound",
+   "force": "push",
+   "needs": "bands",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cross_Over_-_With_Bands/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cross_Over_-_With_Bands/1.jpg"
+   ]
+  },
+  "systems": [
+   "s2"
+  ]
+ },
+ {
+  "key": "q014|Cross_Over_-_With_Bands",
+  "question_id": "q014",
+  "group": "1",
+  "question": "The incline bench is taken, any alternative to db flyes?",
+  "constraint": "Missing: bench",
+  "replace": {
+   "id": "Dumbbell_Flyes",
+   "name": "Dumbbell Flyes",
+   "muscles": "chest",
+   "movement": "fly",
+   "type": "isolation",
+   "force": "push",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Flyes/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Flyes/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Cross_Over_-_With_Bands",
+   "name": "Cross Over - With Bands",
+   "muscles": "chest",
+   "movement": "fly",
+   "type": "compound",
+   "force": "push",
+   "needs": "bands",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cross_Over_-_With_Bands/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cross_Over_-_With_Bands/1.jpg"
+   ]
+  },
+  "systems": [
+   "s1"
+  ]
+ },
+ {
+  "key": "q038|Flat_Bench_Cable_Flyes",
+  "question_id": "q038",
+  "group": "2",
+  "question": "I don't have any machine or a mini band, what's a good substitute for pec fly machine?",
+  "constraint": "Missing: bands, machine",
+  "replace": {
+   "id": "Butterfly",
+   "name": "Butterfly",
+   "muscles": "chest",
+   "movement": "fly",
+   "type": "isolation",
+   "force": "pull",
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Flat_Bench_Cable_Flyes",
+   "name": "Flat Bench Cable Flyes",
+   "muscles": "chest",
+   "movement": "fly",
+   "type": "isolation",
+   "force": "push",
+   "needs": "bench, cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Flat_Bench_Cable_Flyes/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Flat_Bench_Cable_Flyes/1.jpg"
+   ]
+  },
+  "systems": [
+   "s5"
+  ]
+ },
+ {
+  "key": "q060|Floor_Press",
+  "question_id": "q060",
+  "group": "2",
+  "question": "My gym doesn't have a bench or a curl bar. What can replace dumbbell bench press?",
+  "constraint": "Missing: bench, e-z curl bar",
+  "replace": {
+   "id": "Dumbbell_Bench_Press",
+   "name": "Dumbbell Bench Press",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Floor_Press",
+   "name": "Floor Press",
+   "muscles": "triceps",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "barbell, rack",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Floor_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Floor_Press/1.jpg"
+   ]
+  },
+  "systems": [
+   "s4"
+  ]
+ },
+ {
+  "key": "q069|Smith_Machine_Pistol_Squat",
+  "question_id": "q069",
+  "group": "3",
+  "question": "No machines and no resistance band and no adjustable bench: alternative to hack squat?",
+  "constraint": "Missing: bands, bench, machine",
+  "replace": {
+   "id": "Hack_Squat",
+   "name": "Hack Squat",
+   "muscles": "quadriceps",
+   "movement": "squat",
+   "type": "compound",
+   "force": "push",
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hack_Squat/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hack_Squat/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Smith_Machine_Pistol_Squat",
+   "name": "Smith Machine Pistol Squat",
+   "muscles": "quadriceps",
+   "movement": "squat",
+   "type": "compound",
+   "force": "push",
+   "needs": "smith machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Smith_Machine_Pistol_Squat/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Smith_Machine_Pistol_Squat/1.jpg"
+   ]
+  },
+  "systems": [
+   "s5"
+  ]
+ },
+ {
+  "key": "q038|Knee_Hip_Raise_On_Parallel_Bars",
+  "question_id": "q038",
+  "group": "2",
+  "question": "I don't have any machine or a mini band, what's a good substitute for pec fly machine?",
+  "constraint": "Missing: bands, machine",
+  "replace": {
+   "id": "Butterfly",
+   "name": "Butterfly",
+   "muscles": "chest",
+   "movement": "fly",
+   "type": "isolation",
+   "force": "pull",
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Knee_Hip_Raise_On_Parallel_Bars",
+   "name": "Knee/Hip Raise On Parallel Bars",
+   "muscles": "abdominals",
+   "movement": "raise",
+   "type": "isolation",
+   "force": "pull",
+   "needs": "bench, machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Knee_Hip_Raise_On_Parallel_Bars/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Knee_Hip_Raise_On_Parallel_Bars/1.jpg"
+   ]
+  },
+  "systems": [
+   "s2"
+  ]
+ },
+ {
+  "key": "q070|Leverage_Incline_Chest_Press",
+  "question_id": "q070",
+  "group": "3",
+  "question": "Can't use dumbells, a barbell or a weight bench today. What should I do instead of db press?",
+  "constraint": "Missing: barbell, bench, dumbbell",
+  "replace": {
+   "id": "Dumbbell_Bench_Press",
+   "name": "Dumbbell Bench Press",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Leverage_Incline_Chest_Press",
+   "name": "Leverage Incline Chest Press",
+   "muscles": "chest",
+   "movement": "press_incline",
+   "type": "compound",
+   "force": "push",
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leverage_Incline_Chest_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leverage_Incline_Chest_Press/1.jpg"
+   ]
+  },
+  "systems": [
+   "s1"
+  ]
+ },
+ {
+  "key": "q106|Concentration_Curls",
+  "question_id": "q106",
+  "group": "only",
+  "question": "Just a bar and a squat rack: what can I do instead of hammer curl?",
+  "constraint": "Only: barbell, rack",
+  "replace": {
+   "id": "Hammer_Curls",
+   "name": "Hammer Curls",
+   "muscles": "biceps",
+   "movement": "arm_isolation",
+   "type": "isolation",
+   "force": "pull",
+   "needs": "dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Concentration_Curls",
+   "name": "Concentration Curls",
+   "muscles": "biceps",
+   "movement": "arm_isolation",
+   "type": "isolation",
+   "force": "pull",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Concentration_Curls/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Concentration_Curls/1.jpg"
+   ]
+  },
+  "systems": [
+   "s4"
+  ]
+ },
+ {
+  "key": "q069|Smith_Machine_Squat",
+  "question_id": "q069",
+  "group": "3",
+  "question": "No machines and no resistance band and no adjustable bench: alternative to hack squat?",
+  "constraint": "Missing: bands, bench, machine",
+  "replace": {
+   "id": "Hack_Squat",
+   "name": "Hack Squat",
+   "muscles": "quadriceps",
+   "movement": "squat",
+   "type": "compound",
+   "force": "push",
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hack_Squat/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hack_Squat/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Smith_Machine_Squat",
+   "name": "Smith Machine Squat",
+   "muscles": "quadriceps",
+   "movement": "squat",
+   "type": "compound",
+   "force": "push",
+   "needs": "smith machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Smith_Machine_Squat/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Smith_Machine_Squat/1.jpg"
+   ]
+  },
+  "systems": [
+   "s2",
+   "s3",
+   "s5"
+  ]
+ },
+ {
+  "key": "q060|Clock_Push-Up",
+  "question_id": "q060",
+  "group": "2",
+  "question": "My gym doesn't have a bench or a curl bar. What can replace dumbbell bench press?",
+  "constraint": "Missing: bench, e-z curl bar",
+  "replace": {
+   "id": "Dumbbell_Bench_Press",
+   "name": "Dumbbell Bench Press",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Clock_Push-Up",
+   "name": "Clock Push-Up",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "nothing",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Clock_Push-Up/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Clock_Push-Up/1.jpg"
+   ]
+  },
+  "systems": [
+   "s1"
+  ]
+ },
+ {
+  "key": "q070|Push_Up_to_Side_Plank",
+  "question_id": "q070",
+  "group": "3",
+  "question": "Can't use dumbells, a barbell or a weight bench today. What should I do instead of db press?",
+  "constraint": "Missing: barbell, bench, dumbbell",
+  "replace": {
+   "id": "Dumbbell_Bench_Press",
+   "name": "Dumbbell Bench Press",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Push_Up_to_Side_Plank",
+   "name": "Push Up to Side Plank",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "nothing",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Push_Up_to_Side_Plank/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Push_Up_to_Side_Plank/1.jpg"
+   ]
+  },
+  "systems": [
+   "s5"
+  ]
+ },
+ {
+  "key": "q014|Decline_Dumbbell_Flyes",
+  "question_id": "q014",
+  "group": "1",
+  "question": "The incline bench is taken, any alternative to db flyes?",
+  "constraint": "Missing: bench",
+  "replace": {
+   "id": "Dumbbell_Flyes",
+   "name": "Dumbbell Flyes",
+   "muscles": "chest",
+   "movement": "fly",
+   "type": "isolation",
+   "force": "push",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Flyes/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Flyes/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Decline_Dumbbell_Flyes",
+   "name": "Decline Dumbbell Flyes",
+   "muscles": "chest",
+   "movement": "fly",
+   "type": "compound",
+   "force": "push",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Decline_Dumbbell_Flyes/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Decline_Dumbbell_Flyes/1.jpg"
+   ]
+  },
+  "systems": [
+   "s2"
+  ]
+ },
+ {
+  "key": "q070|Pushups",
+  "question_id": "q070",
+  "group": "3",
+  "question": "Can't use dumbells, a barbell or a weight bench today. What should I do instead of db press?",
+  "constraint": "Missing: barbell, bench, dumbbell",
+  "replace": {
+   "id": "Dumbbell_Bench_Press",
+   "name": "Dumbbell Bench Press",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Pushups",
+   "name": "Pushups",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "nothing",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups/1.jpg"
+   ]
+  },
+  "systems": [
+   "s3",
+   "s4",
+   "s5"
+  ]
+ },
+ {
+  "key": "q003|Cable_Rope_Overhead_Triceps_Extension",
+  "question_id": "q003",
+  "group": "1",
+  "question": "What can I do instead of cgbp? I have no weight bench.",
+  "constraint": "Missing: bench",
+  "replace": {
+   "id": "Close-Grip_Barbell_Bench_Press",
+   "name": "Close-Grip Barbell Bench Press",
+   "muscles": "triceps",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "barbell, bench, rack",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Cable_Rope_Overhead_Triceps_Extension",
+   "name": "Cable Rope Overhead Triceps Extension",
+   "muscles": "triceps",
+   "movement": "arm_isolation",
+   "type": "isolation",
+   "force": "push",
+   "needs": "cable, rope",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Rope_Overhead_Triceps_Extension/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Rope_Overhead_Triceps_Extension/1.jpg"
+   ]
+  },
+  "systems": [
+   "s1"
+  ]
+ },
+ {
+  "key": "q094|Tricep_Dumbbell_Kickback",
+  "question_id": "q094",
+  "group": "only",
+  "question": "All I have is an adjustable bench and a dumbell. Alternative to tricep pushdown?",
+  "constraint": "Only: bench, dumbbell",
+  "replace": {
+   "id": "Triceps_Pushdown",
+   "name": "Triceps Pushdown",
+   "muscles": "triceps",
+   "movement": "arm_isolation",
+   "type": "isolation",
+   "force": "push",
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Tricep_Dumbbell_Kickback",
+   "name": "Tricep Dumbbell Kickback",
+   "muscles": "triceps",
+   "movement": "arm_isolation",
+   "type": "isolation",
+   "force": "push",
+   "needs": "dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Tricep_Dumbbell_Kickback/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Tricep_Dumbbell_Kickback/1.jpg"
+   ]
+  },
+  "systems": [
+   "s3",
+   "s5"
+  ]
+ },
+ {
+  "key": "q003|Dips_-_Triceps_Version",
+  "question_id": "q003",
+  "group": "1",
+  "question": "What can I do instead of cgbp? I have no weight bench.",
+  "constraint": "Missing: bench",
+  "replace": {
+   "id": "Close-Grip_Barbell_Bench_Press",
+   "name": "Close-Grip Barbell Bench Press",
+   "muscles": "triceps",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "barbell, bench, rack",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Dips_-_Triceps_Version",
+   "name": "Dips - Triceps Version",
+   "muscles": "triceps",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "nothing",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dips_-_Triceps_Version/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dips_-_Triceps_Version/1.jpg"
+   ]
+  },
+  "systems": [
+   "s3",
+   "s5"
+  ]
+ },
+ {
+  "key": "q108|Single-Arm_Push-Up",
+  "question_id": "q108",
+  "group": "only",
+  "question": "I have no equipment at all, what can I do instead of cable flyes?",
+  "constraint": "Only: ",
+  "replace": {
+   "id": "Cable_Crossover",
+   "name": "Cable Crossover",
+   "muscles": "chest",
+   "movement": "fly",
+   "type": "isolation",
+   "force": "push",
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Single-Arm_Push-Up",
+   "name": "Single-Arm Push-Up",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "nothing",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Single-Arm_Push-Up/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Single-Arm_Push-Up/1.jpg"
+   ]
+  },
+  "systems": [
+   "s5"
+  ]
+ },
+ {
+  "key": "q108|Pushups",
+  "question_id": "q108",
+  "group": "only",
+  "question": "I have no equipment at all, what can I do instead of cable flyes?",
+  "constraint": "Only: ",
+  "replace": {
+   "id": "Cable_Crossover",
+   "name": "Cable Crossover",
+   "muscles": "chest",
+   "movement": "fly",
+   "type": "isolation",
+   "force": "push",
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Pushups",
+   "name": "Pushups",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "nothing",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups/1.jpg"
+   ]
+  },
+  "systems": [
+   "s3",
+   "s4"
+  ]
+ },
+ {
+  "key": "q056|Bodyweight_Mid_Row",
+  "question_id": "q056",
+  "group": "2",
+  "question": "Can't use a bb or resistance bands today. What should I do instead of barbell row?",
+  "constraint": "Missing: bands, barbell",
+  "replace": {
+   "id": "Bent_Over_Barbell_Row",
+   "name": "Bent Over Barbell Row",
+   "muscles": "middle back",
+   "movement": "pull_horizontal",
+   "type": "compound",
+   "force": "pull",
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Bodyweight_Mid_Row",
+   "name": "Bodyweight Mid Row",
+   "muscles": "middle back",
+   "movement": "pull_horizontal",
+   "type": "compound",
+   "force": "pull",
+   "needs": "nothing",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bodyweight_Mid_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bodyweight_Mid_Row/1.jpg"
+   ]
+  },
+  "systems": [
+   "s1"
+  ]
+ },
+ {
+  "key": "q094|One_Arm_Supinated_Dumbbell_Triceps_Extension",
+  "question_id": "q094",
+  "group": "only",
+  "question": "All I have is an adjustable bench and a dumbell. Alternative to tricep pushdown?",
+  "constraint": "Only: bench, dumbbell",
+  "replace": {
+   "id": "Triceps_Pushdown",
+   "name": "Triceps Pushdown",
+   "muscles": "triceps",
+   "movement": "arm_isolation",
+   "type": "isolation",
+   "force": "push",
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "One_Arm_Supinated_Dumbbell_Triceps_Extension",
+   "name": "One Arm Supinated Dumbbell Triceps Extension",
+   "muscles": "triceps",
+   "movement": "arm_isolation",
+   "type": "isolation",
+   "force": "push",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One_Arm_Supinated_Dumbbell_Triceps_Extension/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One_Arm_Supinated_Dumbbell_Triceps_Extension/1.jpg"
+   ]
+  },
+  "systems": [
+   "s1"
+  ]
+ },
+ {
+  "key": "q014|Dumbbell_Bench_Press",
+  "question_id": "q014",
+  "group": "1",
+  "question": "The incline bench is taken, any alternative to db flyes?",
+  "constraint": "Missing: bench",
+  "replace": {
+   "id": "Dumbbell_Flyes",
+   "name": "Dumbbell Flyes",
+   "muscles": "chest",
+   "movement": "fly",
+   "type": "isolation",
+   "force": "push",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Flyes/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Flyes/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Dumbbell_Bench_Press",
+   "name": "Dumbbell Bench Press",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+   ]
+  },
+  "systems": [
+   "s2"
+  ]
+ },
+ {
+  "key": "q003|Kneeling_Cable_Triceps_Extension",
+  "question_id": "q003",
+  "group": "1",
+  "question": "What can I do instead of cgbp? I have no weight bench.",
+  "constraint": "Missing: bench",
+  "replace": {
+   "id": "Close-Grip_Barbell_Bench_Press",
+   "name": "Close-Grip Barbell Bench Press",
+   "muscles": "triceps",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "barbell, bench, rack",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Kneeling_Cable_Triceps_Extension",
+   "name": "Kneeling Cable Triceps Extension",
+   "muscles": "triceps",
+   "movement": "arm_isolation",
+   "type": "isolation",
+   "force": "push",
+   "needs": "bench, cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Kneeling_Cable_Triceps_Extension/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Kneeling_Cable_Triceps_Extension/1.jpg"
+   ]
+  },
+  "systems": [
+   "s1"
+  ]
+ },
+ {
+  "key": "q106|Close-Grip_Standing_Barbell_Curl",
+  "question_id": "q106",
+  "group": "only",
+  "question": "Just a bar and a squat rack: what can I do instead of hammer curl?",
+  "constraint": "Only: barbell, rack",
+  "replace": {
+   "id": "Hammer_Curls",
+   "name": "Hammer Curls",
+   "muscles": "biceps",
+   "movement": "arm_isolation",
+   "type": "isolation",
+   "force": "pull",
+   "needs": "dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Close-Grip_Standing_Barbell_Curl",
+   "name": "Close-Grip Standing Barbell Curl",
+   "muscles": "biceps",
+   "movement": "arm_isolation",
+   "type": "isolation",
+   "force": "pull",
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Standing_Barbell_Curl/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Standing_Barbell_Curl/1.jpg"
+   ]
+  },
+  "systems": [
+   "s3",
+   "s5"
+  ]
+ },
+ {
+  "key": "q094|Cable_Lying_Triceps_Extension",
+  "question_id": "q094",
+  "group": "only",
+  "question": "All I have is an adjustable bench and a dumbell. Alternative to tricep pushdown?",
+  "constraint": "Only: bench, dumbbell",
+  "replace": {
+   "id": "Triceps_Pushdown",
+   "name": "Triceps Pushdown",
+   "muscles": "triceps",
+   "movement": "arm_isolation",
+   "type": "isolation",
+   "force": "push",
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Pushdown/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Cable_Lying_Triceps_Extension",
+   "name": "Cable Lying Triceps Extension",
+   "muscles": "triceps",
+   "movement": "arm_isolation",
+   "type": "isolation",
+   "force": "push",
+   "needs": "bench, cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Lying_Triceps_Extension/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Lying_Triceps_Extension/1.jpg"
+   ]
+  },
+  "systems": [
+   "s1"
+  ]
+ },
+ {
+  "key": "q038|Low_Cable_Crossover",
+  "question_id": "q038",
+  "group": "2",
+  "question": "I don't have any machine or a mini band, what's a good substitute for pec fly machine?",
+  "constraint": "Missing: bands, machine",
+  "replace": {
+   "id": "Butterfly",
+   "name": "Butterfly",
+   "muscles": "chest",
+   "movement": "fly",
+   "type": "isolation",
+   "force": "pull",
+   "needs": "machine",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butterfly/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Low_Cable_Crossover",
+   "name": "Low Cable Crossover",
+   "muscles": "chest",
+   "movement": "fly",
+   "type": "isolation",
+   "force": "push",
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Low_Cable_Crossover/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Low_Cable_Crossover/1.jpg"
+   ]
+  },
+  "systems": [
+   "s5"
+  ]
+ },
+ {
+  "key": "q075|Hyperextensions_Back_Extensions",
+  "question_id": "q075",
+  "group": "3",
+  "question": "Substitute for deadlifts with no olympic bar, cable machine or pull-up bar?",
+  "constraint": "Missing: barbell, cable, pull-up bar",
+  "replace": {
+   "id": "Barbell_Deadlift",
+   "name": "Barbell Deadlift",
+   "muscles": "lower back",
+   "movement": "hinge",
+   "type": "compound",
+   "force": "pull",
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Deadlift/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Deadlift/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Hyperextensions_Back_Extensions",
+   "name": "Hyperextensions (Back Extensions)",
+   "muscles": "lower back",
+   "movement": "hinge",
+   "type": "isolation",
+   "force": "pull",
+   "needs": "bench, plates",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hyperextensions_Back_Extensions/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hyperextensions_Back_Extensions/1.jpg"
+   ]
+  },
+  "systems": [
+   "s3",
+   "s5"
+  ]
+ },
+ {
+  "key": "q010|Dumbbell_Bench_Press",
+  "question_id": "q010",
+  "group": "1",
+  "question": "The incline bench is taken, any alternative to single arm row?",
+  "constraint": "Missing: bench",
+  "replace": {
+   "id": "One-Arm_Dumbbell_Row",
+   "name": "One-Arm Dumbbell Row",
+   "muscles": "middle back",
+   "movement": "pull_horizontal",
+   "type": "compound",
+   "force": "pull",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Dumbbell_Bench_Press",
+   "name": "Dumbbell Bench Press",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+   ]
+  },
+  "systems": [
+   "s2"
+  ]
+ },
+ {
+  "key": "q014|Pushups",
+  "question_id": "q014",
+  "group": "1",
+  "question": "The incline bench is taken, any alternative to db flyes?",
+  "constraint": "Missing: bench",
+  "replace": {
+   "id": "Dumbbell_Flyes",
+   "name": "Dumbbell Flyes",
+   "muscles": "chest",
+   "movement": "fly",
+   "type": "isolation",
+   "force": "push",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Flyes/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Flyes/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Pushups",
+   "name": "Pushups",
+   "muscles": "chest",
+   "movement": "press_flat",
+   "type": "compound",
+   "force": "push",
+   "needs": "nothing",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups/1.jpg"
+   ]
+  },
+  "systems": [
+   "s4"
+  ]
+ },
+ {
+  "key": "q108|Overhead_Cable_Curl",
+  "question_id": "q108",
+  "group": "only",
+  "question": "I have no equipment at all, what can I do instead of cable flyes?",
+  "constraint": "Only: ",
+  "replace": {
+   "id": "Cable_Crossover",
+   "name": "Cable Crossover",
+   "muscles": "chest",
+   "movement": "fly",
+   "type": "isolation",
+   "force": "push",
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crossover/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Overhead_Cable_Curl",
+   "name": "Overhead Cable Curl",
+   "muscles": "biceps",
+   "movement": "arm_isolation",
+   "type": "isolation",
+   "force": "pull",
+   "needs": "cable",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Overhead_Cable_Curl/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Overhead_Cable_Curl/1.jpg"
+   ]
+  },
+  "systems": [
+   "s2"
+  ]
+ },
+ {
+  "key": "q106|Dumbbell_Prone_Incline_Curl",
+  "question_id": "q106",
+  "group": "only",
+  "question": "Just a bar and a squat rack: what can I do instead of hammer curl?",
+  "constraint": "Only: barbell, rack",
+  "replace": {
+   "id": "Hammer_Curls",
+   "name": "Hammer Curls",
+   "muscles": "biceps",
+   "movement": "arm_isolation",
+   "type": "isolation",
+   "force": "pull",
+   "needs": "dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Dumbbell_Prone_Incline_Curl",
+   "name": "Dumbbell Prone Incline Curl",
+   "muscles": "biceps",
+   "movement": "arm_isolation",
+   "type": "isolation",
+   "force": "pull",
+   "needs": "bench, dumbbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Prone_Incline_Curl/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Prone_Incline_Curl/1.jpg"
+   ]
+  },
+  "systems": [
+   "s1"
+  ]
+ },
+ {
+  "key": "q056|Bent_Over_One-Arm_Long_Bar_Row",
+  "question_id": "q056",
+  "group": "2",
+  "question": "Can't use a bb or resistance bands today. What should I do instead of barbell row?",
+  "constraint": "Missing: bands, barbell",
+  "replace": {
+   "id": "Bent_Over_Barbell_Row",
+   "name": "Bent Over Barbell Row",
+   "muscles": "middle back",
+   "movement": "pull_horizontal",
+   "type": "compound",
+   "force": "pull",
+   "needs": "barbell",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/1.jpg"
+   ]
+  },
+  "suggested": {
+   "id": "Bent_Over_One-Arm_Long_Bar_Row",
+   "name": "Bent Over One-Arm Long Bar Row",
+   "muscles": "middle back",
+   "movement": "pull_horizontal",
+   "type": "compound",
+   "force": "pull",
+   "needs": "barbell, plates",
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_One-Arm_Long_Bar_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_One-Arm_Long_Bar_Row/1.jpg"
+   ]
+  },
+  "systems": [
+   "s1"
+  ]
+ }
+]
